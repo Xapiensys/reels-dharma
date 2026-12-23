@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reels de Dharma para publicar</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a0406;--red:#a3142f;--hot:#ff5570;--ink:#f6eee6;--soft:#c9b9b5;--line:#3a1c23;--deep:#19090d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.in{max-width:1120px;margin:auto}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,52px)}h2{font-size:clamp(34px,5vw,44px)}h3{font-size:30px}
+p{margin:0;max-width:66ch}
+a{color:var(--ink)}
+.hero{background:var(--red);overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero p{margin-top:16px;font-size:17px}
+.hero svg{width:100%;max-width:360px;justify-self:end;display:block}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{display:flex;gap:6px;overflow-x:auto;padding:6px max(5vw,16px);max-width:1240px;margin:auto}
+nav a{flex:none;padding:10px 12px;min-height:44px;text-decoration:none;font-weight:600;font-size:15px}
+nav a:hover{color:var(--hot)}
+.lead{color:var(--soft);margin:12px 0 28px}
+.video{padding:32px 0;border-top:1px solid var(--line)}
+.video header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between}
+.video header span{color:var(--hot);font-weight:600}
+.video>p{color:var(--soft);margin:8px 0 18px}
+ol.shots{list-style:none;margin:0;padding:0}
+.shots li{display:grid;grid-template-columns:76px minmax(0,1fr) minmax(0,1.15fr);gap:4px 24px;padding:14px 0;border-top:1px solid var(--line)}
+.shots time{color:var(--hot);font-weight:600}
+.shots small{display:block;font-size:13px;color:var(--soft)}
+.shots .di{font-size:18px;line-height:1.45}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+button{font:600 15px/1.2 Inter,system-ui,sans-serif;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid #7d3040;background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:#2a1016}
+button.main{background:#d3223f;border-color:#d3223f}
+button.main:hover{background:#b81934}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.cap{white-space:pre-line;background:var(--deep);border-radius:12px;padding:16px;margin-top:16px;overflow-wrap:anywhere}
+.wa{background:var(--deep)}
+.msgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:28px 32px;margin:0 0 40px}
+.msg{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.msg b{font-size:17px}.msg b i{font-style:normal;color:var(--hot);margin-right:6px}
+.msg p{white-space:pre-line;background:#29131a;border-radius:4px 16px 16px 16px;padding:14px 16px;overflow-wrap:anywhere;flex:1;width:100%}
+.wa h3{margin:0 0 18px}
+ul.plain{margin:0;padding-left:20px;max-width:70ch}ul.plain li{margin:0 0 12px}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.steps li{border-top:4px solid #d3223f;padding-top:12px}.steps b{display:block}
+.steps span{color:var(--soft);font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+@media(max-width:760px){
+ .hero .in{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:210px;justify-self:center}
+ .shots li{grid-template-columns:minmax(0,1fr);padding:16px 0}.shots .di{margin-top:8px}
+ .steps,.two{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.pila{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;margin:0 6%}
+.pila img{width:100%;height:auto;border-radius:14px;box-shadow:0 18px 40px #3009}.pila img:nth-child(1){transform:rotate(-7deg) translateX(14%)}.pila img:nth-child(2){transform:scale(1.18);position:relative;z-index:1}.pila img:nth-child(3){transform:rotate(7deg) translateX(-14%)}
+.reel{display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;padding:32px 0;border-top:1px solid var(--line);align-items:start}
+.reel video{width:100%;aspect-ratio:9/16;border-radius:16px;background:var(--deep);object-fit:cover}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 22px;margin:18px 0 14px;border-bottom:1px solid var(--line)}.tabs button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:10px 0;min-height:44px;color:var(--soft);font-weight:600}.tabs button[aria-pressed=true]{color:inherit;border-color:var(--hot)}.red[hidden]{display:none}.tit{font-weight:600;font-size:18px;line-height:1.4;margin:0 0 12px}.cap{overflow-wrap:anywhere}
+.cuando{color:var(--hot);margin-bottom:8px}.meta{color:var(--soft);margin-top:8px}.com{margin-top:14px}
+.bajas{display:grid;gap:4px;margin-top:12px}.bajas .baja{justify-content:center;text-align:center}.baja.main{background:#d11f3f;color:#fff;border-radius:99px;text-decoration:none;padding:10px 18px}.estado{font-weight:600}
+.baja{display:inline-flex;align-items:center;min-height:44px;padding:10px 6px;font-weight:600;font-size:15px}
+.tabla{overflow-x:auto;margin:20px 0}table{border-collapse:collapse;width:100%;min-width:560px}th,td{text-align:left;padding:12px 16px 12px 0;border-top:1px solid var(--line);vertical-align:top}th{color:var(--soft);font-weight:600;border-top:0}
+ol.acc{margin:0;padding-left:22px;max-width:70ch}ol.acc li{margin:0 0 18px}ol.acc b{display:block}
+@media(max-width:760px){.reel{grid-template-columns:minmax(0,1fr);gap:18px}.reel video,.bajas{max-width:260px}table{min-width:0}thead{display:none}tr{display:block;padding:14px 0;border-top:1px solid var(--line)}td{display:block;border:0;padding:0 0 4px}td:first-child{font-weight:600;color:var(--hot)}}
+</style></head><body>
+<header class="band hero"><div class="in"><div><h1>Reels para publicar</h1>
+<p>Dieciséis reels, del 23 de diciembre al 3 de enero. El 26, 28 y 30 de diciembre y el 2 de enero salen dos. Los videos están terminados: descárgalos aquí y publícalos con el texto de cada red.</p>
+</div><div class="pila"><img src="reels/portadas/r02.jpg" alt="" width="270" height="480"><img src="reels/portadas/r01.jpg" alt="" width="270" height="480"><img src="reels/portadas/r13.jpg" alt="" width="270" height="480"></div></div></header>
+
+<main><section class="band" id="calendario"><div class="in"><h2>Calendario</h2><p class="lead">Mismo video en TikTok, Instagram, Facebook y YouTube Shorts, a la misma hora de Lima. Descarga el video, elige la red y copia su texto; la red elegida se aplica a todos.</p><p class="estado" id="estado" hidden></p><p class="lead">Solo YouTube pide el título aparte. En las demás, «Copiar todo» lo pone como primera línea.</p><article class="reel" id="r01"><div><video controls playsinline preload="none" poster="reels/portadas/r01.jpg" src="reels/r01.mp4" aria-label="Suelta la taza: el regalo que sí va a usar"></video><div class="bajas"><a class="baja main" href="reels/r01.mp4" download="12-23-suelta-la-taza-el-regalo-que-si-va-a.mp4">Descargar video</a><a class="baja" href="reels/portadas/r01.jpg" download="12-23-suelta-la-taza-el-regalo-que-si-va-a-portada.jpg">Descargar portada</a></div></div><div>
+<p class="cuando"><b>Mié 23 dic</b> · 19:00</p><h3>Suelta la taza: el regalo que sí va a usar</h3>
+<div class="tabs" role="group" aria-label="Red social"><button type="button" data-red="tk" aria-pressed="true">TikTok</button><button type="button" data-red="ig" aria-pressed="false">Instagram</button><button type="button" data-red="fb" aria-pressed="false">Facebook</button><button type="button" data-red="yt" aria-pressed="false">YouTube</button></div>
+<div class="red" data-k="tk"><p class="tit">POV: mañana es Nochebuena y vas a regalar otra taza</p><div class="cap">Suelta la taza. Regala una semana ordenada: S/ 14.90, una sola vez, y se activa con su correo.
+
+Escribe REGALO al WhatsApp 914 300 593.
+
+#regalosdenavidad #nochebuena #navidad #humor #peru</div><div class="row"><button type="button" class="main" data-i="0">Copiar todo</button><button type="button" data-i="1">Solo título</button><button type="button" data-i="2">Solo descripción</button></div></div><div class="red" data-k="ig" hidden><p class="tit">Suelta la taza 🎁</p><div class="cap">Tres años seguidos regalando lo mismo. Este año regala Dharma: le arma la semana hora por hora.
+
+S/ 14.90, un solo pago. Se activa con su correo, sin envolver nada.
+
+Escribe REGALO al WhatsApp 914 300 593.
+
+Manda este reel a quien siempre regala tazas.
+
+#regalosdenavidad #nochebuena #navidadperu #regalosoriginales #humorperuano</div><div class="row"><button type="button" class="main" data-i="3">Copiar todo</button><button type="button" data-i="4">Solo título</button><button type="button" data-i="5">Solo descripción</button></div></div><div class="red" data-k="fb" hidden><p class="tit">¿Todavía te falta un regalo para mañana?</p><div class="cap">No tienes que salir a buscar tienda ni hacer cola. Regala Dharma, una app que arma la semana hora por hora: trabajo, comida, ejercicio y descanso.
+
+Cuesta S/ 14.90, un solo pago. Nos das el correo de la persona y se la activamos.
+
+Pídela por WhatsApp: https://wa.me/51914300593?text=REGALO
+
+#Navidad #Regalos #Perú</div><div class="row"><button type="button" class="main" data-i="6">Copiar todo</button><button type="button" data-i="7">Solo título</button><button type="button" data-i="8">Solo descripción</button></div></div><div class="red" data-k="yt" hidden><p class="tit">Regalo de Navidad de última hora que no es otra taza</p><div class="cap">Mañana es Nochebuena y sigues sin regalo. Regala Dharma, la app que arma la semana hora por hora.
+
+S/ 14.90, un solo pago. Se activa con el correo de esa persona, así que no hay nada que envolver.
+
+Escribe REGALO al WhatsApp 914 300 593.
+
+#navidad #regalos #peru</div><div class="row"><button type="button" class="main" data-i="9">Copiar título</button><button type="button" class="main" data-i="10">Copiar descripción</button></div></div>
+<p class="com"><b>Primer comentario:</b> ¿Cuántas tazas te han regalado en tu vida? Sé sincero.</p>
+<div class="row"><button type="button" data-i="11">Copiar comentario</button></div></div></article><article class="reel" id="r02"><div><video controls playsinline preload="none" poster="reels/portadas/r02.jpg" src="reels/r02.mp4" aria-label="Papá Noel revisó tus propósitos del 2026"></video><div class="bajas"><a class="baja main" href="reels/r02.mp4" download="12-24-papa-noel-reviso-tus-propositos-del.mp4">Descargar video</a><a class="baja" href="reels/portadas/r02.jpg" download="12-24-papa-noel-reviso-tus-propositos-del-portada.jpg">Descargar portada</a></div></div><div>
+<p class="cuando"><b>Jue 24 dic</b> · 12:30</p><h3>Papá Noel revisó tus propósitos del 2026</h3>
+<div class="tabs" role="group" aria-label="Red social"><button type="button" data-red="tk" aria-pressed="true">TikTok</button><button type="button" data-red="ig" aria-pressed="false">Instagram</button><button type="button" data-red="fb" aria-pressed="false">Facebook</button><button type="button" data-red="yt" aria-pressed="false">YouTube</button></div>
+<div class="red" data-k="tk"><p class="tit">Papá Noel revisando mis propósitos del 2026</p><div class="cap">Gimnasio: dos días. ¿Y a ti cuántos te duró?
+
+Se llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.
+
+#papanoel #navidad #propositos #humor #peru</div><div class="row"><button type="button" class="main" data-i="12">Copiar todo</button><button type="button" data-i="13">Solo título</button><button type="button" data-i="14">Solo descripción</button></div></div><div class="red" data-k="ig" hidden><p class="tit">Papá Noel sacó la lista 🎅</p><div class="cap">Gimnasio: dos días.
+Ahorrar: hubo ofertas.
+Regalo: pediste un Play.
+
+Etiqueta a quien pagó el gimnasio y no volvió.
+
+Dharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.
+
+#papanoel #navidad #propositos #humorperuano #nochebuena</div><div class="row"><button type="button" class="main" data-i="15">Copiar todo</button><button type="button" data-i="16">Solo título</button><button type="button" data-i="17">Solo descripción</button></div></div><div class="red" data-k="fb" hidden><p class="tit">Papá Noel vino a cobrar tus propósitos del 2026</p><div class="cap">Compártelo en el grupo de la familia antes de la cena. Alguien se va a sentir aludido.
+
+Para que el 2027 salga mejor está Dharma: arma tu semana hora por hora y tú solo vas marcando.
+
+Pruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma
+¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA
+
+#Navidad #PapáNoel #Humor</div><div class="row"><button type="button" class="main" data-i="18">Copiar todo</button><button type="button" data-i="19">Solo título</button><button type="button" data-i="20">Solo descripción</button></div></div><div class="red" data-k="yt" hidden><p class="tit">Papá Noel revisó tus propósitos del 2026 y no salió bien</p><div class="cap">Gimnasio: dos días. Ahorrar: hubo ofertas. Papá Noel sacó la lista y no hay cómo defenderse.
+
+Dharma arma tu semana hora por hora. Pruébala 7 días gratis, sin tarjeta: xapiensys.com
+O escribe DHARMA al WhatsApp 914 300 593.
+
+#navidad #papanoel #humor</div><div class="row"><button type="button" class="main" data-i="21">Copiar título</button><button type="button" class="main" data-i="22">Copiar descripción</button></div></div>
+<p class="com"><b>Primer comentario:</b> ¿Cuántos días duró tu gimnasio este año? Yo no juzgo, Papá Noel sí.</p>
+<div class="row"><button type="button" data-i="23">Copiar comentario</button></div></div></article><article class="reel" id="r13"><div><video controls playsinline preload="none" poster="reels/portadas/r13.jpg" src="reels/r13.mp4" aria-label="La tía en Navidad"></video><div class="bajas"><a class="baja main" href="reels/r13.mp4" download="12-25-la-tia-en-navidad.mp4">Descargar video</a><a class="baja" href="reels/portadas/r13.jpg" download="12-25-la-tia-en-navidad-portada.jpg">Descargar portada</a></div></div><div>
+<p class="cuando"><b>Vie 25 dic</b> · 13:00</p><h3>La tía en Navidad</h3>
+<div class="tabs" role="group" aria-label="Red social"><button type="button" data-red="tk" aria-pressed="true">TikTok</button><button type="button" data-red="ig" aria-pressed="false">Instagram</button><button type="button" data-red="fb" aria-pressed="false">Facebook</button><button type="button" data-red="yt" aria-pressed="false">YouTube</button></div>
+<div class="red" data-k="tk"><p class="tit">POV: la tía te pregunta por el trabajo en plena cena</p><div class="cap">«¿Y la enamorada?» También buscando, tía. ¿Qué te preguntó la tuya este año?
+
+Se llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.
+
+#navidad #familia #tias #humor #peru</div><div class="row"><button type="button" class="main" data-i="24">Copiar todo</button><button type="button" data-i="25">Solo título</button><button type="button" data-i="26">Solo descripción</button></div></div><div class="red" data-k="ig" hidden><p class="tit">La tía no vino a cenar, vino a interrogar 🎄</p><div class="cap">«¿Y el trabajo?»
+«¿Y la enamorada?»
+«Tu primo ya tiene depa».
+
+Etiqueta al primo que siempre sale ganando.
+
+Dharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.
+
+#navidadperu #tias #familia #humorperuano #25dediciembre</div><div class="row"><button type="button" class="main" data-i="27">Copiar todo</button><button type="button" data-i="28">Solo título</button><button type="button" data-i="29">Solo descripción</button></div></div><div class="red" data-k="fb" hidden><p class="tit">¿Qué te preguntó tu tía en la cena de Navidad?</p><div class="cap">El trabajo, la enamorada, el depa del primo. Todos pasamos por ese interrogatorio.
+
+Cuéntalo en los comentarios y etiqueta a esa tía, con cariño.
+
+Para que el próximo año tengas qué contestar está Dharma: arma tu semana hora por hora.
+
+Pruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma
+¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA
+
+#Navidad #Familia #Humor</div><div class="row"><button type="button" class="main" data-i="30">Copiar todo</button><button type="button" data-i="31">Solo título</button><button type="button" data-i="32">Solo descripción</button></div></div><div class="red" data-k="yt" hidden><p class="tit">La tía en Navidad: «¿Y el trabajo, hijito?»</p><div class="cap">Primero el trabajo, después la enamorada y al final el depa del primo. Nadie sale vivo de esa mesa.
+
+Dharma arma tu semana hora por hora. Pruébala 7 días gratis, sin tarjeta: xapiensys.com
+O escribe DHARMA al WhatsApp 914 300 593.
+
+#navidad #familia #humor</div><div class="row"><button type="button" class="main" data-i="33">Copiar título</button><button type="button" class="main" data-i="34">Copiar descripción</button></div></div>
+<p class="com"><b>Primer comentario:</b> ¿Qué te preguntó tu tía este año? Cuéntalo, aquí no juzgamos.</p>
+<div class="row"><button type="button" data-i="35">Copiar comentario</button></div></div></article><article class="reel" id="r04"><div><video controls playsinline preload="none" poster="reels/portadas/r04.jpg" src="reels/r04.mp4" aria-label="Son las 11 y no hiciste nada. Todavía sirve"></video><div class="bajas"><a class="baja main" href="reels/r04.mp4" download="12-26-son-las-11-y-no-hiciste-nada-todavia.mp4">Descargar video</a><a class="baja" href="reels/portadas/r04.jpg" download="12-26-son-las-11-y-no-hiciste-nada-todavia-portada.jpg">Descargar portada</a></div></div><div>
+<p class="cuando"><b>Sáb 26 dic</b> · 11:00</p><h3>Son las 11 y no hiciste nada. Todavía sirve</h3>
+<div class="tabs" role="group" aria-label="Red social"><button type="button" data-red="tk" aria-pressed="true">TikTok</button><button type="button" data-red="ig" aria-pressed="false">Instagram</button><button type="button" data-red="fb" aria-pressed="false">Facebook</button><button type="button" data-red="yt" aria-pressed="false">YouTube</button></div>
+<div class="red" data-k="tk"><p class="tit">Son las 11 a. m. y no hice nada</p><div class="cap">No es día perdido. Tocas «Me atrasé» y tienes un plan nuevo desde esta hora.
+
+Se llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.
+
+#productividad #organizacion #rutina #procrastinar #peru</div><div class="row"><button type="button" class="main" data-i="36">Copiar todo</button><button type="button" data-i="37">Solo título</button><button type="button" data-i="38">Solo descripción</button></div></div><div class="red" data-k="ig" hidden><p class="tit">El día no se perdió, solo cambió de hora</p><div class="cap">Son las once y no hiciste nada. En vez de esperar a mañana, tocas «Me atrasé»: lo que entra, entra, y lo demás se repone.
+
+Guárdalo para tu próxima mañana perdida.
+
+Dharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.
+
+#productividad #organizacion #rutinadiaria #procrastinacion #habitos</div><div class="row"><button type="button" class="main" data-i="39">Copiar todo</button><button type="button" data-i="40">Solo título</button><button type="button" data-i="41">Solo descripción</button></div></div><div class="red" data-k="fb" hidden><p class="tit">¿Te levantaste tarde y sientes que ya perdiste el día?</p><div class="cap">Dharma tiene un botón para eso: «Me atrasé». Lo tocas y te arma un plan nuevo desde la hora que es. Lo que no entra hoy se repone después.
+
+Pruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma
+¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA
+
+#Organización #Productividad #Rutina</div><div class="row"><button type="button" class="main" data-i="42">Copiar todo</button><button type="button" data-i="43">Solo título</button><button type="button" data-i="44">Solo descripción</button></div></div><div class="red" data-k="yt" hidden><p class="tit">Son las 11 y no hiciste nada: cómo recuperar el día</p><div class="cap">El día no se perdió, solo cambió de hora. Tocas «Me atrasé» y Dharma rehace el plan desde ese momento.
+
+Dharma arma tu semana hora por hora. Pruébala 7 días gratis, sin tarjeta: xapiensys.com
+O escribe DHARMA al WhatsApp 914 300 593.
+
+#productividad #organizacion #rutina</div><div class="row"><button type="button" class="main" data-i="45">Copiar título</button><button type="button" class="main" data-i="46">Copiar descripción</button></div></div>
+<p class="com"><b>Primer comentario:</b> ¿A qué hora te levantaste hoy? Sin mentir.</p>
+<div class="row"><button type="button" data-i="47">Copiar comentario</button></div></div></article><article class="reel" id="r14"><div><video controls playsinline preload="none" poster="reels/portadas/r14.jpg" src="reels/r14.mp4" aria-label="Papá Noel no acepta devoluciones"></video><div class="bajas"><a class="baja main" href="reels/r14.mp4" download="12-26-papa-noel-no-acepta-devoluciones.mp4">Descargar video</a><a class="baja" href="reels/portadas/r14.jpg" download="12-26-papa-noel-no-acepta-devoluciones-portada.jpg">Descargar portada</a></div></div><div>
+<p class="cuando"><b>Sáb 26 dic</b> · 19:00</p><h3>Papá Noel no acepta devoluciones</h3>
+<div class="tabs" role="group" aria-label="Red social"><button type="button" data-red="tk" aria-pressed="true">TikTok</button><button type="button" data-red="ig" aria-pressed="false">Instagram</button><button type="button" data-red="fb" aria-pressed="false">Facebook</button><button type="button" data-red="yt" aria-pressed="false">YouTube</button></div>
+<div class="red" data-k="tk"><p class="tit">Fui a devolver mi regalo y Papá Noel me sacó la boleta</p><div class="cap">Pedí tiempo y me trajo medias. Resulta que el tiempo ya me lo había dado. ¿Cuántas horas te comió el celular ayer?
+
+Se llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.
+
+#papanoel #navidad #tiempo #humor #peru</div><div class="row"><button type="button" class="main" data-i="48">Copiar todo</button><button type="button" data-i="49">Solo título</button><button type="button" data-i="50">Solo descripción</button></div></div><div class="red" data-k="ig" hidden><p class="tit">No hay cambio ni devolución 🧾</p><div class="cap">Celular: 6 horas.
+Decir «ya voy»: 2 horas.
+Elegir qué ver: 1 hora.
+
+Manda esto a quien dice que no le alcanza el día.
+
+Dharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.
+
+#papanoel #navidad #humorperuano #productividad #26dediciembre</div><div class="row"><button type="button" class="main" data-i="51">Copiar todo</button><button type="button" data-i="52">Solo título</button><button type="button" data-i="53">Solo descripción</button></div></div><div class="red" data-k="fb" hidden><p class="tit">¿También te regalaron medias?</p><div class="cap">Él fue a devolverlas y salió con la boleta de todas las horas que perdió ayer.
+
+Las horas de ayer no se devuelven, pero las de mañana se pueden ordenar. Eso hace Dharma con tu semana.
+
+Pruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma
+¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA
+
+#Navidad #PapáNoel #Humor</div><div class="row"><button type="button" class="main" data-i="54">Copiar todo</button><button type="button" data-i="55">Solo título</button><button type="button" data-i="56">Solo descripción</button></div></div><div class="red" data-k="yt" hidden><p class="tit">Papá Noel no acepta devoluciones</p><div class="cap">Pidió tiempo y le tocaron medias. Cuando fue a reclamar, Papá Noel le mostró en qué se le fueron las 24 horas.
+
+Dharma arma tu semana hora por hora. Pruébala 7 días gratis, sin tarjeta: xapiensys.com
+O escribe DHARMA al WhatsApp 914 300 593.
+
+#navidad #papanoel #humor</div><div class="row"><button type="button" class="main" data-i="57">Copiar título</button><button type="button" class="main" data-i="58">Copiar descripción</button></div></div>
+<p class="com"><b>Primer comentario:</b> ¿Cuántas horas te comió el celular ayer? Revísalo y vuelve.</p>
+<div class="row"><button type="button" data-i="59">Copiar comentario</button></div></div></article><article class="reel" id="r05"><div><video controls playsinline preload="none" poster="reels/portadas/r05.jpg" src="reels/r05.mp4" aria-label="Tu semana armada en 3 toques"></video><div class="bajas"><a class="baja main" href="reels/r05.mp4" download="12-27-tu-semana-armada-en-3-toques.mp4">Descargar video</a><a class="baja" href="reels/portadas/r05.jpg" download="12-27-tu-semana-armada-en-3-toques-portada.jpg">Descargar portada</a></div></div><div>
+<p class="cuando"><b>Dom 27 dic</b> · 19:00</p><h3>Tu semana armada en 3 toques</h3>
+<div class="tabs" role="group" aria-label="Red social"><button type="button" data-red="tk" aria-pressed="true">TikTok</button><button type="button" data-red="ig" aria-pressed="false">Instagram</button><button type="button" data-red="fb" aria-pressed="false">Facebook</button><button type="button" data-red="yt" aria-pressed="false">YouTube</button></div>
+<div class="red" data-k="tk"><p class="tit">Una app que te arma la semana en 3 toques</p><div class="cap">Dices a qué hora te levantas y qué necesitas. Lo demás ya sale con hora, y no instalas nada.
+
+Se llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.
+
+#apps #productividad #organizacion #habitos #estudiantes</div><div class="row"><button type="button" class="main" data-i="60">Copiar todo</button><button type="button" data-i="61">Solo título</button><button type="button" data-i="62">Solo descripción</button></div></div><div class="red" data-k="ig" hidden><p class="tit">Tu semana armada en 3 toques</p><div class="cap">1. Armar mi semana.
+2. A qué hora te levantas.
+3. Qué necesitas.
+
+Trabajo, comida, ejercicio y descanso, hora por hora. Tú solo vas marcando.
+
+Guárdalo para el domingo.
+
+Dharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.
+
+#productividad #organizacion #appsutiles #habitos #planificacion</div><div class="row"><button type="button" class="main" data-i="63">Copiar todo</button><button type="button" data-i="64">Solo título</button><button type="button" data-i="65">Solo descripción</button></div></div><div class="red" data-k="fb" hidden><p class="tit">¿No sabes por dónde empezar a ordenar tu semana?</p><div class="cap">Con Dharma son tres toques: armar mi semana, a qué hora te levantas y qué necesitas. La app reparte trabajo, comida, ejercicio y descanso, hora por hora.
+
+Se abre en el navegador de tu celular, sin instalar nada.
+
+Pruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma
+¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA
+
+#Organización #Apps #Productividad</div><div class="row"><button type="button" class="main" data-i="66">Copiar todo</button><button type="button" data-i="67">Solo título</button><button type="button" data-i="68">Solo descripción</button></div></div><div class="red" data-k="yt" hidden><p class="tit">Cómo organizar tu semana en 3 toques (app gratis 7 días)</p><div class="cap">1. Tocas «armar mi semana».
+2. Dices a qué hora te levantas.
+3. Eliges qué necesitas.
+
+Dharma pone trabajo, comida, ejercicio y descanso, hora por hora. No tienes que instalar nada.
+
+Dharma arma tu semana hora por hora. Pruébala 7 días gratis, sin tarjeta: xapiensys.com
+O escribe DHARMA al WhatsApp 914 300 593.
+
+#productividad #apps #organizacion</div><div class="row"><button type="button" class="main" data-i="69">Copiar título</button><button type="button" class="main" data-i="70">Copiar descripción</button></div></div>
+<p class="com"><b>Primer comentario:</b> ¿Qué ordenarías primero: tu día, tus estudios, un proyecto o tu energía?</p>
+<div class="row"><button type="button" data-i="71">Copiar comentario</button></div></div></article><article class="reel" id="r06"><div><video controls playsinline preload="none" poster="reels/portadas/r06.jpg" src="reels/r06.mp4" aria-label="«Este año sí voy al gimnasio» (feliz día de los inocentes)"></video><div class="bajas"><a class="baja main" href="reels/r06.mp4" download="12-28-este-ano-si-voy-al-gimnasio-feliz-dia.mp4">Descargar video</a><a class="baja" href="reels/portadas/r06.jpg" download="12-28-este-ano-si-voy-al-gimnasio-feliz-dia-portada.jpg">Descargar portada</a></div></div><div>
+<p class="cuando"><b>Lun 28 dic</b> · 12:00</p><h3>«Este año sí voy al gimnasio» (feliz día de los inocentes)</h3>
+<div class="tabs" role="group" aria-label="Red social"><button type="button" data-red="tk" aria-pressed="true">TikTok</button><button type="button" data-red="ig" aria-pressed="false">Instagram</button><button type="button" data-red="fb" aria-pressed="false">Facebook</button><button type="button" data-red="yt" aria-pressed="false">YouTube</button></div>
+<div class="red" data-k="tk"><p class="tit">«Este año SÍ voy al gimnasio» 😐</p><div class="cap">Feliz día de los inocentes. Etiqueta a quien lo dice todos los años.
+
+Se llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.
+
+#diadelosinocentes #gimnasio #propositos2027 #humor #peru</div><div class="row"><button type="button" class="main" data-i="72">Copiar todo</button><button type="button" data-i="73">Solo título</button><button type="button" data-i="74">Solo descripción</button></div></div><div class="red" data-k="ig" hidden><p class="tit">Inocente el que se lo creyó</p><div class="cap">«Voy al gimnasio».
+«Voy a ahorrar».
+«Me voy a levantar a las cinco».
+
+Etiqueta a quien lo dice en serio desde el 2019.
+
+Dharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.
+
+#diadelosinocentes #propositos2027 #humorperuano #gimnasio #28dediciembre</div><div class="row"><button type="button" class="main" data-i="75">Copiar todo</button><button type="button" data-i="76">Solo título</button><button type="button" data-i="77">Solo descripción</button></div></div><div class="red" data-k="fb" hidden><p class="tit">La broma que todos nos hacemos cada diciembre</p><div class="cap">«Este año sí voy al gimnasio». Feliz día de los inocentes.
+
+Si esta vez va en serio, ponle día y hora. Eso hace Dharma con tus propósitos.
+
+Etiqueta a ese amigo que lo promete todos los años.
+
+Pruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma
+¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA
+
+#DíaDeLosInocentes #Humor #Propósitos2027</div><div class="row"><button type="button" class="main" data-i="78">Copiar todo</button><button type="button" data-i="79">Solo título</button><button type="button" data-i="80">Solo descripción</button></div></div><div class="red" data-k="yt" hidden><p class="tit">«Este año sí voy al gimnasio»: feliz día de los inocentes</p><div class="cap">La broma más repetida de cada año nuevo. ¿En serio? Entonces, ¿qué día y a qué hora?
+
+Dharma arma tu semana hora por hora. Pruébala 7 días gratis, sin tarjeta: xapiensys.com
+O escribe DHARMA al WhatsApp 914 300 593.
+
+#diadelosinocentes #humor #gimnasio</div><div class="row"><button type="button" class="main" data-i="81">Copiar título</button><button type="button" class="main" data-i="82">Copiar descripción</button></div></div>
+<p class="com"><b>Primer comentario:</b> Etiqueta a quien dice «este año sí» desde el 2019.</p>
+<div class="row"><button type="button" data-i="83">Copiar comentario</button></div></div></article><article class="reel" id="r15"><div><video controls playsinline preload="none" poster="reels/portadas/r15.jpg" src="reels/r15.mp4" aria-label="¿Quién se llevó mi grati?"></video><div class="bajas"><a class="baja main" href="reels/r15.mp4" download="12-28-quien-se-llevo-mi-grati.mp4">Descargar video</a><a class="baja" href="reels/portadas/r15.jpg" download="12-28-quien-se-llevo-mi-grati-portada.jpg">Descargar portada</a></div></div><div>
+<p class="cuando"><b>Lun 28 dic</b> · 19:00</p><h3>¿Quién se llevó mi grati?</h3>
+<div class="tabs" role="group" aria-label="Red social"><button type="button" data-red="tk" aria-pressed="true">TikTok</button><button type="button" data-red="ig" aria-pressed="false">Instagram</button><button type="button" data-red="fb" aria-pressed="false">Facebook</button><button type="button" data-red="yt" aria-pressed="false">YouTube</button></div>
+<div class="red" data-k="tk"><p class="tit">Me robaron la gratificación y revisamos las cámaras</p><div class="cap">Siete panetones. SIETE. ¿A ti cuánto te queda de la grati?
+
+Con lo que sobró alcanza: Dharma cuesta S/ 14.90, una sola vez (primeras 100 cuentas; después, S/ 19.90). Escribe DHARMA al WhatsApp 914 300 593.
+
+#gratificacion #grati #plata #humor #peru</div><div class="row"><button type="button" class="main" data-i="84">Copiar todo</button><button type="button" data-i="85">Solo título</button><button type="button" data-i="86">Solo descripción</button></div></div><div class="red" data-k="ig" hidden><p class="tit">El ladrón de tu grati vive en tu casa 💸</p><div class="cap">Regalos: S/ 640.
+7 panetones: S/ 175.
+«Un gustito»: S/ 370.
+Te queda: S/ 15.
+
+Etiqueta a quien ya no tiene ni para el pasaje.
+
+Dharma cuesta S/ 14.90, una sola vez, para las primeras 100 cuentas; después, S/ 19.90. Antes la pruebas 7 días gratis. Escribe DHARMA al WhatsApp 914 300 593.
+
+#gratificacion #humorperuano #plata #ahorro #peru</div><div class="row"><button type="button" class="main" data-i="87">Copiar todo</button><button type="button" data-i="88">Solo título</button><button type="button" data-i="89">Solo descripción</button></div></div><div class="red" data-k="fb" hidden><p class="tit">¿Cuánto te queda de la gratificación?</p><div class="cap">A este le quedaron quince soles y culpó a un ladrón. Después revisaron las cámaras.
+
+Compártelo con quien dijo «este año sí la guardo».
+
+Y si te sobran quince soles, Dharma cuesta S/ 14.90, un solo pago: arma tu semana hora por hora. Es el precio de las primeras 100 cuentas; después, S/ 19.90.
+
+Pruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma
+¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA
+
+#Gratificación #Humor #Perú</div><div class="row"><button type="button" class="main" data-i="90">Copiar todo</button><button type="button" data-i="91">Solo título</button><button type="button" data-i="92">Solo descripción</button></div></div><div class="red" data-k="yt" hidden><p class="tit">¿Quién se llevó mi gratificación? Revisamos las cámaras</p><div class="cap">S/ 1200 el día quince. Quince soles hoy. El ladrón estaba más cerca de lo que creía.
+
+Dharma se paga una sola vez: S/ 14.90, precio de las primeras 100 cuentas. Después, S/ 19.90. Antes la pruebas 7 días gratis: xapiensys.com
+
+#gratificacion #humor #peru</div><div class="row"><button type="button" class="main" data-i="93">Copiar título</button><button type="button" class="main" data-i="94">Copiar descripción</button></div></div>
+<p class="com"><b>Primer comentario:</b> ¿Cuánto te queda de la grati? Responde con un emoji.</p>
+<div class="row"><button type="button" data-i="95">Copiar comentario</button></div></div></article><article class="reel" id="r07"><div><video controls playsinline preload="none" poster="reels/portadas/r07.jpg" src="reels/r07.mp4" aria-label="¿Dónde está la trampa? S/ 14.90 una sola vez"></video><div class="bajas"><a class="baja main" href="reels/r07.mp4" download="12-29-donde-esta-la-trampa-s-14-90-una-sola.mp4">Descargar video</a><a class="baja" href="reels/portadas/r07.jpg" download="12-29-donde-esta-la-trampa-s-14-90-una-sola-portada.jpg">Descargar portada</a></div></div><div>
+<p class="cuando"><b>Mar 29 dic</b> · 19:00</p><h3>¿Dónde está la trampa? S/ 14.90 una sola vez</h3>
+<div class="tabs" role="group" aria-label="Red social"><button type="button" data-red="tk" aria-pressed="true">TikTok</button><button type="button" data-red="ig" aria-pressed="false">Instagram</button><button type="button" data-red="fb" aria-pressed="false">Facebook</button><button type="button" data-red="yt" aria-pressed="false">YouTube</button></div>
+<div class="red" data-k="tk"><p class="tit">Busqué la trampa y no hay mensualidad</p><div class="cap">S/ 14.90, una sola vez. Es el precio de las primeras 100 cuentas; después, S/ 19.90.
+
+Primero la pruebas 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.
+
+#apps #ahorro #suscripciones #productividad #peru</div><div class="row"><button type="button" class="main" data-i="96">Copiar todo</button><button type="button" data-i="97">Solo título</button><button type="button" data-i="98">Solo descripción</button></div></div><div class="red" data-k="ig" hidden><p class="tit">¿Y en marzo? En marzo, tampoco</p><div class="cap">Otra app que no te cobra cada mes. Dharma se paga una sola vez: S/ 14.90 para las primeras 100 cuentas y S/ 19.90 después.
+
+Primero la usas 7 días gratis, sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.
+
+Cuenta cuántas suscripciones pagas al mes y déjalo en los comentarios.
+
+#ahorro #apps #suscripciones #productividad #finanzaspersonales</div><div class="row"><button type="button" class="main" data-i="99">Copiar todo</button><button type="button" data-i="100">Solo título</button><button type="button" data-i="101">Solo descripción</button></div></div><div class="red" data-k="fb" hidden><p class="tit">Una app que se paga una sola vez</p><div class="cap">Sin mensualidad y sin renovación. Dharma cuesta S/ 14.90, un solo pago: es el precio de las primeras 100 cuentas. Después, S/ 19.90.
+
+Arma tu semana hora por hora, y puedes usarla 7 días gratis antes de decidir.
+
+Pruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma
+¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA
+
+#Ahorro #Apps #Perú</div><div class="row"><button type="button" class="main" data-i="102">Copiar todo</button><button type="button" data-i="103">Solo título</button><button type="button" data-i="104">Solo descripción</button></div></div><div class="red" data-k="yt" hidden><p class="tit">Una app sin suscripción: S/ 14.90 y ya. ¿Dónde está la trampa?</p><div class="cap">Al mes, nada. Al año, nada. En marzo, tampoco.
+
+Dharma se paga una sola vez: S/ 14.90, precio de las primeras 100 cuentas. Después, S/ 19.90.
+
+Antes la pruebas 7 días gratis, sin tarjeta: xapiensys.com
+O escribe DHARMA al WhatsApp 914 300 593.
+
+#apps #ahorro #productividad</div><div class="row"><button type="button" class="main" data-i="105">Copiar título</button><button type="button" class="main" data-i="106">Copiar descripción</button></div></div>
+<p class="com"><b>Primer comentario:</b> ¿Cuántas suscripciones pagas al mes? Cuéntalas, da miedo.</p>
+<div class="row"><button type="button" data-i="107">Copiar comentario</button></div></div></article><article class="reel" id="r16"><div><video controls playsinline preload="none" poster="reels/portadas/r16.jpg" src="reels/r16.mp4" aria-label="El 2027 te entrevista"></video><div class="bajas"><a class="baja main" href="reels/r16.mp4" download="12-30-el-2027-te-entrevista.mp4">Descargar video</a><a class="baja" href="reels/portadas/r16.jpg" download="12-30-el-2027-te-entrevista-portada.jpg">Descargar portada</a></div></div><div>
+<p class="cuando"><b>Mié 30 dic</b> · 12:30</p><h3>El 2027 te entrevista</h3>
+<div class="tabs" role="group" aria-label="Red social"><button type="button" data-red="tk" aria-pressed="true">TikTok</button><button type="button" data-red="ig" aria-pressed="false">Instagram</button><button type="button" data-red="fb" aria-pressed="false">Facebook</button><button type="button" data-red="yt" aria-pressed="false">YouTube</button></div>
+<div class="red" data-k="tk"><p class="tit">El 2027 me hizo una entrevista de trabajo</p><div class="cap">«¿Por qué dejó el gimnasio?» Diferencias creativas. ¿Tú qué habrías respondido?
+
+Se llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.
+
+#2027 #entrevistadetrabajo #propositos2027 #humor #peru</div><div class="row"><button type="button" class="main" data-i="108">Copiar todo</button><button type="button" data-i="109">Solo título</button><button type="button" data-i="110">Solo descripción</button></div></div><div class="red" data-k="ig" hidden><p class="tit">«Nueve años de experiencia haciendo propósitos»</p><div class="cap">¿Cumpliéndolos? No, haciéndolos.
+
+Guárdalo para tu próxima entrevista y etiqueta a quien siempre empieza el lunes.
+
+Dharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.
+
+#propositos2027 #entrevistadetrabajo #humorperuano #añonuevo #2027</div><div class="row"><button type="button" class="main" data-i="111">Copiar todo</button><button type="button" data-i="112">Solo título</button><button type="button" data-i="113">Solo descripción</button></div></div><div class="red" data-k="fb" hidden><p class="tit">Si el 2027 te entrevistara, ¿te contrataría?</p><div class="cap">Experiencia con propósitos: nueve años. ¿Cumplidos? Esa es otra pregunta.
+
+Preséntate con un plan. Dharma arma tu semana hora por hora y los primeros siete días son de prueba.
+
+Pruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma
+¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA
+
+#AñoNuevo #Propósitos2027 #Humor</div><div class="row"><button type="button" class="main" data-i="114">Copiar todo</button><button type="button" data-i="115">Solo título</button><button type="button" data-i="116">Solo descripción</button></div></div><div class="red" data-k="yt" hidden><p class="tit">El 2027 te entrevista y no vas bien</p><div class="cap">Nueve años de experiencia haciendo propósitos. Disponibilidad: el lunes. Menos mal que esta vez trae un plan.
+
+Dharma arma tu semana hora por hora. Pruébala 7 días gratis, sin tarjeta: xapiensys.com
+O escribe DHARMA al WhatsApp 914 300 593.
+
+#2027 #humor #propositos2027</div><div class="row"><button type="button" class="main" data-i="117">Copiar título</button><button type="button" class="main" data-i="118">Copiar descripción</button></div></div>
+<p class="com"><b>Primer comentario:</b> ¿Por qué dejaste el gimnasio? Respuesta de entrevista, por favor.</p>
+<div class="row"><button type="button" data-i="119">Copiar comentario</button></div></div></article><article class="reel" id="r08"><div><video controls playsinline preload="none" poster="reels/portadas/r08.jpg" src="reels/r08.mp4" aria-label="Las 12 uvas, pero con hora"></video><div class="bajas"><a class="baja main" href="reels/r08.mp4" download="12-30-las-12-uvas-pero-con-hora.mp4">Descargar video</a><a class="baja" href="reels/portadas/r08.jpg" download="12-30-las-12-uvas-pero-con-hora-portada.jpg">Descargar portada</a></div></div><div>
+<p class="cuando"><b>Mié 30 dic</b> · 19:00</p><h3>Las 12 uvas, pero con hora</h3>
+<div class="tabs" role="group" aria-label="Red social"><button type="button" data-red="tk" aria-pressed="true">TikTok</button><button type="button" data-red="ig" aria-pressed="false">Instagram</button><button type="button" data-red="fb" aria-pressed="false">Facebook</button><button type="button" data-red="yt" aria-pressed="false">YouTube</button></div>
+<div class="red" data-k="tk"><p class="tit">Pides 12 deseos y no cumples ni uno. Es por esto</p><div class="cap">Son deseos, no son citas. Por eso no se cumplen. Comenta tu uva número uno, con hora.
+
+Se llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.
+
+#12uvas #añonuevo #propositos2027 #humor #peru</div><div class="row"><button type="button" class="main" data-i="120">Copiar todo</button><button type="button" data-i="121">Solo título</button><button type="button" data-i="122">Solo descripción</button></div></div><div class="red" data-k="ig" hidden><p class="tit">Un deseo sin hora es solo una uva 🍇</p><div class="cap">Uva 1: ponerme en forma. ¿Qué días?
+Uva 2: ahorrar. ¿Cuánto?
+Uva 3: ser feliz. ¿A qué hora?
+
+Guárdalo para mañana a las 12 y manda esto a quien se atora en la uva cuatro.
+
+Dharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.
+
+#12uvas #añonuevo #propositos2027 #humorperuano #añonuevo2027</div><div class="row"><button type="button" class="main" data-i="123">Copiar todo</button><button type="button" data-i="124">Solo título</button><button type="button" data-i="125">Solo descripción</button></div></div><div class="red" data-k="fb" hidden><p class="tit">¿Ya tienes tus 12 deseos para mañana?</p><div class="cap">Este año prueba algo distinto: a cada uva ponle un día y una hora. «Ponerme en forma» no dice nada; «lunes a las 7» sí.
+
+Dharma lo hace por ti y convierte tus deseos en una semana. ¿Cuál es tu primera uva?
+
+Pruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma
+¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA
+
+#AñoNuevo #12Uvas #Propósitos2027</div><div class="row"><button type="button" class="main" data-i="126">Copiar todo</button><button type="button" data-i="127">Solo título</button><button type="button" data-i="128">Solo descripción</button></div></div><div class="red" data-k="yt" hidden><p class="tit">Las 12 uvas de Año Nuevo, pero con día y hora</p><div class="cap">Uva uno: ponerme en forma. ¿Qué días? Uva dos: ahorrar. ¿Cuánto?
+
+Un deseo sin hora es solo una uva.
+
+Dharma arma tu semana hora por hora. Pruébala 7 días gratis, sin tarjeta: xapiensys.com
+O escribe DHARMA al WhatsApp 914 300 593.
+
+#añonuevo #12uvas #propositos2027</div><div class="row"><button type="button" class="main" data-i="129">Copiar título</button><button type="button" class="main" data-i="130">Copiar descripción</button></div></div>
+<p class="com"><b>Primer comentario:</b> Escribe tu uva número uno y a qué hora la vas a cumplir.</p>
+<div class="row"><button type="button" data-i="131">Copiar comentario</button></div></div></article><article class="reel" id="r09"><div><video controls playsinline preload="none" poster="reels/portadas/r09.jpg" src="reels/r09.mp4" aria-label="Las lentejas son sopa: rituales de Año Nuevo"></video><div class="bajas"><a class="baja main" href="reels/r09.mp4" download="12-31-las-lentejas-son-sopa-rituales-de-ano.mp4">Descargar video</a><a class="baja" href="reels/portadas/r09.jpg" download="12-31-las-lentejas-son-sopa-rituales-de-ano-portada.jpg">Descargar portada</a></div></div><div>
+<p class="cuando"><b>Jue 31 dic</b> · 13:00</p><h3>Las lentejas son sopa: rituales de Año Nuevo</h3>
+<div class="tabs" role="group" aria-label="Red social"><button type="button" data-red="tk" aria-pressed="true">TikTok</button><button type="button" data-red="ig" aria-pressed="false">Instagram</button><button type="button" data-red="fb" aria-pressed="false">Facebook</button><button type="button" data-red="yt" aria-pressed="false">YouTube</button></div>
+<div class="red" data-k="tk"><p class="tit">Las lentejas en el bolsillo son sopa</p><div class="cap">¿Cuál haces tú: lentejas, maleta, uvas o ropa amarilla?
+
+Se llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.
+
+#añonuevo #rituales #lentejas #humor #peru</div><div class="row"><button type="button" class="main" data-i="132">Copiar todo</button><button type="button" data-i="133">Solo título</button><button type="button" data-i="134">Solo descripción</button></div></div><div class="red" data-k="ig" hidden><p class="tit">Las lentejas son sopa</p><div class="cap">Ropa amarilla: sí.
+Lentejas en el bolsillo: sí.
+Maleta en la puerta: sí.
+Plan para el 2027: ¿qué plan?
+
+Manda esto a quien esta noche sale a correr con la maleta.
+
+Dharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.
+
+#añonuevo #ritualesdeañonuevo #humorperuano #31dediciembre #2027</div><div class="row"><button type="button" class="main" data-i="135">Copiar todo</button><button type="button" data-i="136">Solo título</button><button type="button" data-i="137">Solo descripción</button></div></div><div class="red" data-k="fb" hidden><p class="tit">¿Qué ritual no puede faltar en tu casa esta noche?</p><div class="cap">Lentejas, maleta, uvas o ropa amarilla. Cuéntalo en los comentarios y compártelo con la familia.
+
+Y mañana, un ritual más: armar tu semana con Dharma. Feliz año.
+
+Pruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma
+¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA
+
+#AñoNuevo #Rituales #Perú</div><div class="row"><button type="button" class="main" data-i="138">Copiar todo</button><button type="button" data-i="139">Solo título</button><button type="button" data-i="140">Solo descripción</button></div></div><div class="red" data-k="yt" hidden><p class="tit">Rituales de Año Nuevo: lentejas, maleta y cero plan</p><div class="cap">Ropa interior amarilla, lentejas en el bolsillo y maleta en la puerta. ¿Y el plan para el 2027?
+
+Dharma arma tu semana hora por hora. Pruébala 7 días gratis, sin tarjeta: xapiensys.com
+O escribe DHARMA al WhatsApp 914 300 593.
+
+#añonuevo #rituales #humor</div><div class="row"><button type="button" class="main" data-i="141">Copiar título</button><button type="button" class="main" data-i="142">Copiar descripción</button></div></div>
+<p class="com"><b>Primer comentario:</b> ¿Qué ritual haces tú: lentejas, maleta, uvas o ropa amarilla?</p>
+<div class="row"><button type="button" data-i="143">Copiar comentario</button></div></div></article><article class="reel" id="r10"><div><video controls playsinline preload="none" poster="reels/portadas/r10.jpg" src="reels/r10.mp4" aria-label="1 de enero, 3 de la tarde: hoy empiezo"></video><div class="bajas"><a class="baja main" href="reels/r10.mp4" download="01-01-1-de-enero-3-de-la-tarde-hoy-empiezo.mp4">Descargar video</a><a class="baja" href="reels/portadas/r10.jpg" download="01-01-1-de-enero-3-de-la-tarde-hoy-empiezo-portada.jpg">Descargar portada</a></div></div><div>
+<p class="cuando"><b>Vie 1 ene</b> · 15:00</p><h3>1 de enero, 3 de la tarde: hoy empiezo</h3>
+<div class="tabs" role="group" aria-label="Red social"><button type="button" data-red="tk" aria-pressed="true">TikTok</button><button type="button" data-red="ig" aria-pressed="false">Instagram</button><button type="button" data-red="fb" aria-pressed="false">Facebook</button><button type="button" data-red="yt" aria-pressed="false">YouTube</button></div>
+<div class="red" data-k="tk"><p class="tit">1 de enero, 3 p. m., «mañana empiezo»</p><div class="cap">Dijiste eso en el 2025. Hoy haz una sola cosa: camina diez minutos. Sí cuenta.
+
+Se llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.
+
+#añonuevo2027 #1deenero #habitos #propositos2027 #peru</div><div class="row"><button type="button" class="main" data-i="144">Copiar todo</button><button type="button" data-i="145">Solo título</button><button type="button" data-i="146">Solo descripción</button></div></div><div class="red" data-k="ig" hidden><p class="tit">Son las 3 de la tarde y todavía cuenta</p><div class="cap">No necesitas empezar el año con todo. Hoy haz una sola cosa: camina diez minutos.
+
+Guárdalo y comenta LISTO cuando vuelvas.
+
+Dharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.
+
+#1deenero #añonuevo2027 #habitos #propositos2027 #empezardenuevo</div><div class="row"><button type="button" class="main" data-i="147">Copiar todo</button><button type="button" data-i="148">Solo título</button><button type="button" data-i="149">Solo descripción</button></div></div><div class="red" data-k="fb" hidden><p class="tit">Feliz año. ¿Ya te levantaste?</p><div class="cap">Si recién estás viendo esto, no pasa nada: el 1 de enero también vale a las tres de la tarde. Sal a caminar diez minutos y ya empezaste.
+
+Mañana Dharma te arma una semana suave, para retomar sin exigirte de más.
+
+Pruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma
+¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA
+
+#FelizAño #2027 #Hábitos</div><div class="row"><button type="button" class="main" data-i="150">Copiar todo</button><button type="button" data-i="151">Solo título</button><button type="button" data-i="152">Solo descripción</button></div></div><div class="red" data-k="yt" hidden><p class="tit">1 de enero, 3 de la tarde: cómo empezar el año sin fallar</p><div class="cap">Feliz año. Son las tres de la tarde y todavía cuenta. Hoy haz una sola cosa: camina diez minutos.
+
+Dharma arma tu semana hora por hora. Pruébala 7 días gratis, sin tarjeta: xapiensys.com
+O escribe DHARMA al WhatsApp 914 300 593.
+
+#añonuevo #habitos #propositos2027</div><div class="row"><button type="button" class="main" data-i="153">Copiar título</button><button type="button" class="main" data-i="154">Copiar descripción</button></div></div>
+<p class="com"><b>Primer comentario:</b> ¿Ya te levantaste o estás viendo esto desde la cama?</p>
+<div class="row"><button type="button" data-i="155">Copiar comentario</button></div></div></article><article class="reel" id="r17"><div><video controls playsinline preload="none" poster="reels/portadas/r17.jpg" src="reels/r17.mp4" aria-label="Vengo por todo el año"></video><div class="bajas"><a class="baja main" href="reels/r17.mp4" download="01-02-vengo-por-todo-el-ano.mp4">Descargar video</a><a class="baja" href="reels/portadas/r17.jpg" download="01-02-vengo-por-todo-el-ano-portada.jpg">Descargar portada</a></div></div><div>
+<p class="cuando"><b>Sáb 2 ene</b> · 12:00</p><h3>Vengo por todo el año</h3>
+<div class="tabs" role="group" aria-label="Red social"><button type="button" data-red="tk" aria-pressed="true">TikTok</button><button type="button" data-red="ig" aria-pressed="false">Instagram</button><button type="button" data-red="fb" aria-pressed="false">Facebook</button><button type="button" data-red="yt" aria-pressed="false">YouTube</button></div>
+<div class="red" data-k="tk"><p class="tit">Fui a inscribirme al gimnasio y me sacaron el historial</p><div class="cap">2026: vino una vez, solo al baño. ¿Cuántos días fuiste tú?
+
+Se llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.
+
+#gimnasio #enero #propositos2027 #humor #peru</div><div class="row"><button type="button" class="main" data-i="156">Copiar todo</button><button type="button" data-i="157">Solo título</button><button type="button" data-i="158">Solo descripción</button></div></div><div class="red" data-k="ig" hidden><p class="tit">«Todavía lo recordamos» 🏋️</p><div class="cap">2024: 2 días.
+2025: 1 día.
+2026: solo al baño.
+
+Etiqueta a quien ya pagó el año completo otra vez.
+
+Dharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.
+
+#gimnasio #propositos2027 #humorperuano #enero #gym</div><div class="row"><button type="button" class="main" data-i="159">Copiar todo</button><button type="button" data-i="160">Solo título</button><button type="button" data-i="161">Solo descripción</button></div></div><div class="red" data-k="fb" hidden><p class="tit">¿Ya te inscribiste otra vez en el gimnasio?</p><div class="cap">El problema no es la inscripción, es que nunca le pusiste día ni hora. Este año ponle hora antes de pagar.
+
+Dharma te arma la semana y, si faltas un día, te ayuda a reponerlo.
+
+Etiqueta a ese amigo que paga el año y va dos días.
+
+Pruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma
+¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA
+
+#Gimnasio #Enero #Humor</div><div class="row"><button type="button" class="main" data-i="162">Copiar todo</button><button type="button" data-i="163">Solo título</button><button type="button" data-i="164">Solo descripción</button></div></div><div class="red" data-k="yt" hidden><p class="tit">Inscribirse al gimnasio en enero: tercera temporada</p><div class="cap">«Vengo por todo el año». En recepción todavía lo recuerdan, y no por entrenar.
+
+Dharma arma tu semana hora por hora. Pruébala 7 días gratis, sin tarjeta: xapiensys.com
+O escribe DHARMA al WhatsApp 914 300 593.
+
+#gimnasio #enero #humor</div><div class="row"><button type="button" class="main" data-i="165">Copiar título</button><button type="button" class="main" data-i="166">Copiar descripción</button></div></div>
+<p class="com"><b>Primer comentario:</b> ¿Cuántos días fuiste al gimnasio en el 2026? El baño no cuenta.</p>
+<div class="row"><button type="button" data-i="167">Copiar comentario</button></div></div></article><article class="reel" id="r11"><div><video controls playsinline preload="none" poster="reels/portadas/r11.jpg" src="reels/r11.mp4" aria-label="Tú en 3D: hoy y el que quieres ser"></video><div class="bajas"><a class="baja main" href="reels/r11.mp4" download="01-02-tu-en-3d-hoy-y-el-que-quieres-ser.mp4">Descargar video</a><a class="baja" href="reels/portadas/r11.jpg" download="01-02-tu-en-3d-hoy-y-el-que-quieres-ser-portada.jpg">Descargar portada</a></div></div><div>
+<p class="cuando"><b>Sáb 2 ene</b> · 19:00</p><h3>Tú en 3D: hoy y el que quieres ser</h3>
+<div class="tabs" role="group" aria-label="Red social"><button type="button" data-red="tk" aria-pressed="true">TikTok</button><button type="button" data-red="ig" aria-pressed="false">Instagram</button><button type="button" data-red="fb" aria-pressed="false">Facebook</button><button type="button" data-red="yt" aria-pressed="false">YouTube</button></div>
+<div class="red" data-k="tk"><p class="tit">Me hice en 3D y esta app no me mintió</p><div class="cap">Primero, tú hoy. Después, el que quieres ser. ¿Qué ropa le pondrías?
+
+Se llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.
+
+#gamer #3d #habitos #personaje #apps</div><div class="row"><button type="button" class="main" data-i="168">Copiar todo</button><button type="button" data-i="169">Solo título</button><button type="button" data-i="170">Solo descripción</button></div></div><div class="red" data-k="ig" hidden><p class="tit">Jugador 1, listo 🎮</p><div class="cap">Tu personaje de hoy, sin mentirte, y el que quieres ser. Eliges qué hacer y eso entra en tu semana, con hora y todo.
+
+El personaje no entrena por ti, pero te recuerda a dónde vas.
+
+Dharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.
+
+#gamer #habitos #3d #entrenamiento #apps</div><div class="row"><button type="button" class="main" data-i="171">Copiar todo</button><button type="button" data-i="172">Solo título</button><button type="button" data-i="173">Solo descripción</button></div></div><div class="red" data-k="fb" hidden><p class="tit">¿Y si organizarte se pareciera a un videojuego?</p><div class="cap">En Dharma creas tu personaje en 3D, eliges a dónde quieres llegar y la app pone cada paso en tu semana. Cada cosa que cumples suma puntos.
+
+Pruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma
+¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA
+
+#Hábitos #Videojuegos #Apps</div><div class="row"><button type="button" class="main" data-i="174">Copiar todo</button><button type="button" data-i="175">Solo título</button><button type="button" data-i="176">Solo descripción</button></div></div><div class="red" data-k="yt" hidden><p class="tit">Tu personaje en 3D: cómo estás hoy y a dónde quieres llegar</p><div class="cap">Creas tu personaje, eliges a dónde quieres llegar y lo que tienes que hacer entra en tu semana, con hora.
+
+El personaje no entrena por ti.
+
+Dharma arma tu semana hora por hora. Pruébala 7 días gratis, sin tarjeta: xapiensys.com
+O escribe DHARMA al WhatsApp 914 300 593.
+
+#gaming #habitos #3d</div><div class="row"><button type="button" class="main" data-i="177">Copiar título</button><button type="button" class="main" data-i="178">Copiar descripción</button></div></div>
+<p class="com"><b>Primer comentario:</b> ¿Qué ropa le pondrías a tu personaje?</p>
+<div class="row"><button type="button" data-i="179">Copiar comentario</button></div></div></article><article class="reel" id="r18"><div><video controls playsinline preload="none" poster="reels/portadas/r18.jpg" src="reels/r18.mp4" aria-label="Nueve alarmas para el lunes"></video><div class="bajas"><a class="baja main" href="reels/r18.mp4" download="01-03-nueve-alarmas-para-el-lunes.mp4">Descargar video</a><a class="baja" href="reels/portadas/r18.jpg" download="01-03-nueve-alarmas-para-el-lunes-portada.jpg">Descargar portada</a></div></div><div>
+<p class="cuando"><b>Dom 3 ene</b> · 19:00</p><h3>Nueve alarmas para el lunes</h3>
+<div class="tabs" role="group" aria-label="Red social"><button type="button" data-red="tk" aria-pressed="true">TikTok</button><button type="button" data-red="ig" aria-pressed="false">Instagram</button><button type="button" data-red="fb" aria-pressed="false">Facebook</button><button type="button" data-red="yt" aria-pressed="false">YouTube</button></div>
+<div class="red" data-k="tk"><p class="tit">POV: pones nueve alarmas para el lunes</p><div class="cap">5:00, 5:10, 5:40 y la de las 8:50, que es la buena. ¿Cuántas tienes tú?
+
+Mañana arranca un reto de 7 días, gratis: escribe RETO al WhatsApp 914 300 593.
+
+#lunes #alarma #propositos2027 #humor #peru</div><div class="row"><button type="button" class="main" data-i="180">Copiar todo</button><button type="button" data-i="181">Solo título</button><button type="button" data-i="182">Solo descripción</button></div></div><div class="red" data-k="ig" hidden><p class="tit">La última alarma es la buena ⏰</p><div class="cap">5:00 «Ahora sí».
+5:10 «Cinco minutitos».
+5:40 «Ya, en serio».
+8:50 «¡El trabajo!».
+
+Etiqueta a quien despierta a toda la casa menos a sí mismo.
+
+Mañana empieza el reto de 7 días: gratis y sin tarjeta. Escribe RETO al WhatsApp 914 300 593.
+
+#lunes #alarma #humorperuano #propositos2027 #reto7dias</div><div class="row"><button type="button" class="main" data-i="183">Copiar todo</button><button type="button" data-i="184">Solo título</button><button type="button" data-i="185">Solo descripción</button></div></div><div class="red" data-k="fb" hidden><p class="tit">¿Cuántas alarmas pones para levantarte el lunes?</p><div class="cap">Él puso nueve. El problema no era la alarma, era no saber para qué se levantaba.
+
+Mañana, lunes 4 de enero, empezamos un reto de 7 días: armas tu semana gratis con Dharma y vas marcando lo que cumples.
+
+Para entrar, escribe RETO por WhatsApp: https://wa.me/51914300593?text=RETO
+
+#Lunes #Reto #Humor</div><div class="row"><button type="button" class="main" data-i="186">Copiar todo</button><button type="button" data-i="187">Solo título</button><button type="button" data-i="188">Solo descripción</button></div></div><div class="red" data-k="yt" hidden><p class="tit">Nueve alarmas para el lunes y ninguna funciona</p><div class="cap">5:00, 5:10, 5:40... ¿Y para qué te levantas a las cinco?
+
+Mañana arranca un reto de 7 días con Dharma, gratis y sin tarjeta: xapiensys.com
+Escribe RETO al WhatsApp 914 300 593.
+
+#lunes #humor #propositos2027</div><div class="row"><button type="button" class="main" data-i="189">Copiar título</button><button type="button" class="main" data-i="190">Copiar descripción</button></div></div>
+<p class="com"><b>Primer comentario:</b> ¿Cuántas alarmas tienes puestas para mañana? Confiesa.</p>
+<div class="row"><button type="button" data-i="191">Copiar comentario</button></div></div></article></div></section>
+</main>
+<script>
+{const textos=["POV: mañana es Nochebuena y vas a regalar otra taza\n\nSuelta la taza. Regala una semana ordenada: S/ 14.90, una sola vez, y se activa con su correo.\n\nEscribe REGALO al WhatsApp 914 300 593.\n\n#regalosdenavidad #nochebuena #navidad #humor #peru","POV: mañana es Nochebuena y vas a regalar otra taza","Suelta la taza. Regala una semana ordenada: S/ 14.90, una sola vez, y se activa con su correo.\n\nEscribe REGALO al WhatsApp 914 300 593.\n\n#regalosdenavidad #nochebuena #navidad #humor #peru","Suelta la taza 🎁\n\nTres años seguidos regalando lo mismo. Este año regala Dharma: le arma la semana hora por hora.\n\nS/ 14.90, un solo pago. Se activa con su correo, sin envolver nada.\n\nEscribe REGALO al WhatsApp 914 300 593.\n\nManda este reel a quien siempre regala tazas.\n\n#regalosdenavidad #nochebuena #navidadperu #regalosoriginales #humorperuano","Suelta la taza 🎁","Tres años seguidos regalando lo mismo. Este año regala Dharma: le arma la semana hora por hora.\n\nS/ 14.90, un solo pago. Se activa con su correo, sin envolver nada.\n\nEscribe REGALO al WhatsApp 914 300 593.\n\nManda este reel a quien siempre regala tazas.\n\n#regalosdenavidad #nochebuena #navidadperu #regalosoriginales #humorperuano","¿Todavía te falta un regalo para mañana?\n\nNo tienes que salir a buscar tienda ni hacer cola. Regala Dharma, una app que arma la semana hora por hora: trabajo, comida, ejercicio y descanso.\n\nCuesta S/ 14.90, un solo pago. Nos das el correo de la persona y se la activamos.\n\nPídela por WhatsApp: https://wa.me/51914300593?text=REGALO\n\n#Navidad #Regalos #Perú","¿Todavía te falta un regalo para mañana?","No tienes que salir a buscar tienda ni hacer cola. Regala Dharma, una app que arma la semana hora por hora: trabajo, comida, ejercicio y descanso.\n\nCuesta S/ 14.90, un solo pago. Nos das el correo de la persona y se la activamos.\n\nPídela por WhatsApp: https://wa.me/51914300593?text=REGALO\n\n#Navidad #Regalos #Perú","Regalo de Navidad de última hora que no es otra taza","Mañana es Nochebuena y sigues sin regalo. Regala Dharma, la app que arma la semana hora por hora.\n\nS/ 14.90, un solo pago. Se activa con el correo de esa persona, así que no hay nada que envolver.\n\nEscribe REGALO al WhatsApp 914 300 593.\n\n#navidad #regalos #peru","¿Cuántas tazas te han regalado en tu vida? Sé sincero.","Papá Noel revisando mis propósitos del 2026\n\nGimnasio: dos días. ¿Y a ti cuántos te duró?\n\nSe llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.\n\n#papanoel #navidad #propositos #humor #peru","Papá Noel revisando mis propósitos del 2026","Gimnasio: dos días. ¿Y a ti cuántos te duró?\n\nSe llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.\n\n#papanoel #navidad #propositos #humor #peru","Papá Noel sacó la lista 🎅\n\nGimnasio: dos días.\nAhorrar: hubo ofertas.\nRegalo: pediste un Play.\n\nEtiqueta a quien pagó el gimnasio y no volvió.\n\nDharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.\n\n#papanoel #navidad #propositos #humorperuano #nochebuena","Papá Noel sacó la lista 🎅","Gimnasio: dos días.\nAhorrar: hubo ofertas.\nRegalo: pediste un Play.\n\nEtiqueta a quien pagó el gimnasio y no volvió.\n\nDharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.\n\n#papanoel #navidad #propositos #humorperuano #nochebuena","Papá Noel vino a cobrar tus propósitos del 2026\n\nCompártelo en el grupo de la familia antes de la cena. Alguien se va a sentir aludido.\n\nPara que el 2027 salga mejor está Dharma: arma tu semana hora por hora y tú solo vas marcando.\n\nPruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma\n¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA\n\n#Navidad #PapáNoel #Humor","Papá Noel vino a cobrar tus propósitos del 2026","Compártelo en el grupo de la familia antes de la cena. Alguien se va a sentir aludido.\n\nPara que el 2027 salga mejor está Dharma: arma tu semana hora por hora y tú solo vas marcando.\n\nPruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma\n¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA\n\n#Navidad #PapáNoel #Humor","Papá Noel revisó tus propósitos del 2026 y no salió bien","Gimnasio: dos días. Ahorrar: hubo ofertas. Papá Noel sacó la lista y no hay cómo defenderse.\n\nDharma arma tu semana hora por hora. Pruébala 7 días gratis, sin tarjeta: xapiensys.com\nO escribe DHARMA al WhatsApp 914 300 593.\n\n#navidad #papanoel #humor","¿Cuántos días duró tu gimnasio este año? Yo no juzgo, Papá Noel sí.","POV: la tía te pregunta por el trabajo en plena cena\n\n«¿Y la enamorada?» También buscando, tía. ¿Qué te preguntó la tuya este año?\n\nSe llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.\n\n#navidad #familia #tias #humor #peru","POV: la tía te pregunta por el trabajo en plena cena","«¿Y la enamorada?» También buscando, tía. ¿Qué te preguntó la tuya este año?\n\nSe llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.\n\n#navidad #familia #tias #humor #peru","La tía no vino a cenar, vino a interrogar 🎄\n\n«¿Y el trabajo?»\n«¿Y la enamorada?»\n«Tu primo ya tiene depa».\n\nEtiqueta al primo que siempre sale ganando.\n\nDharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.\n\n#navidadperu #tias #familia #humorperuano #25dediciembre","La tía no vino a cenar, vino a interrogar 🎄","«¿Y el trabajo?»\n«¿Y la enamorada?»\n«Tu primo ya tiene depa».\n\nEtiqueta al primo que siempre sale ganando.\n\nDharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.\n\n#navidadperu #tias #familia #humorperuano #25dediciembre","¿Qué te preguntó tu tía en la cena de Navidad?\n\nEl trabajo, la enamorada, el depa del primo. Todos pasamos por ese interrogatorio.\n\nCuéntalo en los comentarios y etiqueta a esa tía, con cariño.\n\nPara que el próximo año tengas qué contestar está Dharma: arma tu semana hora por hora.\n\nPruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma\n¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA\n\n#Navidad #Familia #Humor","¿Qué te preguntó tu tía en la cena de Navidad?","El trabajo, la enamorada, el depa del primo. Todos pasamos por ese interrogatorio.\n\nCuéntalo en los comentarios y etiqueta a esa tía, con cariño.\n\nPara que el próximo año tengas qué contestar está Dharma: arma tu semana hora por hora.\n\nPruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma\n¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA\n\n#Navidad #Familia #Humor","La tía en Navidad: «¿Y el trabajo, hijito?»","Primero el trabajo, después la enamorada y al final el depa del primo. Nadie sale vivo de esa mesa.\n\nDharma arma tu semana hora por hora. Pruébala 7 días gratis, sin tarjeta: xapiensys.com\nO escribe DHARMA al WhatsApp 914 300 593.\n\n#navidad #familia #humor","¿Qué te preguntó tu tía este año? Cuéntalo, aquí no juzgamos.","Son las 11 a. m. y no hice nada\n\nNo es día perdido. Tocas «Me atrasé» y tienes un plan nuevo desde esta hora.\n\nSe llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.\n\n#productividad #organizacion #rutina #procrastinar #peru","Son las 11 a. m. y no hice nada","No es día perdido. Tocas «Me atrasé» y tienes un plan nuevo desde esta hora.\n\nSe llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.\n\n#productividad #organizacion #rutina #procrastinar #peru","El día no se perdió, solo cambió de hora\n\nSon las once y no hiciste nada. En vez de esperar a mañana, tocas «Me atrasé»: lo que entra, entra, y lo demás se repone.\n\nGuárdalo para tu próxima mañana perdida.\n\nDharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.\n\n#productividad #organizacion #rutinadiaria #procrastinacion #habitos","El día no se perdió, solo cambió de hora","Son las once y no hiciste nada. En vez de esperar a mañana, tocas «Me atrasé»: lo que entra, entra, y lo demás se repone.\n\nGuárdalo para tu próxima mañana perdida.\n\nDharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.\n\n#productividad #organizacion #rutinadiaria #procrastinacion #habitos","¿Te levantaste tarde y sientes que ya perdiste el día?\n\nDharma tiene un botón para eso: «Me atrasé». Lo tocas y te arma un plan nuevo desde la hora que es. Lo que no entra hoy se repone después.\n\nPruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma\n¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA\n\n#Organización #Productividad #Rutina","¿Te levantaste tarde y sientes que ya perdiste el día?","Dharma tiene un botón para eso: «Me atrasé». Lo tocas y te arma un plan nuevo desde la hora que es. Lo que no entra hoy se repone después.\n\nPruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma\n¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA\n\n#Organización #Productividad #Rutina","Son las 11 y no hiciste nada: cómo recuperar el día","El día no se perdió, solo cambió de hora. Tocas «Me atrasé» y Dharma rehace el plan desde ese momento.\n\nDharma arma tu semana hora por hora. Pruébala 7 días gratis, sin tarjeta: xapiensys.com\nO escribe DHARMA al WhatsApp 914 300 593.\n\n#productividad #organizacion #rutina","¿A qué hora te levantaste hoy? Sin mentir.","Fui a devolver mi regalo y Papá Noel me sacó la boleta\n\nPedí tiempo y me trajo medias. Resulta que el tiempo ya me lo había dado. ¿Cuántas horas te comió el celular ayer?\n\nSe llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.\n\n#papanoel #navidad #tiempo #humor #peru","Fui a devolver mi regalo y Papá Noel me sacó la boleta","Pedí tiempo y me trajo medias. Resulta que el tiempo ya me lo había dado. ¿Cuántas horas te comió el celular ayer?\n\nSe llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.\n\n#papanoel #navidad #tiempo #humor #peru","No hay cambio ni devolución 🧾\n\nCelular: 6 horas.\nDecir «ya voy»: 2 horas.\nElegir qué ver: 1 hora.\n\nManda esto a quien dice que no le alcanza el día.\n\nDharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.\n\n#papanoel #navidad #humorperuano #productividad #26dediciembre","No hay cambio ni devolución 🧾","Celular: 6 horas.\nDecir «ya voy»: 2 horas.\nElegir qué ver: 1 hora.\n\nManda esto a quien dice que no le alcanza el día.\n\nDharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.\n\n#papanoel #navidad #humorperuano #productividad #26dediciembre","¿También te regalaron medias?\n\nÉl fue a devolverlas y salió con la boleta de todas las horas que perdió ayer.\n\nLas horas de ayer no se devuelven, pero las de mañana se pueden ordenar. Eso hace Dharma con tu semana.\n\nPruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma\n¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA\n\n#Navidad #PapáNoel #Humor","¿También te regalaron medias?","Él fue a devolverlas y salió con la boleta de todas las horas que perdió ayer.\n\nLas horas de ayer no se devuelven, pero las de mañana se pueden ordenar. Eso hace Dharma con tu semana.\n\nPruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma\n¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA\n\n#Navidad #PapáNoel #Humor","Papá Noel no acepta devoluciones","Pidió tiempo y le tocaron medias. Cuando fue a reclamar, Papá Noel le mostró en qué se le fueron las 24 horas.\n\nDharma arma tu semana hora por hora. Pruébala 7 días gratis, sin tarjeta: xapiensys.com\nO escribe DHARMA al WhatsApp 914 300 593.\n\n#navidad #papanoel #humor","¿Cuántas horas te comió el celular ayer? Revísalo y vuelve.","Una app que te arma la semana en 3 toques\n\nDices a qué hora te levantas y qué necesitas. Lo demás ya sale con hora, y no instalas nada.\n\nSe llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.\n\n#apps #productividad #organizacion #habitos #estudiantes","Una app que te arma la semana en 3 toques","Dices a qué hora te levantas y qué necesitas. Lo demás ya sale con hora, y no instalas nada.\n\nSe llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.\n\n#apps #productividad #organizacion #habitos #estudiantes","Tu semana armada en 3 toques\n\n1. Armar mi semana.\n2. A qué hora te levantas.\n3. Qué necesitas.\n\nTrabajo, comida, ejercicio y descanso, hora por hora. Tú solo vas marcando.\n\nGuárdalo para el domingo.\n\nDharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.\n\n#productividad #organizacion #appsutiles #habitos #planificacion","Tu semana armada en 3 toques","1. Armar mi semana.\n2. A qué hora te levantas.\n3. Qué necesitas.\n\nTrabajo, comida, ejercicio y descanso, hora por hora. Tú solo vas marcando.\n\nGuárdalo para el domingo.\n\nDharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.\n\n#productividad #organizacion #appsutiles #habitos #planificacion","¿No sabes por dónde empezar a ordenar tu semana?\n\nCon Dharma son tres toques: armar mi semana, a qué hora te levantas y qué necesitas. La app reparte trabajo, comida, ejercicio y descanso, hora por hora.\n\nSe abre en el navegador de tu celular, sin instalar nada.\n\nPruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma\n¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA\n\n#Organización #Apps #Productividad","¿No sabes por dónde empezar a ordenar tu semana?","Con Dharma son tres toques: armar mi semana, a qué hora te levantas y qué necesitas. La app reparte trabajo, comida, ejercicio y descanso, hora por hora.\n\nSe abre en el navegador de tu celular, sin instalar nada.\n\nPruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma\n¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA\n\n#Organización #Apps #Productividad","Cómo organizar tu semana en 3 toques (app gratis 7 días)","1. Tocas «armar mi semana».\n2. Dices a qué hora te levantas.\n3. Eliges qué necesitas.\n\nDharma pone trabajo, comida, ejercicio y descanso, hora por hora. No tienes que instalar nada.\n\nDharma arma tu semana hora por hora. Pruébala 7 días gratis, sin tarjeta: xapiensys.com\nO escribe DHARMA al WhatsApp 914 300 593.\n\n#productividad #apps #organizacion","¿Qué ordenarías primero: tu día, tus estudios, un proyecto o tu energía?","«Este año SÍ voy al gimnasio» 😐\n\nFeliz día de los inocentes. Etiqueta a quien lo dice todos los años.\n\nSe llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.\n\n#diadelosinocentes #gimnasio #propositos2027 #humor #peru","«Este año SÍ voy al gimnasio» 😐","Feliz día de los inocentes. Etiqueta a quien lo dice todos los años.\n\nSe llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.\n\n#diadelosinocentes #gimnasio #propositos2027 #humor #peru","Inocente el que se lo creyó\n\n«Voy al gimnasio».\n«Voy a ahorrar».\n«Me voy a levantar a las cinco».\n\nEtiqueta a quien lo dice en serio desde el 2019.\n\nDharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.\n\n#diadelosinocentes #propositos2027 #humorperuano #gimnasio #28dediciembre","Inocente el que se lo creyó","«Voy al gimnasio».\n«Voy a ahorrar».\n«Me voy a levantar a las cinco».\n\nEtiqueta a quien lo dice en serio desde el 2019.\n\nDharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.\n\n#diadelosinocentes #propositos2027 #humorperuano #gimnasio #28dediciembre","La broma que todos nos hacemos cada diciembre\n\n«Este año sí voy al gimnasio». Feliz día de los inocentes.\n\nSi esta vez va en serio, ponle día y hora. Eso hace Dharma con tus propósitos.\n\nEtiqueta a ese amigo que lo promete todos los años.\n\nPruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma\n¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA\n\n#DíaDeLosInocentes #Humor #Propósitos2027","La broma que todos nos hacemos cada diciembre","«Este año sí voy al gimnasio». Feliz día de los inocentes.\n\nSi esta vez va en serio, ponle día y hora. Eso hace Dharma con tus propósitos.\n\nEtiqueta a ese amigo que lo promete todos los años.\n\nPruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma\n¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA\n\n#DíaDeLosInocentes #Humor #Propósitos2027","«Este año sí voy al gimnasio»: feliz día de los inocentes","La broma más repetida de cada año nuevo. ¿En serio? Entonces, ¿qué día y a qué hora?\n\nDharma arma tu semana hora por hora. Pruébala 7 días gratis, sin tarjeta: xapiensys.com\nO escribe DHARMA al WhatsApp 914 300 593.\n\n#diadelosinocentes #humor #gimnasio","Etiqueta a quien dice «este año sí» desde el 2019.","Me robaron la gratificación y revisamos las cámaras\n\nSiete panetones. SIETE. ¿A ti cuánto te queda de la grati?\n\nCon lo que sobró alcanza: Dharma cuesta S/ 14.90, una sola vez (primeras 100 cuentas; después, S/ 19.90). Escribe DHARMA al WhatsApp 914 300 593.\n\n#gratificacion #grati #plata #humor #peru","Me robaron la gratificación y revisamos las cámaras","Siete panetones. SIETE. ¿A ti cuánto te queda de la grati?\n\nCon lo que sobró alcanza: Dharma cuesta S/ 14.90, una sola vez (primeras 100 cuentas; después, S/ 19.90). Escribe DHARMA al WhatsApp 914 300 593.\n\n#gratificacion #grati #plata #humor #peru","El ladrón de tu grati vive en tu casa 💸\n\nRegalos: S/ 640.\n7 panetones: S/ 175.\n«Un gustito»: S/ 370.\nTe queda: S/ 15.\n\nEtiqueta a quien ya no tiene ni para el pasaje.\n\nDharma cuesta S/ 14.90, una sola vez, para las primeras 100 cuentas; después, S/ 19.90. Antes la pruebas 7 días gratis. Escribe DHARMA al WhatsApp 914 300 593.\n\n#gratificacion #humorperuano #plata #ahorro #peru","El ladrón de tu grati vive en tu casa 💸","Regalos: S/ 640.\n7 panetones: S/ 175.\n«Un gustito»: S/ 370.\nTe queda: S/ 15.\n\nEtiqueta a quien ya no tiene ni para el pasaje.\n\nDharma cuesta S/ 14.90, una sola vez, para las primeras 100 cuentas; después, S/ 19.90. Antes la pruebas 7 días gratis. Escribe DHARMA al WhatsApp 914 300 593.\n\n#gratificacion #humorperuano #plata #ahorro #peru","¿Cuánto te queda de la gratificación?\n\nA este le quedaron quince soles y culpó a un ladrón. Después revisaron las cámaras.\n\nCompártelo con quien dijo «este año sí la guardo».\n\nY si te sobran quince soles, Dharma cuesta S/ 14.90, un solo pago: arma tu semana hora por hora. Es el precio de las primeras 100 cuentas; después, S/ 19.90.\n\nPruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma\n¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA\n\n#Gratificación #Humor #Perú","¿Cuánto te queda de la gratificación?","A este le quedaron quince soles y culpó a un ladrón. Después revisaron las cámaras.\n\nCompártelo con quien dijo «este año sí la guardo».\n\nY si te sobran quince soles, Dharma cuesta S/ 14.90, un solo pago: arma tu semana hora por hora. Es el precio de las primeras 100 cuentas; después, S/ 19.90.\n\nPruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma\n¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA\n\n#Gratificación #Humor #Perú","¿Quién se llevó mi gratificación? Revisamos las cámaras","S/ 1200 el día quince. Quince soles hoy. El ladrón estaba más cerca de lo que creía.\n\nDharma se paga una sola vez: S/ 14.90, precio de las primeras 100 cuentas. Después, S/ 19.90. Antes la pruebas 7 días gratis: xapiensys.com\n\n#gratificacion #humor #peru","¿Cuánto te queda de la grati? Responde con un emoji.","Busqué la trampa y no hay mensualidad\n\nS/ 14.90, una sola vez. Es el precio de las primeras 100 cuentas; después, S/ 19.90.\n\nPrimero la pruebas 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.\n\n#apps #ahorro #suscripciones #productividad #peru","Busqué la trampa y no hay mensualidad","S/ 14.90, una sola vez. Es el precio de las primeras 100 cuentas; después, S/ 19.90.\n\nPrimero la pruebas 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.\n\n#apps #ahorro #suscripciones #productividad #peru","¿Y en marzo? En marzo, tampoco\n\nOtra app que no te cobra cada mes. Dharma se paga una sola vez: S/ 14.90 para las primeras 100 cuentas y S/ 19.90 después.\n\nPrimero la usas 7 días gratis, sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.\n\nCuenta cuántas suscripciones pagas al mes y déjalo en los comentarios.\n\n#ahorro #apps #suscripciones #productividad #finanzaspersonales","¿Y en marzo? En marzo, tampoco","Otra app que no te cobra cada mes. Dharma se paga una sola vez: S/ 14.90 para las primeras 100 cuentas y S/ 19.90 después.\n\nPrimero la usas 7 días gratis, sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.\n\nCuenta cuántas suscripciones pagas al mes y déjalo en los comentarios.\n\n#ahorro #apps #suscripciones #productividad #finanzaspersonales","Una app que se paga una sola vez\n\nSin mensualidad y sin renovación. Dharma cuesta S/ 14.90, un solo pago: es el precio de las primeras 100 cuentas. Después, S/ 19.90.\n\nArma tu semana hora por hora, y puedes usarla 7 días gratis antes de decidir.\n\nPruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma\n¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA\n\n#Ahorro #Apps #Perú","Una app que se paga una sola vez","Sin mensualidad y sin renovación. Dharma cuesta S/ 14.90, un solo pago: es el precio de las primeras 100 cuentas. Después, S/ 19.90.\n\nArma tu semana hora por hora, y puedes usarla 7 días gratis antes de decidir.\n\nPruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma\n¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA\n\n#Ahorro #Apps #Perú","Una app sin suscripción: S/ 14.90 y ya. ¿Dónde está la trampa?","Al mes, nada. Al año, nada. En marzo, tampoco.\n\nDharma se paga una sola vez: S/ 14.90, precio de las primeras 100 cuentas. Después, S/ 19.90.\n\nAntes la pruebas 7 días gratis, sin tarjeta: xapiensys.com\nO escribe DHARMA al WhatsApp 914 300 593.\n\n#apps #ahorro #productividad","¿Cuántas suscripciones pagas al mes? Cuéntalas, da miedo.","El 2027 me hizo una entrevista de trabajo\n\n«¿Por qué dejó el gimnasio?» Diferencias creativas. ¿Tú qué habrías respondido?\n\nSe llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.\n\n#2027 #entrevistadetrabajo #propositos2027 #humor #peru","El 2027 me hizo una entrevista de trabajo","«¿Por qué dejó el gimnasio?» Diferencias creativas. ¿Tú qué habrías respondido?\n\nSe llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.\n\n#2027 #entrevistadetrabajo #propositos2027 #humor #peru","«Nueve años de experiencia haciendo propósitos»\n\n¿Cumpliéndolos? No, haciéndolos.\n\nGuárdalo para tu próxima entrevista y etiqueta a quien siempre empieza el lunes.\n\nDharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.\n\n#propositos2027 #entrevistadetrabajo #humorperuano #añonuevo #2027","«Nueve años de experiencia haciendo propósitos»","¿Cumpliéndolos? No, haciéndolos.\n\nGuárdalo para tu próxima entrevista y etiqueta a quien siempre empieza el lunes.\n\nDharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.\n\n#propositos2027 #entrevistadetrabajo #humorperuano #añonuevo #2027","Si el 2027 te entrevistara, ¿te contrataría?\n\nExperiencia con propósitos: nueve años. ¿Cumplidos? Esa es otra pregunta.\n\nPreséntate con un plan. Dharma arma tu semana hora por hora y los primeros siete días son de prueba.\n\nPruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma\n¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA\n\n#AñoNuevo #Propósitos2027 #Humor","Si el 2027 te entrevistara, ¿te contrataría?","Experiencia con propósitos: nueve años. ¿Cumplidos? Esa es otra pregunta.\n\nPreséntate con un plan. Dharma arma tu semana hora por hora y los primeros siete días son de prueba.\n\nPruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma\n¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA\n\n#AñoNuevo #Propósitos2027 #Humor","El 2027 te entrevista y no vas bien","Nueve años de experiencia haciendo propósitos. Disponibilidad: el lunes. Menos mal que esta vez trae un plan.\n\nDharma arma tu semana hora por hora. Pruébala 7 días gratis, sin tarjeta: xapiensys.com\nO escribe DHARMA al WhatsApp 914 300 593.\n\n#2027 #humor #propositos2027","¿Por qué dejaste el gimnasio? Respuesta de entrevista, por favor.","Pides 12 deseos y no cumples ni uno. Es por esto\n\nSon deseos, no son citas. Por eso no se cumplen. Comenta tu uva número uno, con hora.\n\nSe llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.\n\n#12uvas #añonuevo #propositos2027 #humor #peru","Pides 12 deseos y no cumples ni uno. Es por esto","Son deseos, no son citas. Por eso no se cumplen. Comenta tu uva número uno, con hora.\n\nSe llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.\n\n#12uvas #añonuevo #propositos2027 #humor #peru","Un deseo sin hora es solo una uva 🍇\n\nUva 1: ponerme en forma. ¿Qué días?\nUva 2: ahorrar. ¿Cuánto?\nUva 3: ser feliz. ¿A qué hora?\n\nGuárdalo para mañana a las 12 y manda esto a quien se atora en la uva cuatro.\n\nDharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.\n\n#12uvas #añonuevo #propositos2027 #humorperuano #añonuevo2027","Un deseo sin hora es solo una uva 🍇","Uva 1: ponerme en forma. ¿Qué días?\nUva 2: ahorrar. ¿Cuánto?\nUva 3: ser feliz. ¿A qué hora?\n\nGuárdalo para mañana a las 12 y manda esto a quien se atora en la uva cuatro.\n\nDharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.\n\n#12uvas #añonuevo #propositos2027 #humorperuano #añonuevo2027","¿Ya tienes tus 12 deseos para mañana?\n\nEste año prueba algo distinto: a cada uva ponle un día y una hora. «Ponerme en forma» no dice nada; «lunes a las 7» sí.\n\nDharma lo hace por ti y convierte tus deseos en una semana. ¿Cuál es tu primera uva?\n\nPruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma\n¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA\n\n#AñoNuevo #12Uvas #Propósitos2027","¿Ya tienes tus 12 deseos para mañana?","Este año prueba algo distinto: a cada uva ponle un día y una hora. «Ponerme en forma» no dice nada; «lunes a las 7» sí.\n\nDharma lo hace por ti y convierte tus deseos en una semana. ¿Cuál es tu primera uva?\n\nPruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma\n¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA\n\n#AñoNuevo #12Uvas #Propósitos2027","Las 12 uvas de Año Nuevo, pero con día y hora","Uva uno: ponerme en forma. ¿Qué días? Uva dos: ahorrar. ¿Cuánto?\n\nUn deseo sin hora es solo una uva.\n\nDharma arma tu semana hora por hora. Pruébala 7 días gratis, sin tarjeta: xapiensys.com\nO escribe DHARMA al WhatsApp 914 300 593.\n\n#añonuevo #12uvas #propositos2027","Escribe tu uva número uno y a qué hora la vas a cumplir.","Las lentejas en el bolsillo son sopa\n\n¿Cuál haces tú: lentejas, maleta, uvas o ropa amarilla?\n\nSe llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.\n\n#añonuevo #rituales #lentejas #humor #peru","Las lentejas en el bolsillo son sopa","¿Cuál haces tú: lentejas, maleta, uvas o ropa amarilla?\n\nSe llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.\n\n#añonuevo #rituales #lentejas #humor #peru","Las lentejas son sopa\n\nRopa amarilla: sí.\nLentejas en el bolsillo: sí.\nMaleta en la puerta: sí.\nPlan para el 2027: ¿qué plan?\n\nManda esto a quien esta noche sale a correr con la maleta.\n\nDharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.\n\n#añonuevo #ritualesdeañonuevo #humorperuano #31dediciembre #2027","Las lentejas son sopa","Ropa amarilla: sí.\nLentejas en el bolsillo: sí.\nMaleta en la puerta: sí.\nPlan para el 2027: ¿qué plan?\n\nManda esto a quien esta noche sale a correr con la maleta.\n\nDharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.\n\n#añonuevo #ritualesdeañonuevo #humorperuano #31dediciembre #2027","¿Qué ritual no puede faltar en tu casa esta noche?\n\nLentejas, maleta, uvas o ropa amarilla. Cuéntalo en los comentarios y compártelo con la familia.\n\nY mañana, un ritual más: armar tu semana con Dharma. Feliz año.\n\nPruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma\n¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA\n\n#AñoNuevo #Rituales #Perú","¿Qué ritual no puede faltar en tu casa esta noche?","Lentejas, maleta, uvas o ropa amarilla. Cuéntalo en los comentarios y compártelo con la familia.\n\nY mañana, un ritual más: armar tu semana con Dharma. Feliz año.\n\nPruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma\n¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA\n\n#AñoNuevo #Rituales #Perú","Rituales de Año Nuevo: lentejas, maleta y cero plan","Ropa interior amarilla, lentejas en el bolsillo y maleta en la puerta. ¿Y el plan para el 2027?\n\nDharma arma tu semana hora por hora. Pruébala 7 días gratis, sin tarjeta: xapiensys.com\nO escribe DHARMA al WhatsApp 914 300 593.\n\n#añonuevo #rituales #humor","¿Qué ritual haces tú: lentejas, maleta, uvas o ropa amarilla?","1 de enero, 3 p. m., «mañana empiezo»\n\nDijiste eso en el 2025. Hoy haz una sola cosa: camina diez minutos. Sí cuenta.\n\nSe llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.\n\n#añonuevo2027 #1deenero #habitos #propositos2027 #peru","1 de enero, 3 p. m., «mañana empiezo»","Dijiste eso en el 2025. Hoy haz una sola cosa: camina diez minutos. Sí cuenta.\n\nSe llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.\n\n#añonuevo2027 #1deenero #habitos #propositos2027 #peru","Son las 3 de la tarde y todavía cuenta\n\nNo necesitas empezar el año con todo. Hoy haz una sola cosa: camina diez minutos.\n\nGuárdalo y comenta LISTO cuando vuelvas.\n\nDharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.\n\n#1deenero #añonuevo2027 #habitos #propositos2027 #empezardenuevo","Son las 3 de la tarde y todavía cuenta","No necesitas empezar el año con todo. Hoy haz una sola cosa: camina diez minutos.\n\nGuárdalo y comenta LISTO cuando vuelvas.\n\nDharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.\n\n#1deenero #añonuevo2027 #habitos #propositos2027 #empezardenuevo","Feliz año. ¿Ya te levantaste?\n\nSi recién estás viendo esto, no pasa nada: el 1 de enero también vale a las tres de la tarde. Sal a caminar diez minutos y ya empezaste.\n\nMañana Dharma te arma una semana suave, para retomar sin exigirte de más.\n\nPruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma\n¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA\n\n#FelizAño #2027 #Hábitos","Feliz año. ¿Ya te levantaste?","Si recién estás viendo esto, no pasa nada: el 1 de enero también vale a las tres de la tarde. Sal a caminar diez minutos y ya empezaste.\n\nMañana Dharma te arma una semana suave, para retomar sin exigirte de más.\n\nPruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma\n¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA\n\n#FelizAño #2027 #Hábitos","1 de enero, 3 de la tarde: cómo empezar el año sin fallar","Feliz año. Son las tres de la tarde y todavía cuenta. Hoy haz una sola cosa: camina diez minutos.\n\nDharma arma tu semana hora por hora. Pruébala 7 días gratis, sin tarjeta: xapiensys.com\nO escribe DHARMA al WhatsApp 914 300 593.\n\n#añonuevo #habitos #propositos2027","¿Ya te levantaste o estás viendo esto desde la cama?","Fui a inscribirme al gimnasio y me sacaron el historial\n\n2026: vino una vez, solo al baño. ¿Cuántos días fuiste tú?\n\nSe llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.\n\n#gimnasio #enero #propositos2027 #humor #peru","Fui a inscribirme al gimnasio y me sacaron el historial","2026: vino una vez, solo al baño. ¿Cuántos días fuiste tú?\n\nSe llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.\n\n#gimnasio #enero #propositos2027 #humor #peru","«Todavía lo recordamos» 🏋️\n\n2024: 2 días.\n2025: 1 día.\n2026: solo al baño.\n\nEtiqueta a quien ya pagó el año completo otra vez.\n\nDharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.\n\n#gimnasio #propositos2027 #humorperuano #enero #gym","«Todavía lo recordamos» 🏋️","2024: 2 días.\n2025: 1 día.\n2026: solo al baño.\n\nEtiqueta a quien ya pagó el año completo otra vez.\n\nDharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.\n\n#gimnasio #propositos2027 #humorperuano #enero #gym","¿Ya te inscribiste otra vez en el gimnasio?\n\nEl problema no es la inscripción, es que nunca le pusiste día ni hora. Este año ponle hora antes de pagar.\n\nDharma te arma la semana y, si faltas un día, te ayuda a reponerlo.\n\nEtiqueta a ese amigo que paga el año y va dos días.\n\nPruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma\n¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA\n\n#Gimnasio #Enero #Humor","¿Ya te inscribiste otra vez en el gimnasio?","El problema no es la inscripción, es que nunca le pusiste día ni hora. Este año ponle hora antes de pagar.\n\nDharma te arma la semana y, si faltas un día, te ayuda a reponerlo.\n\nEtiqueta a ese amigo que paga el año y va dos días.\n\nPruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma\n¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA\n\n#Gimnasio #Enero #Humor","Inscribirse al gimnasio en enero: tercera temporada","«Vengo por todo el año». En recepción todavía lo recuerdan, y no por entrenar.\n\nDharma arma tu semana hora por hora. Pruébala 7 días gratis, sin tarjeta: xapiensys.com\nO escribe DHARMA al WhatsApp 914 300 593.\n\n#gimnasio #enero #humor","¿Cuántos días fuiste al gimnasio en el 2026? El baño no cuenta.","Me hice en 3D y esta app no me mintió\n\nPrimero, tú hoy. Después, el que quieres ser. ¿Qué ropa le pondrías?\n\nSe llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.\n\n#gamer #3d #habitos #personaje #apps","Me hice en 3D y esta app no me mintió","Primero, tú hoy. Después, el que quieres ser. ¿Qué ropa le pondrías?\n\nSe llama Dharma. 7 días gratis, sin tarjeta: escribe DHARMA al WhatsApp 914 300 593.\n\n#gamer #3d #habitos #personaje #apps","Jugador 1, listo 🎮\n\nTu personaje de hoy, sin mentirte, y el que quieres ser. Eliges qué hacer y eso entra en tu semana, con hora y todo.\n\nEl personaje no entrena por ti, pero te recuerda a dónde vas.\n\nDharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.\n\n#gamer #habitos #3d #entrenamiento #apps","Jugador 1, listo 🎮","Tu personaje de hoy, sin mentirte, y el que quieres ser. Eliges qué hacer y eso entra en tu semana, con hora y todo.\n\nEl personaje no entrena por ti, pero te recuerda a dónde vas.\n\nDharma, 7 días gratis y sin tarjeta. Enlace en el perfil o escribe DHARMA al WhatsApp 914 300 593.\n\n#gamer #habitos #3d #entrenamiento #apps","¿Y si organizarte se pareciera a un videojuego?\n\nEn Dharma creas tu personaje en 3D, eliges a dónde quieres llegar y la app pone cada paso en tu semana. Cada cosa que cumples suma puntos.\n\nPruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma\n¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA\n\n#Hábitos #Videojuegos #Apps","¿Y si organizarte se pareciera a un videojuego?","En Dharma creas tu personaje en 3D, eliges a dónde quieres llegar y la app pone cada paso en tu semana. Cada cosa que cumples suma puntos.\n\nPruébala 7 días gratis, sin tarjeta: https://xapiensys.com/productos/dharma\n¿Dudas? Escríbenos por WhatsApp: https://wa.me/51914300593?text=DHARMA\n\n#Hábitos #Videojuegos #Apps","Tu personaje en 3D: cómo estás hoy y a dónde quieres llegar","Creas tu personaje, eliges a dónde quieres llegar y lo que tienes que hacer entra en tu semana, con hora.\n\nEl personaje no entrena por ti.\n\nDharma arma tu semana hora por hora. Pruébala 7 días gratis, sin tarjeta: xapiensys.com\nO escribe DHARMA al WhatsApp 914 300 593.\n\n#gaming #habitos #3d","¿Qué ropa le pondrías a tu personaje?","POV: pones nueve alarmas para el lunes\n\n5:00, 5:10, 5:40 y la de las 8:50, que es la buena. ¿Cuántas tienes tú?\n\nMañana arranca un reto de 7 días, gratis: escribe RETO al WhatsApp 914 300 593.\n\n#lunes #alarma #propositos2027 #humor #peru","POV: pones nueve alarmas para el lunes","5:00, 5:10, 5:40 y la de las 8:50, que es la buena. ¿Cuántas tienes tú?\n\nMañana arranca un reto de 7 días, gratis: escribe RETO al WhatsApp 914 300 593.\n\n#lunes #alarma #propositos2027 #humor #peru","La última alarma es la buena ⏰\n\n5:00 «Ahora sí».\n5:10 «Cinco minutitos».\n5:40 «Ya, en serio».\n8:50 «¡El trabajo!».\n\nEtiqueta a quien despierta a toda la casa menos a sí mismo.\n\nMañana empieza el reto de 7 días: gratis y sin tarjeta. Escribe RETO al WhatsApp 914 300 593.\n\n#lunes #alarma #humorperuano #propositos2027 #reto7dias","La última alarma es la buena ⏰","5:00 «Ahora sí».\n5:10 «Cinco minutitos».\n5:40 «Ya, en serio».\n8:50 «¡El trabajo!».\n\nEtiqueta a quien despierta a toda la casa menos a sí mismo.\n\nMañana empieza el reto de 7 días: gratis y sin tarjeta. Escribe RETO al WhatsApp 914 300 593.\n\n#lunes #alarma #humorperuano #propositos2027 #reto7dias","¿Cuántas alarmas pones para levantarte el lunes?\n\nÉl puso nueve. El problema no era la alarma, era no saber para qué se levantaba.\n\nMañana, lunes 4 de enero, empezamos un reto de 7 días: armas tu semana gratis con Dharma y vas marcando lo que cumples.\n\nPara entrar, escribe RETO por WhatsApp: https://wa.me/51914300593?text=RETO\n\n#Lunes #Reto #Humor","¿Cuántas alarmas pones para levantarte el lunes?","Él puso nueve. El problema no era la alarma, era no saber para qué se levantaba.\n\nMañana, lunes 4 de enero, empezamos un reto de 7 días: armas tu semana gratis con Dharma y vas marcando lo que cumples.\n\nPara entrar, escribe RETO por WhatsApp: https://wa.me/51914300593?text=RETO\n\n#Lunes #Reto #Humor","Nueve alarmas para el lunes y ninguna funciona","5:00, 5:10, 5:40... ¿Y para qué te levantas a las cinco?\n\nMañana arranca un reto de 7 días con Dharma, gratis y sin tarjeta: xapiensys.com\nEscribe RETO al WhatsApp 914 300 593.\n\n#lunes #humor #propositos2027","¿Cuántas alarmas tienes puestas para mañana? Confiesa.","¿Todavía te falta un regalo? 🎁\n\nRegala Dharma: le arma la semana hora por hora. S/ 14.90, un solo pago, y se activa con su correo.\n\nRespóndeme REGALO y lo dejamos listo hoy.","Hola, [nombre]. ¿Cómo vas?\n\nHice una app que te arma la semana hora por hora y pensé en ti por [motivo real].\n\n¿La pruebas 7 días y me dices con sinceridad qué le falta? Es gratis y no pide tarjeta:\nhttps://dharma-gamma-seven.vercel.app","Hola, soy Jefferson, de Xapiensys.\n\nHice Dharma, una app que arma la semana hora por hora: estudio, entrenamiento y descanso.\n\nMe gustaría darte una cuenta sin costo para que la uses en enero con tu propia rutina. Si te sirve y quieres recomendarla a tus alumnos, conversamos.\n\n¿Te la activo?","Mañana es lunes 4 de enero.\n\nArranco un reto de 7 días: armas tu semana gratis y marcas lo que cumples.\n\nRespóndeme RETO y a qué hora te levantas."];
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-red]');if(!b)return;const y=b.getBoundingClientRect().top;
+for(const x of document.querySelectorAll('[data-red]'))x.setAttribute('aria-pressed',x.dataset.red===b.dataset.red);for(const x of document.querySelectorAll('.red'))x.hidden=x.dataset.k!==b.dataset.red;
+scrollBy({top:b.getBoundingClientRect().top-y,behavior:'instant'})});
+document.addEventListener('click',async e=>{const b=e.target.closest('button[data-i]');if(!b)return;const antes=b.dataset.l??=b.textContent;
+try{await navigator.clipboard.writeText(textos[b.dataset.i]);b.textContent='Copiado'}catch{b.textContent='Mantén pulsado el texto para copiarlo'}
+clearTimeout(b.t);b.t=setTimeout(()=>b.textContent=antes,1800)});}
+</script></body></html>
