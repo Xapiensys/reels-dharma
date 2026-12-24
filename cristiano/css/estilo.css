@@ -131,3 +131,9 @@ footer{background:var(--vino);padding-block:36px;font-size:15px}footer a{color:i
 @keyframes confeti{from{translate:0 -90px;opacity:0}15%,80%{opacity:1}to{translate:0 150px;opacity:0}}
 @keyframes llama{from{transform:scale(.92,.94) skewX(-4deg)}to{transform:scale(1.04,1.1) skewX(5deg)}}
 @media(max-width:760px){.cab3{grid-template-columns:minmax(0,1fr)}#dibujo{margin-inline:-20px}#dibujo svg{border-radius:0}}
+/* Carta */
+#carta{background:var(--vino)}#carta .in{display:grid;justify-items:center;gap:40px}
+.papel{background:#fff6e4;color:#2a0508;max-width:760px;padding:clamp(28px,6vw,72px);border-radius:4px}
+.papel h2{margin-bottom:28px}.papel p{font-size:clamp(18px,1.5vw,21px);line-height:1.65;max-width:58ch;margin:0 0 1.1em}.papel .atte{margin:1.8em 0 0}
+.papel #firma{width:min(100%,360px);margin:-6px 0 0;display:block}
+@media(max-width:480px){nav a{font-size:14px!important}}
