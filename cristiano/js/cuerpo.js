@@ -45,7 +45,7 @@ export async function crear() {
   function b0(b, c) { b.position.copy(c); b.userData.c = c.clone(); }
   raiz.updateMatrixWorld(true); const esq = new THREE.Skeleton(B), mallas = {};
   for (const p of partes) { const m = new THREE.SkinnedMesh(p.g, p.m); m.bind(esq, new THREE.Matrix4()); m.frustumCulled = false; m.castShadow = true; m.receiveShadow = !/ojos|pest|cejas/.test(p.n); m.userData.caras = p.caras; mallas[p.n] = m; raiz.add(m); }
-  mallas.torso.visible = false; por.head?.scale.setScalar(1.07);
+  mallas.torso.visible = false; por.head?.scale.setScalar(1.12);
   const H = Object.fromEntries(huesos.map(h => [h.n, h])), dir = (a, b) => V(...H[b].c).sub(V(...H[a].c)).normalize(), cache = {}, suelo = Math.min(H['foot.L'].f[1], H['foot.L'].c[1]);
   const eul = ([x, y, z] = [0, 0, 0]) => Q().setFromEuler(new THREE.Euler(x * G, y * G, z * G, 'YXZ'));
   // Resuelve la pose una vez: rotación global por hueso y luego su versión local

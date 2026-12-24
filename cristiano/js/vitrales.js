@@ -22,7 +22,7 @@
   const arcoG = 'M12 748 V300 C12 160 150 70 300 12 C450 70 588 160 588 300 V748Z';
   $('altar').innerHTML = `<svg viewBox="0 0 600 760" role="img" aria-label="Vitral de Cristiano Ronaldo como santo: Cristiano en 3D con aureola dorada, el uniforme blanco con el 7, los brazos abiertos y un balón a sus pies">
     <clipPath id="aG"><path d="${arcoG}"/></clipPath><g clip-path="url(#aG)">${rayos(300, 186, 20, [60, 170, 300, 440, 720], 1)}
-    <g class="pecho">${[...Array(24)].map((_, i) => `<path d="M300 ${i % 2 ? 78 : 58} L311 122 H289Z" fill="${ORO}" stroke="${P}" stroke-width="2.5" transform="rotate(${i * 15} 300 186)"/>`).join('')}</g>${aura(300, 186, 76)}${cr('santo', 28, 146, 560, .972)}<g transform="translate(300 708)">${bola(27)}</g></g>
+    <g class="pecho">${[...Array(24)].map((_, i) => `<path d="M300 ${i % 2 ? 78 : 58} L311 122 H289Z" fill="${ORO}" stroke="${P}" stroke-width="2.5" transform="rotate(${i * 15} 300 186)"/>`).join('')}</g>${aura(300, 186, 76)}${cr('santo', 28, 146, 560, 0.95)}<g transform="translate(300 708)">${bola(27)}</g></g>
     <path d="${arcoG}" fill="none" stroke="${P}" stroke-width="16"/><path d="${arcoG}" fill="none" stroke="${ORO}" stroke-width="5"/></svg>`;
 
   /* --- Cuatro milagros --- */
@@ -32,13 +32,13 @@
   const M = [
     { t: 'La ascensión', c: '18 de diciembre de 2019, Génova', x: 'Subió hasta 2,56 metros y se quedó arriba esperando el centro. El defensa sigue buscando la escalera.', cx: 168, cy: 128, fin: [262, 236],
       d: `${pasto}${porteria(218, 214, 74, 184)}<path d="M34 398 V108 M24 108 H46 M26 180 H42 M26 252 H42 M26 326 H42" stroke="${BLANCO}" stroke-width="5" stroke-linecap="round"/><text x="54" y="118" class="sie" font-size="28" fill="${BLANCO}" stroke="${P}" stroke-width="5" paint-order="stroke">2,56 m</text>
-      ${aura(166, 130, 34)}${cr('cabezazo', 66, 108, 268, .7274)}`, m: 'M-10 60 Q80 40 142 112 Q190 150 256 246', dur: 1.5 },
+      ${aura(166, 130, 34)}${cr('cabezazo', 66, 108, 268, 0.7065)}`, m: 'M-10 60 Q80 40 142 112 Q190 150 256 246', dur: 1.5 },
     { t: 'La chilena de Turín', c: '3 de abril de 2018, Juventus 0-3 Real Madrid', x: 'De espaldas al arco y en el aire. El estadio del rival se puso de pie para aplaudirlo.', cx: 116, cy: 246,
-      d: `${pasto}${porteria(8, 210, 66, 188)}${aura(116, 246, 34)}${cr('chilena', 100, 138, 156, 1.3071)}`, m: 'M310 90 Q250 80 182 130 Q90 160 34 262', dur: 1.5 },
+      d: `${pasto}${porteria(8, 210, 66, 188)}${aura(116, 246, 34)}${cr('chilena', 100, 138, 156, 1.3119)}`, m: 'M310 90 Q250 80 182 130 Q90 160 34 262', dur: 1.5 },
     { t: 'La barrera abierta', c: '15 de junio de 2018, Portugal 3-3 España', x: 'Minuto 88, tiro libre, respira hondo. La barrera saltó y el arquero ni se movió. Era su tercer gol de la noche.', cx: 106, cy: 176,
-      d: `${pasto}${porteria(190, 176, 96, 110)}${[172, 200, 228].map(x => cr('muro', x, 262, 122, .3033)).join('')}${aura(106, 156, 36)}${cr('falta', 23, 136, 270, .6156)}`, m: 'M106 424 Q150 60 276 196', dur: 1.4 },
+      d: `${pasto}${porteria(190, 176, 96, 110)}${[172, 200, 228].map(x => cr('muro', x, 262, 122, 0.2967)).join('')}${aura(106, 156, 36)}${cr('falta', 23, 136, 270, 0.6141)}`, m: 'M106 424 Q150 60 276 196', dur: 1.4 },
     { t: 'El rayo de Oporto', c: '15 de abril de 2009, Champions League', x: 'La agarró a unos 36 metros del arco. Con ese gol estrenó el Premio Puskás, que nadie había ganado antes.', cx: 108, cy: 164,
-      d: `${pasto}${porteria(206, 150, 82, 104)}${aura(114, 158, 36)}${cr('disparo', 34, 138, 270, .7547)}`, m: 'M226 318 L278 178', dur: .7 }
+      d: `${pasto}${porteria(206, 150, 82, 104)}${aura(114, 158, 36)}${cr('disparo', 34, 138, 270, 0.7453)}`, m: 'M226 318 L278 178', dur: .7 }
   ];
   $('milagros').innerHTML = M.map((m, i) => `<article><button type="button" aria-label="Repetir la jugada: ${m.t}"><svg viewBox="0 0 300 460" aria-hidden="true"><clipPath id="a${i}"><path d="${arco}"/></clipPath><g clip-path="url(#a${i})">${rayos(m.cx, m.cy, 14, [20, 92, 180, 290, 520], i + 2)}${m.d}${pelota(m.m, m.dur)}</g><path d="${arco}" fill="none" stroke="${P}" stroke-width="13"/><path d="${arco}" fill="none" stroke="${ORO}" stroke-width="4"/></svg></button><h3>${m.t}</h3><p><b>${m.c}.</b> ${m.x}</p></article>`).join('');
   const jugar = a => a.querySelector('animateMotion').beginElement();
@@ -54,7 +54,7 @@
   $('dibujo').innerHTML = `<svg viewBox="0 0 900 600" role="img" aria-label="Dibujo de Ximena como fanática: pelo negro lacio hasta los hombros, camiseta roja con el 12, bufanda, pulsera, una bandera del 7 y la seña de la mano, delante de su altar con velas y afiches">
     <rect width="900" height="600" fill="#0d4f73"/><path d="M0 500 H900 V600 H0Z" fill="#093a56"/>
     ${poster(40, 60, -5, '#c9182a', '7')}${poster(168, 44, 4, '#fff', 'SIUU')}${poster(738, 212, 5, '#ffd21f', '7').replace('fill="#fff">7', 'fill="#b3121d">7')}
-    <g transform="translate(628 34) scale(.62)"><clipPath id="mini"><path d="${arco}"/></clipPath><g clip-path="url(#mini)">${rayos(150, 190, 14, [20, 92, 180, 290, 520], 3)}${aura(150, 232, 58)}${cr('busto', 32, 176, 288, .8292)}</g><path d="${arco}" fill="none" stroke="${P}" stroke-width="14"/><path d="${arco}" fill="none" stroke="${ORO}" stroke-width="5"/></g>
+    <g transform="translate(628 34) scale(.62)"><clipPath id="mini"><path d="${arco}"/></clipPath><g clip-path="url(#mini)">${rayos(150, 190, 14, [20, 92, 180, 290, 520], 3)}${aura(150, 232, 58)}${cr('busto', 32, 176, 288, 0.7833)}</g><path d="${arco}" fill="none" stroke="${P}" stroke-width="14"/><path d="${arco}" fill="none" stroke="${ORO}" stroke-width="5"/></g>
     <path d="M590 452 H900 V482 H590Z M0 452 H230 V482 H0Z" fill="#6b2a16" stroke="${N}" stroke-width="5"/>${velita(850, 450, 72)}${velita(804, 450, 44)}${velita(40, 450, 66)}${velita(86, 450, 40)}<g transform="translate(726 412)">${bola(37).replace('#fff', '#ffc928')}</g><g transform="translate(160 414)">${bola(35)}</g>${conf}
     <g id="fan">
       ${g2('M318 220 C300 330 304 398 322 440 L350 404 L362 452 L392 410 H508 L536 452 L550 404 L578 440 C598 398 600 330 582 220 C570 96 330 96 318 220Z', NEGRO)}
