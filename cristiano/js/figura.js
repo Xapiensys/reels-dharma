@@ -4,7 +4,7 @@ window.FIGURA = (() => {
   const arranca = () => motor ||= import('./cuerpo.js').then(m => m.vivo(cajas)).catch(e => console.warn('Sin 3D en vivo:', e?.message || e));
   function montar(el, inicial = 'quieto', gira = false) {
     const img = new Image(), foto = p => { img.src = `modelo/p-${p}.webp`; }; img.alt = ''; img.className = 'fija'; img.decoding = 'async'; el.append(img); foto(inicial);
-    const s = { el, de: inicial, a: inicial, t0: null, ms: 0, vueltas: 0, fin: null, gira }; cajas.push(s); el.classList.toggle('torna', gira); arranca();
+    const s = { el, de: inicial, a: inicial, t0: null, ms: 0, vueltas: 0, fin: null, gira }; cajas.push(s); el.classList.toggle('torna', gira); const io = new IntersectionObserver(e => { if (e[0].isIntersecting) { io.disconnect(); arranca(); } }, { rootMargin: '1400px' }); io.observe(el);
     return {
       ir(pose, ms = 420, vueltas = 0) {
         s.fin?.(); s.fin = null; if (s.t0 != null) s.de = s.a; s.a = pose; s.vueltas = vueltas; s.ms = ms; s.giro = 0; s.vel = 0; if (!el.classList.contains('listo')) { s.de = pose; s.vueltas = 0; }

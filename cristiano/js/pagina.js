@@ -55,7 +55,7 @@
       const b = u < .62 ? (u / .62) ** 2 : 1 - .16 * Math.sin((u - .62) / .38 * Math.PI), y = p.y - (1 - b) * (120 + p.r * 160);
       x.globalAlpha = p.e === undefined || filtro === null || filtro === p.e ? 1 : .13;
       x.beginPath();
-      if (p.e === undefined) { x.lineWidth = 1.6; x.strokeStyle = '#ffd21f'; x.arc(p.x, y, R - .8, 0, 7); x.stroke(); }
+      if (p.e === undefined) { x.lineWidth = 1.6; x.strokeStyle = '#ff8fb8'; x.arc(p.x, y, R - .8, 0, 7); x.stroke(); }
       else { x.fillStyle = equipos[p.e].c; x.arc(p.x, y, R, 0, 7); x.fill(); }
     }); x.globalAlpha = 1; return sigue;
   }

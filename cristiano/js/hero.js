@@ -69,7 +69,7 @@ async function iniciar() {
   /* --- Cinta LED que rodea la cancha --- */
   const cinta = lona(2048, 128, (x, w, h) => { x.fillStyle = '#2a040a'; x.fillRect(0, 0, w, h); x.font = "900 104px 'Sofia Sans Extra Condensed', Impact, sans-serif"; x.textBaseline = 'middle'; x.textAlign = 'center';
     const L = ['SIUUU', '992 GOLES', 'CR7', 'SIUUU', '5 BALONES DE ORO', 'EL BICHO', 'CR7'], an = L.map(q => x.measureText(q).width), aire = (w - an.reduce((a, b) => a + b)) / L.length;
-    L.reduce((a, q, i) => { x.fillStyle = i % 2 ? '#ffd21f' : '#fff4ea'; x.fillText(q, a + (an[i] + aire) / 2, h / 2 + 6); x.fillStyle = '#ff4a3a'; x.fillRect(a + an[i] + aire - 4, h / 2 - 14, 8, 28); return a + an[i] + aire; }, 0);
+    L.reduce((a, q, i) => { x.fillStyle = i % 2 ? '#ff9dc2' : '#fff4ea'; x.fillText(q, a + (an[i] + aire) / 2, h / 2 + 6); x.fillStyle = '#ff4a3a'; x.fillRect(a + an[i] + aire - 4, h / 2 - 14, 8, 28); return a + an[i] + aire; }, 0);
     x.fillStyle = 'rgba(20,0,4,.32)'; for (let i = 0; i < h; i += 4) x.fillRect(0, i, w, 1.4); });
   cinta.wrapS = THREE.RepeatWrapping; cinta.repeat.set(-2, 1);
   const led = new THREE.Mesh(new THREE.CylinderGeometry(19, 19, 1.15, 72, 1, true, Math.PI * .5, Math.PI), new THREE.MeshBasicMaterial({ map: cinta, side: THREE.BackSide, color: '#d8c8c4' })); led.position.set(0, .75, 4); s.add(led);
@@ -114,7 +114,7 @@ async function iniciar() {
 
   /* --- Letras: caras claras y cantos encendidos --- */
   const letra = (color, luz, cara, borde, lado) => neon(new THREE.MeshStandardMaterial({ color, roughness: .38, metalness: .1, envMapIntensity: .7, emissive: luz }), cara, borde, lado, 0);
-  const rojo = letra('#8e0a17', '#ff2618', .05, 3.4, .42), amarillo = letra('#ffa800', '#ff8a00', .1, 2.8, .3);
+  const rojo = letra('#8e0a17', '#ff2618', .05, 3.4, .42), amarillo = letra('#d9d4ea', '#ff86b6', .10, .95, .35);
   function palabra(txt, m) { // cada letra gira desde su base, por eso su origen está en el suelo
     const g = new THREE.Group(); let x = 0; g.letras = [];
     for (const ch of txt) {
@@ -209,7 +209,7 @@ async function iniciar() {
     for (const h of haces) { const { l, i } = h.userData; h.rotation.set(0, 0, l * (-.42 - i * .1) + Math.sin(reloj * (.3 + i * .13) + i * 2 + l) * .1); }
     raton.sx += (raton.x - raton.sx) * Math.min(1, dt * 3); raton.sy += (raton.y - raton.sy) * Math.min(1, dt * 3);
     // La cámara avanza entre las letras al bajar por la página
-    const baja = Math.min(1, scrollY / innerHeight), ang = raton.sx * .17 + (quieto.matches ? 0 : Math.sin(reloj * .32) * .045), d = dist * (1 - baja * .34);
+    const baja = Math.min(1, Math.max(0, -caja.getBoundingClientRect().top / innerHeight)), ang = raton.sx * .17 + (quieto.matches ? 0 : Math.sin(reloj * .32) * .045), d = dist * (1 - baja * .34);
     foco.set(0, centro.y + baja * 1.2, 0); cam.position.set(Math.sin(ang) * d, alturaCam - raton.sy * .5 + baja * 1.4, Math.cos(ang) * d); cam.lookAt(foco); cam.updateMatrixWorld(); if (nivel < 2 || cuadros % 2 === 0) reflejar(); r.render(s, cam);
   }
 
@@ -218,4 +218,6 @@ async function iniciar() {
   caja.classList.add('con3d'); window.dispatchEvent(new Event('home3d'));
   if (!quieto.matches) { jugar(); bucle(caja, paso); }
 }
-iniciar().catch(e => { console.warn('Sin 3D, se queda la versión en texto:', e); });
+// Carga cuando la persona se acerca: el home nuevo va primero
+let ya = false; const cargar = () => { if (ya) return; ya = true; mira.disconnect(); iniciar().catch(e => { console.warn('Sin 3D, se queda la versión en texto:', e); }); };
+const mira = new IntersectionObserver(e => { if (e[0].isIntersecting) cargar(); }, { rootMargin: '1600px' }); mira.observe(caja); document.addEventListener('hacia3d', cargar);

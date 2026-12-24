@@ -66,13 +66,14 @@ window.SONIDO = (() => {
     poner(v) { si = v; if (!v) { this.musica(false); if (msj) { volvia = false; this.mensaje(false); document.dispatchEvent(new Event('callado')); } } try { localStorage.setItem('cr7-sonido', v ? 'si' : 'no'); } catch {} if (ctx) v ? ctx.resume() : ctx.suspend(); document.dispatchEvent(new Event('sonido')); },
     // Reproductor oficial de YouTube, visible en la página; si no arranca, sigue el vals
     youtube(caja, id, titulo) {
-      if (cancion) return false; let yt, listo = false, quiere = false;
+      if (cancion) return false; let yt, listo = false, quiere = false, trajo = false, trae;
       const c = cancion = { nombre: titulo, yt: true, get sonando() { return listo && yt.getPlayerState() === 1; },
-        play() { quiere = true; if (listo) yt.playVideo(); return Promise.resolve(); }, pause() { quiere = false; if (listo) yt.pauseVideo(); }, quita() { yt?.destroy?.(); caja.hidden = true; } };
+        play() { quiere = true; trae(); if (listo) yt.playVideo(); return Promise.resolve(); }, pause() { quiere = false; if (listo) yt.pauseVideo(); }, quita() { yt?.destroy?.(); caja.hidden = true; } };
       window.onYouTubeIframeAPIReady = () => { if (cancion !== c) return; yt = new YT.Player(caja.querySelector('div'), { videoId: id, playerVars: { playsinline: 1, loop: 1, playlist: id, rel: 0 }, events: {
         onReady: () => { listo = true; yt.getIframe().title = titulo; yt.setVolume(55); if (quiere) yt.playVideo(); },
-        onStateChange: e => { if (cancion !== c || e.data !== 1) return; if (msj || !si && !quiere && document.hidden) return yt.pauseVideo(); c.sigue = true; SONIDO.vals(false); if (!si) SONIDO.poner(true); } } }); };
-      const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.append(s); document.dispatchEvent(new Event('cancion')); return true;
+        onStateChange: e => { if (cancion !== c || e.data !== 1) return; if (msj || !si && !quiere && document.hidden) return yt.pauseVideo(); c.sigue = true; window.DISCOS?.parar(); document.dispatchEvent(new Event('suena')); SONIDO.vals(false); if (!si) SONIDO.poner(true); } } }); };
+      trae = () => { if (trajo) return; trajo = true; const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.append(s); }; // se pide solo al acercarse o al darle play
+      new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); trae(); } }, { rootMargin: '900px' }).observe(caja); document.addEventListener('hacia3d', trae); document.dispatchEvent(new Event('cancion')); return true;
     },
     vals(v) { clearInterval(reloj); reloj = 0; if (v) return this.sintetico(); if (mus) { mus.gain.cancelScheduledValues(ctx.currentTime); mus.gain.setTargetAtTime(0, ctx.currentTime, .25); mus = null; } },
     get cancion() { return cancion?.nombre || ''; },

@@ -6,10 +6,10 @@
 
   /* --- Botón de sonido --- */
   const bs = document.createElement('button'); bs.id = 'sonido'; bs.type = 'button'; document.querySelector('nav').append(bs);
-  const pinta = () => { bs.setAttribute('aria-pressed', S.si); bs.setAttribute('aria-label', S.si ? 'Quitar sonido' : 'Poner sonido'); bs.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9Z" fill="currentColor"/>${S.si ? '<path d="M16 8.5a5 5 0 0 1 0 7M18.6 5.6a9 9 0 0 1 0 12.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' : '<path d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}</svg>`; };
-  bs.onclick = () => { S.poner(!S.si); if (S.si) { propia = false; S.musica(true); } };
+  const ON = () => S.si && (S.suena || !!window.DISCOS?.suena || !!window.AMBIENTE?.suena); const pinta = () => { bs.setAttribute('aria-pressed', ON()); bs.setAttribute('aria-label', ON() ? 'Quitar sonido' : 'Poner sonido'); bs.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9Z" fill="currentColor"/>${ON() ? '<path d="M16 8.5a5 5 0 0 1 0 7M18.6 5.6a9 9 0 0 1 0 12.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' : '<path d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}</svg>`; };
+  bs.onclick = () => { if (ON()) { window.DISCOS?.parar(); window.AMBIENTE?.parar(); S.poner(false); } else { S.poner(true); propia = false; S.musica(true); } pinta(); };
   // Si alguien abre la canción fuera, la música de fondo se calla para no chocar
-  document.addEventListener('click', e => { if (e.target.closest('.cancion')) { propia = true; S.musica(false); } }); document.addEventListener('sonido', pinta); pinta();
+  document.addEventListener('click', e => { if (e.target.closest('.cancion')) { propia = true; S.musica(false); } }); for (const e of ['sonido', 'suena']) document.addEventListener(e, () => setTimeout(pinta)); setTimeout(pinta);
 
   /* --- Canción propia --- */
   const rotula = () => { for (const s of document.querySelectorAll('.elige span')) s.textContent = S.cancion ? `De fondo: ${S.cancion.length > 34 ? S.cancion.slice(0, 32) + '…' : S.cancion}` : 'Elegir una canción de mi celular'; };
@@ -64,13 +64,14 @@
   }
 
   /* --- Apertura --- */
-  if (!location.hash) {
+  $('abreSantuario').onclick = () => {
+    if ($('intro')) return; window.DISCOS?.parar();
     const d = document.createElement('div'), fuera = [...document.body.children].filter(e => !/SCRIPT|STYLE/.test(e.tagName)); d.id = 'intro'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Apertura');
     d.innerHTML = `<div class="focos" aria-hidden="true">${[0, 1, 2, 3].map(i => `<i style="--i:${i}"></i>`).join('')}</div><b class="siuuu" aria-hidden="true">${[...'SIUUUU'].map((c, i) => `<span style="--i:${i}">${c}</span>`).join('')}</b>
       <div class="actor" aria-hidden="true"><i class="sombra"></i><div class="cr" id="actor"></div></div><div class="suelo" aria-hidden="true"></div>
       <div class="taq"><p class="tit">Bienvenidos, bicholovers</p><p>Sube el volumen. Esto empieza con un grito.</p><div><button class="btn" type="button" id="conS">Entrar con sonido</button><button class="btn claro" type="button" id="sinS">Entrar en silencio</button></div><div class="nota"><label class="elige"><input type="file" accept="audio/*,.m4a,.mp3,.wav"><span>Elegir una canción de mi celular</span></label><a class="cancion" href="https://open.spotify.com/track/5XeFesFbtLpXzIVDNQP22n" target="_blank" rel="noopener">Abrir «I Wanna Be Yours» en Spotify</a></div></div><button type="button" id="saltar" hidden>Saltar</button>`;
-    document.body.append(d); rotula(); document.documentElement.classList.add('abre'); for (const e of fuera) e.inert = true; const a = FIGURA.montar($('actor'), 'quieto'); $('conS').focus({ preventScroll: true });
-    let fin = false; const cerrar = () => { if (fin) return; fin = true; d.classList.add('sale'); document.documentElement.classList.remove('abre'); for (const e of fuera) e.inert = false; if (S.si && !propia) S.musica(true); $('repetir').click(); setTimeout(() => d.remove(), quieto.matches ? 60 : 900); };
+    document.body.append(d); rotula(); document.documentElement.classList.add('abre'); for (const e of fuera) e.inert = true; const a = FIGURA.montar($('actor'), 'quieto'); document.dispatchEvent(new Event('hacia3d')); $('conS').focus({ preventScroll: true });
+    let fin = false; const cerrar = () => { if (fin) return; fin = true; for (const e of fuera) e.inert = false; $('inicio').scrollIntoView({ behavior: 'instant' }); d.classList.add('sale'); document.documentElement.classList.remove('abre'); $('repetir').focus({ preventScroll: true }); if (S.si && !propia) S.musica(true); document.dispatchEvent(new Event('suena')); $('repetir').click(); setTimeout(() => d.remove(), quieto.matches ? 60 : 900); };
     const correr = async son => {
       S.poner(son); if (son) S.preparar(); d.classList.add('va'); $('saltar').hidden = false; $('saltar').focus({ preventScroll: true });
       if (quieto.matches) { S.siu(); a.ir('siuuu', 0); d.classList.add('cae'); await pausa(1600); return cerrar(); }
@@ -79,5 +80,5 @@
       d.classList.add('salta'); await a.ir('salta', 260); if (fin) return; S.siu(.12); await a.ir('siuuu', 560, 1); if (fin) return; d.classList.add('cae'); await pausa(2300); cerrar();
     };
     $('conS').onclick = () => correr(true); $('sinS').onclick = () => correr(false); $('saltar').onclick = cerrar; d.onkeydown = e => { if (e.key === 'Escape') cerrar(); };
-  }
+  };
 }

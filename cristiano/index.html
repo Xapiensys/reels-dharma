@@ -3,29 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cristiano Ronaldo y Ximena</title>
-<meta name="claude:search" content="Santuario en broma dedicado a Cristiano Ronaldo, hecho para Ximena. Abre con una introducción animada y un grito de siuuu; sigue con los dos nombres en 3D, vitrales de sus goles, cinco poses, un mapa de Madeira a Riad, su historia por clubes, Georgina y sus hijos en vitral, 992 goles como puntos, trofeos 3D, medallas, videos y una carta de agradecimiento. Rojo y amarillo.">
-<meta name="description" content="Santuario en broma de Cristiano Ronaldo: milagros, historia, goles, copas y medallas. Hecho para Ximena.">
+<title>Ximena, modo noche</title>
+<meta name="claude:search" content="Página de noche para Ximena: su nombre en strass junto a un lago que se ilumina con flash, cuatro playlists que suenan en una laptop, un mezclador de lluvia, grillos y vinilo con fondos para el celular, y Cristiano Ronaldo como inspiración. Más abajo sigue el santuario completo: goles, copas, poses en 3D, videos y carta.">
+<meta name="description" content="Una página de noche para Ximena: playlists, un cuarto con neón, sonidos para estudiar o dormir y Cristiano Ronaldo como inspiración.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#b3121d">
+<meta name="theme-color" content="#0b080d">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Sofia+Sans:wght@400;600;700&family=Caveat+Brush&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Stint+Ultra+Condensed&family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Sofia+Sans:wght@400;600;700&family=Caveat+Brush&display=swap">
 <link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/noche.css">
+<link rel="preload" as="image" href="noche/lago-v.webp" media="(max-aspect-ratio: 1/1)"><link rel="preload" as="image" href="noche/lago-h.webp" media="(min-aspect-ratio: 1/1)">
 </head>
 <body>
-<a class="salto" href="#santo">Saltar al contenido</a>
-<nav aria-label="Secciones"><a class="marca" href="#inicio">CR7 y Ximena</a><div><a href="#hazanas">Milagros</a><a href="#poses">Poses</a><a href="#historia">Historia</a><a href="#familia">Familia</a><a href="#goles">Goles</a><a href="#copas">Copas</a><a href="#videos">Videos</a><a href="#carta">Carta</a></div></nav>
+<a class="salto" href="#playlists">Saltar al contenido</a>
+<nav aria-label="Secciones"><a class="marca" href="#noche">Ximena</a><div><a href="#playlists">Playlists</a><a href="#ambiente">Ambiente</a><a href="#porque">Por qué él</a><a href="#inicio">Santuario</a><a href="#poses">Poses</a><a href="#historia">Historia</a><a href="#goles">Goles</a><a href="#copas">Copas</a><a href="#videos">Videos</a><a href="#carta">Carta</a></div></nav>
 
 <main>
-<header id="inicio">
+<header id="noche">
+  <picture><source media="(max-aspect-ratio: 1/1)" srcset="noche/lago-v.webp"><img src="noche/lago-h.webp" alt="El nombre XIMENA en letras de strass, parado en la hierba junto a un lago al anochecer. Delante hay unos audífonos blancos con orejitas de gato plateadas y un aro de luz rosada."></picture>
+  <canvas id="lago" aria-hidden="true"></canvas>
+  <div class="pieN">
+    <div><h1><span class="oculto">Ximena.</span> De noche se ve mejor</h1><p>Tu música, tu cuarto y el 7 que te enseñó a no rendirte.</p></div>
+    <div class="acc"><a class="btn" href="#playlists">Poner música</a><button class="btn vidrio" id="flash" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 13.5h5.5L10 22l9-12h-6z"/></svg>Disparar flash</button></div>
+  </div>
+</header>
+
+<section id="playlists">
+  <div class="cama"><div class="foto"><img src="noche/cuarto.webp" alt="Una cama de noche con luz violeta: laptop abierta, un peluche blanco, audífonos con orejitas, una lata, afiches y un corazón de neón rosado en la pared." width="1900" height="1240" loading="lazy" decoding="async"><div class="pantalla" id="pantalla"></div></div></div>
+  <div class="mesa">
+    <h2 class="strass">Playlists</h2>
+    <p>Elige un disco y toca una canción. Suena en la laptop.</p>
+    <div id="discos" role="group" aria-label="Elegir playlist"></div>
+    <div class="temas"><div class="cabT"><h3 id="listaT"></h3><p id="listaD"></p></div><ol id="temas"></ol></div>
+  </div>
+</section>
+
+<section id="ambiente">
+  <div class="in">
+    <div class="cabA"><h2 class="strass">Arma tu ambiente</h2><p>Lluvia para dormir, grillos para estudiar, vinilo para no hacer nada. Mezcla y guarda la escena como fondo para tu celular.</p></div>
+    <div class="ventana" id="ventana">
+      <div class="barra"><b>Modo noche</b><span id="reloj" role="timer" aria-label="Tiempo encendido">00:00:00</span></div>
+      <div class="vista"><img id="vistaA" alt=""><img id="vistaB" alt="" hidden><canvas id="clima" aria-hidden="true"></canvas><i class="aire" hidden>En vivo</i></div>
+      <div class="panel esc"><h3>Escena</h3><div id="escenas" role="group" aria-label="Elegir escena"></div></div>
+      <div class="panel mez"><h3>Mezclador</h3><div id="mezcla"></div></div>
+      <div class="panel fil"><h3>Filtro</h3><div id="filtros" role="group" aria-label="Elegir filtro"></div></div>
+      <div class="panel con"><h3>Controles</h3><button type="button" id="alAire" aria-pressed="false">Encender</button><button type="button" id="fondoCel">Guardar fondo</button><p id="avisoF" role="status"></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="porque">
+  <figure class="lejos"><img src="fotos/madrid-2009.webp" alt="Vista desde la tribuna del Bernabéu: la mano de una hincha en primer plano y Cristiano celebrando un gol a lo lejos" loading="lazy"></figure>
+  <div class="in">
+    <div class="cabP"><h2 class="strass">Por qué él</h2><p>Por los goles, claro. Pero más por lo que hizo cuando nadie lo estaba grabando.</p></div>
+    <ol class="edades">
+      <li><b>12</b><div><h3>Se fue solo</h3><p>Dejó su isla para entrenar en Lisboa. Extrañaba a su mamá y se burlaban de su acento. Se quedó igual.</p></div></li>
+      <li><b>15</b><div><h3>Lo operaron del corazón</h3><p>Tenía una arritmia y pudo ser el final. A los pocos días ya estaba entrenando otra vez.</p></div></li>
+      <li><b>19</b><div><h3>Perdió en su casa</h3><p>Final de la Eurocopa 2004, en Lisboa. Lloró delante de todo el país. Doce años después la ganó.</p></div></li>
+      <li><b>41</b><div><h3>Sigue contando</h3><p>Lleva 992 goles y va por los mil. Nadie le pide que siga: quiere él.</p></div></li>
+    </ol>
+    <div class="puerta"><p>De aquí para abajo manda él: el estadio, los goles, las copas y la carta.</p><button class="btn" id="abreSantuario" type="button">Entrar al santuario</button></div>
+  </div>
+</section>
+
+<section id="inicio">
   <canvas id="escena" role="img" aria-label="Cristiano Ronaldo en 3D, de uniforme blanco, parado en el centro de un estadio de noche. Su nombre brilla detrás de él entre anillos de vitral y el de Ximena está delante. Patea un balón que levanta el nombre de Ximena."></canvas>
   <div class="plano" aria-hidden="true"><b>Cristiano<br>Ronaldo</b><b class="j">Ximena</b></div>
   <div class="pie">
-    <div><h1>Santuario de Cristiano Ronaldo</h1>
+    <div><h2>Santuario de Cristiano Ronaldo</h2>
     <p>Patrón de los 992 goles. Primera devota: <span class="ella">Ximena</span>.</p></div>
-    <div class="acc"><a class="btn" href="#santo">Entrar al santuario</a><button class="btn claro" id="repetir" type="button">Repetir la jugada</button></div>
+    <div class="acc"><a class="btn" href="#santo">Ver los milagros</a><button class="btn claro" id="repetir" type="button">Repetir la jugada</button></div>
   </div>
-</header>
+</section>
 
 <section id="santo" class="vino">
   <div class="in dos">
@@ -196,12 +245,12 @@
     <p>Gracias por tanto, Cristiano. Gracias por mi infancia.</p>
     <p class="atte">Atte.</p>
     <svg id="firma" viewBox="0 0 620 250" role="img" aria-label="Ximena"><text x="8" y="180">Ximena</text></svg>
-  </article><a class="btn" href="#inicio">Volver a la entrada</a></div>
+  </article><a class="btn" href="#noche">Volver al lago</a></div>
 </section>
 </main>
 
 <footer><div class="in">
-  <p>Santuario en broma, hecho con cariño y sin relación oficial con Cristiano Ronaldo, sus clubes ni religión alguna. Los vitrales y el Cristiano en 3D son ilustraciones. Datos al 24 de diciembre de 2026. Los trofeos en 3D son interpretaciones. <span id="notaSonido">Si la canción de fondo no carga, suena un vals sintético.</span></p>
+  <p>Santuario en broma, hecho con cariño y sin relación oficial con Cristiano Ronaldo, sus clubes ni religión alguna. Los vitrales y el Cristiano en 3D son ilustraciones; el lago, el cuarto y la silla son escenas 3D hechas para esta página. Las canciones suenan desde los canales oficiales en YouTube. Datos al 24 de diciembre de 2026. Los trofeos en 3D son interpretaciones. <span id="notaSonido">Si la canción de fondo no carga, suena un vals sintético.</span></p>
   <div id="creditos"></div>
 </div></footer>
 <script src="js/datos.js"></script>
@@ -212,6 +261,9 @@
 <script src="js/vitrales.js"></script>
 <script src="js/mundo.js"></script>
 <script src="js/intro.js"></script>
+<script src="js/lago.js"></script>
+<script src="js/discos.js"></script>
+<script src="js/ambiente.js"></script>
 <script type="module" src="js/hero.js"></script>
 <script type="module" src="js/vitrina.js"></script>
 </body>
