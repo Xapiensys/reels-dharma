@@ -137,3 +137,31 @@ footer{background:var(--vino);padding-block:36px;font-size:15px}footer a{color:i
 .papel h2{margin-bottom:28px}.papel p{font-size:clamp(18px,1.5vw,21px);line-height:1.65;max-width:58ch;margin:0 0 1.1em}.papel .atte{margin:1.8em 0 0}
 .papel #firma{width:min(100%,360px);margin:-6px 0 0;display:block}
 @media(max-width:480px){nav a{font-size:14px!important}}
+/* Apertura */
+.abre{overflow:hidden}#intro{position:fixed;inset:0;z-index:50;background:#12040a;color:#fff;overflow:hidden;display:grid;place-items:end center;transition:clip-path .85s var(--sal);clip-path:inset(0)}
+#intro.sale{clip-path:inset(0 0 100% 0);pointer-events:none}
+.focos i{position:absolute;top:-6vh;left:calc(4% + var(--i)*30.6%);width:max(150px,24vw);height:130vh;translate:-40% 0;transform-origin:50% 0;rotate:calc(12deg - var(--i)*8deg);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);background:#ffe9b0;opacity:.05}
+#intro.va .focos i{opacity:.17;transition:opacity .05s calc(var(--i)*.22s)}
+.suelo{position:absolute;inset:auto 0 0;height:24vh;background:#0a5a34;z-index:0;filter:brightness(.55);transition:filter .7s}#intro.va .suelo{filter:none}
+.actor{position:absolute;z-index:2;bottom:9vh;left:50%;height:min(66vh,620px);translate:-50% 0;overflow:visible;filter:brightness(.16);transition:filter .6s}#intro.va .actor{filter:none}.sombra{fill:#06341e}
+.taq{position:relative;z-index:4;text-align:center;padding:0 20px max(32px,5vh);text-shadow:0 2px 14px #12040a}.taq .tit{font:900 clamp(52px,8vw,120px)/.92 var(--tit);margin:0 0 10px;color:var(--amar)}.taq p{margin:0 0 22px;font-size:19px}.taq div{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.taq .btn{text-shadow:none}
+#intro.va .taq{visibility:hidden}#saltar{position:absolute;z-index:5;right:20px;top:20px;min-height:44px;padding:0 18px;background:none;border:2px solid #fff;border-radius:6px;color:#fff;font:600 16px var(--txt,inherit);cursor:pointer}
+.siuuu{position:absolute;z-index:1;inset:0 0 14vh;display:flex;justify-content:center;align-items:center;font:900 min(38vw,74vh)/.8 var(--tit);color:var(--amar);opacity:0}.cae .siuuu{opacity:1}
+.sie{font-family:var(--tit);font-weight:900}
+@media(prefers-reduced-motion:no-preference){.corre .actor{animation:entra 1.14s linear}.cae .actor{animation:pisa .5s var(--sal)}.cae .siuuu span{animation:letra .5s calc(var(--i)*.07s) var(--sal) backwards}.cae{animation:tiembla .4s linear}.cae .focos i{animation:parpadea .5s calc(var(--i)*.09s) 3}
+.aspas{transform-origin:150px 230px;animation:giro 60s linear infinite}.golpe svg{animation:tiembla .35s linear}.corazon{transform-origin:300px 160px;animation:late 1.3s ease-in-out infinite}.estrella{transform-box:fill-box;transform-origin:50% 50%;animation:brilla 2.8s calc(var(--i)*-.47s) ease-in-out infinite alternate}}
+@keyframes entra{from{translate:calc(-50% - 60vw) 0;scale:.7}to{translate:-50% 0;scale:1}}@keyframes pisa{0%{scale:1 1}30%{scale:1.06 .9}100%{scale:1 1}}@keyframes letra{from{transform:translateY(60%) scale(.4);opacity:0}}
+@keyframes tiembla{0%,100%{transform:none}20%{transform:translate(-8px,10px)}40%{transform:translate(9px,-6px)}60%{transform:translate(-6px,4px)}80%{transform:translate(4px,-2px)}}@keyframes parpadea{50%{opacity:.42}}
+@keyframes giro{to{transform:rotate(1turn)}}@keyframes late{0%,55%,100%{transform:scale(1)}18%{transform:scale(1.14)}34%{transform:scale(1.03)}44%{transform:scale(1.1)}}@keyframes brilla{to{transform:scale(1.18) rotate(8deg)}}
+#sonido{flex:none;width:48px;height:48px;border:0;background:none;color:#fff;padding:12px;margin-left:4px}#sonido:hover{color:var(--amar)}#sonido svg{display:block}.nota{font-size:15px}
+/* Poses */
+#poses{background:var(--rojo);color:#fff;overflow:hidden}.tarima{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}#escenario svg{display:block;height:min(78vh,700px);margin:0 auto;max-width:100%;overflow:visible}.aspas{fill:#c4202b}.tarima>div:last-child{position:relative}
+#listaPoses,#paradas{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0}#listaPoses button,#paradas button{min-height:48px;padding:0 18px;border:2px solid #fff;border-radius:6px;background:none;color:#fff;font:700 17px var(--txt,inherit);cursor:pointer}#listaPoses [aria-pressed=true],#paradas [aria-pressed=true]{background:var(--amar);border-color:var(--amar);color:var(--vino)}.pose{min-height:170px}.pose p,.parada p{font-size:19px;max-width:52ch}
+/* Lugares */
+#lugares{background:#0a5a34;color:#fff}#mapa{margin-top:28px}#mapa svg{display:block;width:100%;overflow:hidden;border-radius:6px;background:#0c4a6b}.tierra{fill:#17804f;stroke:#0a3a22;stroke-width:1.5}.tramo{fill:none;stroke:#fff;stroke-opacity:.45;stroke-width:4;stroke-dasharray:.02 .02;stroke-linecap:round}.tramo.hecho{stroke:var(--amar);stroke-opacity:1;stroke-dasharray:none}.lugar{cursor:pointer}.lugar .pto{fill:#fff;stroke:#1c0407;stroke-width:4}.lugar.aqui .pto{fill:var(--amar)}.lugar text{font-size:38px;fill:#fff;stroke:#0a2a1a;stroke-width:7;paint-order:stroke}.lugar.aqui text{fill:var(--amar)}.parada{min-height:120px}
+/* Familia */
+#familia{background:#f9d3cd;color:var(--vino)}#sagrada svg{display:block;width:100%;max-width:560px;margin:0 auto}.amor{list-style:none;padding:0;margin:28px 0 36px;display:grid;gap:18px}.amor li{display:grid;grid-template-columns:76px 1fr;gap:16px;align-items:baseline}.amor b{font:900 36px/1 var(--tit);color:var(--rojo)}#familia figure{margin:28px 0 0}#familia figure img{width:100%;height:auto;border-radius:6px}
+@media(max-width:760px){.tarima{grid-template-columns:minmax(0,1fr)}#escenario svg{height:56vh}.lugar text{font-size:58px}.lugar .pto{r:15px}#mapa{margin-inline:-20px}#mapa svg{border-radius:0}.actor{height:min(58vh,520px);bottom:12vh}#intro:not(.va) .actor{bottom:26vh;height:52vh}.siuuu{align-items:flex-start;padding-top:12vh}}
+@media(min-width:761px){.taq{justify-self:start;align-self:center;text-align:left;padding:0 0 0 var(--m);max-width:760px}.taq div{justify-content:flex-start}#intro:not(.va) .actor{left:74%;height:min(74vh,680px);filter:brightness(.34)}}
+nav div{min-width:0}nav div a{flex:none}
+.taq .nota{margin:20px 0 0;font-size:16px}.taq .nota a{color:var(--amar);display:inline-block;padding:10px 0}

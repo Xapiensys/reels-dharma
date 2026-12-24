@@ -1,6 +1,18 @@
 // Fotos libres de Wikimedia Commons. «era» coloca la foto en su capítulo de la historia.
 window.FOTOS = [
  {
+  "f": "madrid-2018.webp",
+  "era": "madrid",
+  "w": 480,
+  "h": 720,
+  "pie": "Madrid, un día después de ganar la Champions de 2018",
+  "alt": "Cristiano Ronaldo durante la celebración de la Champions de 2018 del Real Madrid",
+  "pos": "50% 25%",
+  "autor": "Fotografías Archimadrid.es",
+  "lic": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_after_2018_UEFA_Champions_League_Final.jpg"
+ },
+ {
   "f": "portugal-2017.webp",
   "era": "altar",
   "w": 1191,

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cristiano Ronaldo y Ximena</title>
-<meta name="claude:search" content="Santuario en broma dedicado a Cristiano Ronaldo, hecho para Ximena. Abre con los dos nombres en letras 3D ante un rosetón; sigue con vitrales de sus goles, mandamientos, historia por clubes, 992 goles como puntos, trofeos en 3D, medallas, videos y velas que se encienden. Rojo, blanco y amarillo.">
+<meta name="claude:search" content="Santuario en broma dedicado a Cristiano Ronaldo, hecho para Ximena. Abre con una introducción animada y un grito de siuuu; sigue con los dos nombres en 3D, vitrales de sus goles, cinco poses, un mapa de Madeira a Riad, su historia por clubes, Georgina y sus hijos en vitral, 992 goles como puntos, trofeos 3D, medallas, videos y una carta de agradecimiento. Rojo y amarillo.">
 <meta name="description" content="Santuario en broma de Cristiano Ronaldo: milagros, historia, goles, copas y medallas. Hecho para Ximena.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#b3121d">
@@ -14,7 +14,7 @@
 </head>
 <body>
 <a class="salto" href="#santo">Saltar al contenido</a>
-<nav aria-label="Secciones"><a class="marca" href="#inicio">CR7 y Ximena</a><div><a href="#hazanas">Milagros</a><a href="#historia">Historia</a><a href="#goles">Goles</a><a href="#copas">Copas</a><a href="#videos">Videos</a><a href="#carta">Carta</a></div></nav>
+<nav aria-label="Secciones"><a class="marca" href="#inicio">CR7 y Ximena</a><div><a href="#hazanas">Milagros</a><a href="#poses">Poses</a><a href="#historia">Historia</a><a href="#familia">Familia</a><a href="#goles">Goles</a><a href="#copas">Copas</a><a href="#videos">Videos</a><a href="#carta">Carta</a></div></nav>
 
 <main>
 <header id="inicio">
@@ -41,6 +41,11 @@
   <div class="in"><h2>Cuatro milagros con testigos</h2><p>Toca un vitral para repetir la jugada.</p><div id="milagros"></div></div>
 </section>
 
+<section id="poses">
+  <div class="in tarima"><div id="escenario"></div>
+    <div><h2>Las cinco poses</h2><p>Un gol dura un segundo. La pose, toda la vida.</p><div id="listaPoses" role="group" aria-label="Elegir una pose"></div><div class="pose" aria-live="polite"><h3 id="poseT"></h3><p id="poseD"></p></div></div></div>
+</section>
+
 <section id="ella" class="mar">
   <div class="in"><div class="cab3"><div><h2>La devota número uno: <span class="ella">Ximena</span></h2><p>Tiene altar propio, bufanda para todo clima y un solo tema de conversación. Le han buscado cura, pero no hay.</p></div>
   <div class="grita"><button class="btn" id="siu" type="button">Hacerla gritar siuuu</button><p id="siuN" role="status">Gritos de hoy: 0</p></div></div><div id="dibujo"></div></div>
@@ -56,6 +61,11 @@
       <p class="aviso" id="avisoNum" role="status"></p>
     </div>
   </div>
+</section>
+
+<section id="lugares" class="verde">
+  <div class="in"><div class="cab3"><div><h2>De una isla a Riad</h2><p>Toca una ciudad y la pelota viaja hasta ahí.</p></div></div>
+  <div id="mapa"></div><div id="paradas" role="group" aria-label="Ciudades"></div><div class="parada" aria-live="polite"><h3 id="lugarT"></h3><p id="lugarD"></p></div></div>
 </section>
 
 <section id="historia">
@@ -100,6 +110,20 @@
     <p>En el Mundial 2026 hizo tres goles y fue el primero en marcar en seis Mundiales. España los eliminó en octavos. El 5 de noviembre anunció que dejaba la selección después de 23 años. El Mundial es la copa que no ganó.</p>
     <ul class="cif"><li><b>146</b> goles</li><li><b>234</b> partidos</li><li><b>3</b> copas</li></ul></div>
   </div></article>
+</section>
+
+<section id="familia">
+  <div class="in dos"><div id="sagrada"></div>
+    <div><h2>Georgina, el gol que no fue de penal</h2>
+      <p class="ent">Se conocieron en una tienda, tardaron diez años en casarse y lo hicieron sin avisarle a la prensa.</p>
+      <ol class="amor"><li><b>2016</b><span>Georgina Rodríguez atiende en una tienda de Gucci en Madrid. Él entra a comprar y sale enamorado.</span></li>
+      <li><b>2017</b><span>En enero van juntos a la gala The Best, en Zúrich. En noviembre nace Alana Martina.</span></li>
+      <li><b>2025</b><span>El 11 de agosto ella publica el anillo y cuenta que dijo que sí.</span></li>
+      <li><b>2026</b><span>El 11 de agosto, un año exacto después, se casan por lo civil en Cascais, en privado y con sus hijos.</span></li></ol>
+      <h3>Las cinco estrellas</h3><p>Cristiano Jr., los mellizos Eva y Mateo, Alana Martina y Bella Esmeralda. La estrella blanca es Ángel, mellizo de Bella, que falleció al nacer.</p>
+      <p><a class="btn cancion" href="https://open.spotify.com/track/4cJ5snn3DWNd9UTJRFLmme" target="_blank" rel="noopener">Poner «Love Me» en Spotify</a></p>
+      <p class="nota">Canción de JMSN. Se abre aparte y la música de la página se calla para dejarla sonar.</p>
+      <figure data-foto="familia"></figure></div></div>
 </section>
 
 <section id="goles">
@@ -164,6 +188,7 @@
     <p>Quizá nunca leas esto, pero igual quería escribírtelo: gracias por alegrarme la vida.</p>
     <p>Fuiste parte de mi infancia. Mientras yo crecía, tú estabas ahí, en la pantalla, corriendo por la banda con el 7 en la espalda. Aprendí a esperar tus partidos y a gritar tus goles como si también fueran míos.</p>
     <p>Hubo días malos que se arreglaron con un gol tuyo. Tú no lo sabías, pero yo sí, y no se me olvida.</p>
+    <p>Te he defendido en todas las discusiones, con datos y sin datos, y lo voy a seguir haciendo.</p>
     <p>Te vi ganar y también te vi llorar. De las dos cosas aprendí: que se puede caer delante de todo el mundo y volver a intentarlo al partido siguiente.</p>
     <p>Un día vas a dejar de jugar y me va a doler. Pero la niña que saltaba con tus goles se queda conmigo, y en cada uno de esos recuerdos estás tú.</p>
     <p>Gracias por tanto, Cristiano. Gracias por mi infancia.</p>
@@ -174,13 +199,17 @@
 </main>
 
 <footer><div class="in">
-  <p>Santuario en broma, hecho con cariño y sin relación oficial con Cristiano Ronaldo, sus clubes ni religión alguna. Los vitrales son dibujos. Datos al 24 de diciembre de 2026. Los trofeos en 3D son interpretaciones.</p>
+  <p>Santuario en broma, hecho con cariño y sin relación oficial con Cristiano Ronaldo, sus clubes ni religión alguna. Los vitrales son dibujos. Datos al 24 de diciembre de 2026. Los trofeos en 3D son interpretaciones y el grito de siuuu y el vals de fondo están hechos con sonido sintético, no son grabaciones.</p>
   <div id="creditos"></div>
 </div></footer>
 <script src="js/datos.js"></script>
 <script src="js/fotos.js"></script>
+<script src="js/sonido.js"></script>
+<script src="js/figura.js"></script>
 <script src="js/pagina.js"></script>
 <script src="js/vitrales.js"></script>
+<script src="js/mundo.js"></script>
+<script src="js/intro.js"></script>
 <script type="module" src="js/hero.js"></script>
 <script type="module" src="js/vitrina.js"></script>
 </body>

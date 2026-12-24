@@ -1,0 +1,74 @@
+// Sonido sintetizado en el navegador: grito de siuuu, tribuna y golpes. No contiene grabaciones de nadie.
+window.SONIDO = (() => {
+  let ctx, salida, si = true;
+  try { si = localStorage.getItem('cr7-sonido') !== 'no'; } catch {}
+  const ruido = (c, s) => { const b = c.createBuffer(1, c.sampleRate * s, c.sampleRate), d = b.getChannelData(0); let v = 7; for (let i = 0; i < d.length; i++) { v = (v * 16807) % 2147483647; d[i] = v / 1073741823.5 - 1; } return b; };
+  function cadena(c) {
+    const comp = c.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 6; const g = c.createGain(); g.gain.value = .62;
+    // Eco de estadio
+    const eco = c.createConvolver(), b = c.createBuffer(2, c.sampleRate * 2.2, c.sampleRate);
+    for (let k = 0; k < 2; k++) { const d = b.getChannelData(k); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3.2; }
+    eco.buffer = b; const ge = c.createGain(); ge.gain.value = .32; const ent = c.createGain();
+    ent.connect(comp); ent.connect(eco); eco.connect(ge); ge.connect(comp); comp.connect(g); g.connect(c.destination); return ent;
+  }
+  const soplo = (c, sal, t, dur, tipo, f0, f1, vol, q = .8, ataque = .02) => {
+    const s = c.createBufferSource(); s.buffer = ruido(c, 1.5); s.loop = true; const f = c.createBiquadFilter(); f.type = tipo; f.Q.value = q; f.frequency.setValueAtTime(f0, t); f.frequency.linearRampToValueAtTime(f1, t + dur);
+    const g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + ataque); g.gain.setValueAtTime(vol, t + dur * .45); g.gain.linearRampToValueAtTime(0, t + dur); s.connect(f); f.connect(g); g.connect(sal); s.start(t); s.stop(t + dur + .05);
+  };
+  // Una voz: diente de sierra que pasa por los formantes de la «i» y luego de la «u»
+  function voz(c, sal, t, tono, largo, vol, coro) {
+    const suma = c.createGain(), sal2 = c.createGain(); suma.gain.value = 1 / coro.length;
+    const i1 = t + .13, u0 = i1 + .3, u1 = u0 + .22, fin = i1 + largo;
+    for (const k of coro) {
+      const o = c.createOscillator(), a = tono * k; o.type = 'sawtooth'; o.frequency.setValueAtTime(a * .86, i1); o.frequency.linearRampToValueAtTime(a * 1.12, i1 + .2); o.frequency.linearRampToValueAtTime(a, u1); o.frequency.setValueAtTime(a, fin - .35); o.frequency.linearRampToValueAtTime(a * .72, fin);
+      const v = c.createOscillator(), gv = c.createGain(); v.frequency.value = 5 + k; gv.gain.value = a * .014; v.connect(gv); gv.connect(o.frequency); o.connect(suma); for (const n of [o, v]) { n.start(i1); n.stop(fin + .05); }
+    }
+    for (const [fi, fu, gi, gu, q] of [[310, 340, .8, .95, 4], [2250, 860, 1.7, 1.9, 7], [3050, 2350, 1.1, .5, 8]]) {
+      const f = c.createBiquadFilter(), g = c.createGain(); f.type = 'bandpass'; f.Q.value = q; f.frequency.setValueAtTime(fi, i1); f.frequency.setValueAtTime(fi, u0); f.frequency.linearRampToValueAtTime(fu, u1);
+      g.gain.setValueAtTime(gi, u0); g.gain.linearRampToValueAtTime(gu, u1); suma.connect(f); f.connect(g); g.connect(sal2);
+    }
+    sal2.gain.setValueAtTime(0, i1); sal2.gain.linearRampToValueAtTime(vol, i1 + .06); sal2.gain.setValueAtTime(vol, fin - .4); sal2.gain.linearRampToValueAtTime(0, fin); sal2.connect(sal);
+    soplo(c, sal, t, .2, 'highpass', 5200, 4200, vol * .16);
+  }
+  function grito(c, sal, t, coro = true) {
+    voz(c, sal, t, 205, 1.75, 2.6, [1, 1.006]);
+    if (!coro) return;
+    [[.05, 178, 1.7], [.09, 232, 1.6], [.02, 262, 1.85], [.13, 154, 1.7], [.17, 318, 1.5]].forEach(([d, h, l]) => voz(c, sal, t + d, h, l, 1.1, [1, .983, 1.021, 1.043]));
+    soplo(c, sal, t + .25, 3.2, 'bandpass', 700, 1050, .34, .6, .5);
+  }
+  // Vals lento original en re mayor, compás de tres tiempos: caja de música, acordes suaves y bajo
+  const VALS = {
+    acordes: [[38, 57, 62, 66], [35, 54, 59, 66], [31, 55, 59, 66], [33, 52, 59, 64], [42, 57, 61, 64], [35, 57, 62, 66], [40, 55, 59, 62], [33, 55, 61, 64]],
+    notas: [[78, 0, 74, 0, 81, 0], [80 - 1, 78, 0, 0, 74, 0], [83, 0, 0, 81, 79, 0], [76, 0, 0, 0, 0, 0], [81, 0, 85, 0, 81, 0], [78, 0, 0, 74, 71, 0], [79, 0, 76, 0, 74, 0], [73, 0, 0, 76, 0, 0],
+      [74, 0, 78, 0, 86, 0], [85, 0, 83, 0, 78, 0], [79, 0, 83, 0, 86, 0], [81, 0, 0, 0, 79, 78], [76, 0, 81, 0, 85, 0], [86, 0, 0, 83, 81, 0], [79, 78, 76, 0, 0, 73], [74, 0, 0, 0, 0, 0]]
+  };
+  const hz = m => 440 * 2 ** ((m - 69) / 12), T = 60 / 84;
+  const nota = (c, sal, m, t, dur, vol, tipo = 'sine', at = .008) => { const o = c.createOscillator(), g = c.createGain(); o.type = tipo; o.frequency.value = hz(m); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + at); g.gain.exponentialRampToValueAtTime(.0004, t + dur); o.connect(g); g.connect(sal); o.start(t); o.stop(t + dur + .02); };
+  function compas(c, sal, i, t) {
+    const a = VALS.acordes[i % 8], n = VALS.notas[i % 16]; nota(c, sal, a[0] + 12, t, T * 2.8, .22, 'triangle', .02);
+    for (const b of [1, 2]) a.slice(1).forEach((m, k) => nota(c, sal, m, t + T * b + k * .018, T * 1.5, .055, 'triangle', .03));
+    a.slice(1).forEach(m => nota(c, sal, m - 0, t, T * 3.4, .035, 'sine', .7));
+    n.forEach((m, k) => { if (m) { nota(c, sal, m, t + T * k / 2, 1.9, .13); nota(c, sal, m + 12, t + T * k / 2, .9, .035); } });
+  }
+  let mus, reloj = 0, prox = 0, cual = 0;
+  const abrir = () => { ctx ||= new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume(); salida ||= cadena(ctx); return ctx.currentTime + .03; };
+  const con = fn => (...a) => { if (!si) return; try { fn(abrir(), ...a); } catch {} };
+  return {
+    get si() { return si; },
+    poner(v) { si = v; if (!v) this.musica(false); try { localStorage.setItem('cr7-sonido', v ? 'si' : 'no'); } catch {} if (ctx) v ? ctx.resume() : ctx.suspend(); document.dispatchEvent(new Event('sonido')); },
+    siu: con((t, d = 0) => grito(ctx, salida, t + d)),
+    ella: con(t => { voz(ctx, salida, t, 330, 1.35, 2.2, [1, 1.005]); soplo(ctx, salida, t + .3, 1.8, 'bandpass', 800, 1000, .14, .6, .4); }),
+    tribuna: con((t, s = 4) => soplo(ctx, salida, t, s, 'bandpass', 420, 760, .2, .5, 1.2)),
+    foco: con((t, d = 0) => { soplo(ctx, salida, t + d, .09, 'highpass', 1800, 900, .35); soplo(ctx, salida, t + d, .22, 'lowpass', 160, 60, 1.2); }),
+    get suena() { return !!reloj; },
+    musica(v) {
+      clearInterval(reloj); reloj = 0; if (!v) { if (mus) { mus.gain.cancelScheduledValues(ctx.currentTime); mus.gain.setTargetAtTime(0, ctx.currentTime, .25); mus = null; } return; }
+      if (!si) return; try { prox = abrir() + .2; } catch { return; }
+      mus = ctx.createGain(); mus.gain.value = 2; mus.connect(salida); cual = 0; const pon = () => { while (prox < ctx.currentTime + 1.6) { compas(ctx, mus, cual++, prox); prox += T * 3; } }; pon(); reloj = setInterval(pon, 400);
+    },
+    pruebaVals: async () => { const c = new OfflineAudioContext(1, 22050 * 36, 22050), g = c.createGain(); g.gain.value = 2; g.connect(cadena(c)); for (let i = 0; i < 16; i++) compas(c, g, i, .1 + i * T * 3); return (await c.startRendering()).getChannelData(0); },
+    oculta(h) { if (ctx && si) h ? ctx.suspend() : ctx.resume(); },
+    prueba: async () => { const c = new OfflineAudioContext(1, 44100 * 4, 44100); grito(c, cadena(c), .1); return (await c.startRendering()).getChannelData(0); }
+  };
+})();
+document.addEventListener('visibilitychange', () => SONIDO.oculta(document.hidden));
