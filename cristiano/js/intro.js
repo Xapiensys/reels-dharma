@@ -26,8 +26,8 @@
     ['calma', 'Calma', 'Camp Nou, abril de 2012. Hace el gol que encamina la Liga y le pide a todo el estadio que se calme.'],
     ['siesta', 'La siesta', 'Ojos cerrados y manos en el pecho. El partido terminó y él ya está descansando.']
   ];
-  $('escenario').innerHTML = `<svg viewBox="-60 -40 420 580" role="img" aria-label="Cristiano dibujado en la pose elegida"><g class="aspas">${[...Array(18)].map((_, i) => `<path d="M150 230 L108 -420 H192Z" transform="rotate(${i * 20} 150 230)"/>`).join('')}</g><ellipse cx="150" cy="506" rx="150" ry="20" fill="#7d0f1c"/><g id="modelo"></g></svg>`;
-  const modelo = FIGURA.montar($('modelo'), 'siuuu');
+  $('escenario').innerHTML = `<div class="cancha" role="img" aria-label="Cristiano en 3D haciendo la pose elegida"><svg viewBox="-60 -40 420 580" aria-hidden="true"><g class="aspas">${[...Array(18)].map((_, i) => `<path d="M150 230 L108 -420 H192Z" transform="rotate(${i * 20} 150 230)"/>`).join('')}</g><ellipse cx="150" cy="506" rx="150" ry="20" fill="#7d0f1c"/></svg><div class="cr" id="modelo"></div></div>`;
+  const modelo = FIGURA.montar($('modelo'), 'siuuu', true);
   $('listaPoses').innerHTML = POSES.map(([i, t]) => `<button type="button" data-p="${i}" aria-pressed="false">${t}</button>`).join('');
   const posar = async (id, toque) => {
     const [, t, d] = POSES.find(p => p[0] === id); $('poseT').textContent = t; $('poseD').textContent = d; $('real').hidden = id !== 'siuuu'; for (const o of $('listaPoses').children) o.setAttribute('aria-pressed', o.dataset.p === id); if (!toque) return;
@@ -67,7 +67,7 @@
   if (!location.hash) {
     const d = document.createElement('div'), fuera = [...document.body.children].filter(e => !/SCRIPT|STYLE/.test(e.tagName)); d.id = 'intro'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Apertura');
     d.innerHTML = `<div class="focos" aria-hidden="true">${[0, 1, 2, 3].map(i => `<i style="--i:${i}"></i>`).join('')}</div><b class="siuuu" aria-hidden="true">${[...'SIUUUU'].map((c, i) => `<span style="--i:${i}">${c}</span>`).join('')}</b>
-      <svg class="actor" viewBox="-60 -40 420 580" aria-hidden="true"><ellipse class="sombra" cx="150" cy="508" rx="120" ry="14"/><g id="actor"></g></svg><div class="suelo" aria-hidden="true"></div>
+      <div class="actor" aria-hidden="true"><i class="sombra"></i><div class="cr" id="actor"></div></div><div class="suelo" aria-hidden="true"></div>
       <div class="taq"><p class="tit">Bienvenidos, bicholovers</p><p>Sube el volumen. Esto empieza con un grito.</p><div><button class="btn" type="button" id="conS">Entrar con sonido</button><button class="btn claro" type="button" id="sinS">Entrar en silencio</button></div><div class="nota"><label class="elige"><input type="file" accept="audio/*,.m4a,.mp3,.wav"><span>Elegir una canción de mi celular</span></label><a class="cancion" href="https://open.spotify.com/track/5XeFesFbtLpXzIVDNQP22n" target="_blank" rel="noopener">Abrir «I Wanna Be Yours» en Spotify</a></div></div><button type="button" id="saltar" hidden>Saltar</button>`;
     document.body.append(d); rotula(); document.documentElement.classList.add('abre'); for (const e of fuera) e.inert = true; const a = FIGURA.montar($('actor'), 'quieto'); $('conS').focus({ preventScroll: true });
     let fin = false; const cerrar = () => { if (fin) return; fin = true; d.classList.add('sale'); document.documentElement.classList.remove('abre'); for (const e of fuera) e.inert = false; if (S.si && !propia) S.musica(true); $('repetir').click(); setTimeout(() => d.remove(), quieto.matches ? 60 : 900); };
