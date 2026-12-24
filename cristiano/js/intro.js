@@ -16,6 +16,8 @@
   document.addEventListener('cancion', rotula); rotula();
   document.addEventListener('change', async e => { const f = e.target.closest('.elige') && e.target.files[0]; if (!f) return; propia = false; const dentro = !$('intro'); await S.elegir(f); if (dentro && !S.suena) { if (!S.si) S.poner(true); S.musica(true); } });
 
+  if (window.AUDIOS?.youtube && S.youtube($('yt'), AUDIOS.youtube, AUDIOS.titulo)) $('yt').hidden = false;
+
   /* --- Poses --- */
   const POSES = [
     ['siuuu', 'El siuuu', 'Salto, media vuelta y brazos abajo. La hizo por primera vez en agosto de 2013, contra el Chelsea en Miami. Según él, le salió sola.'],

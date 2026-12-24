@@ -1,7 +1,7 @@
 // Todas las cifras de la página salen de aquí. Corte: 24 de diciembre de 2026.
 // Para actualizar un gol nuevo: suma 1 en el equipo que corresponda.
 window.ELLA = { nombre: 'Ximena', apellidos: '' }; // los apellidos se escriben aquí
-window.AUDIOS = { siu: 'audio/siu.mp3', motivacion: '' }; // rutas de audio propias; siu vacío = grito sintético; motivacion vacío = sin mensaje en la carta
+window.AUDIOS = { siu: 'audio/siu.mp3', motivacion: '', youtube: 'nyuo9-OjNNg', titulo: 'I Wanna Be Yours' }; // rutas de audio propias; siu vacío = grito sintético; motivacion vacío = sin mensaje en la carta
 window.CR = {
   equipos: [
     { id: 'sporting', n: 'Sporting CP', a: '2002–2003', g: 5, p: 31, c: '#a9e34b' },
