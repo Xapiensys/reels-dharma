@@ -1,6 +1,18 @@
 // Fotos libres de Wikimedia Commons. «era» coloca la foto en su capítulo de la historia.
 window.FOTOS = [
  {
+  "f": "familia.webp",
+  "era": "familia",
+  "w": 420,
+  "h": 525,
+  "pie": "Cristiano y Georgina en la Casa Blanca, noviembre de 2025",
+  "alt": "Cristiano Ronaldo sonríe sentado junto a Georgina Rodríguez",
+  "pos": "50% 50%",
+  "autor": "The White House",
+  "lic": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:President_Donald_Trump_meets_with_Cristiano_Ronaldo_and_Georgina_Rodr%C3%ADguez_in_the_Oval_Office_%2854934459259%29.jpg"
+ },
+ {
   "f": "madrid-2018.webp",
   "era": "madrid",
   "w": 480,
