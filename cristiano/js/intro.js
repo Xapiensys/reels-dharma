@@ -11,6 +11,11 @@
   // Si alguien abre la canción fuera, la música de fondo se calla para no chocar
   document.addEventListener('click', e => { if (e.target.closest('.cancion')) { propia = true; S.musica(false); } }); document.addEventListener('sonido', pinta); pinta();
 
+  /* --- Canción propia --- */
+  const rotula = () => { for (const s of document.querySelectorAll('.elige span')) s.textContent = S.cancion ? `De fondo: ${S.cancion.length > 34 ? S.cancion.slice(0, 32) + '…' : S.cancion}` : 'Elegir una canción de mi celular'; };
+  document.addEventListener('cancion', rotula); rotula();
+  document.addEventListener('change', async e => { const f = e.target.closest('.elige') && e.target.files[0]; if (!f) return; propia = false; const dentro = !$('intro'); await S.elegir(f); if (dentro && !S.suena) { if (!S.si) S.poner(true); S.musica(true); } });
+
   /* --- Poses --- */
   const POSES = [
     ['siuuu', 'El siuuu', 'Salto, media vuelta y brazos abajo. La hizo por primera vez en agosto de 2013, contra el Chelsea en Miami. Según él, le salió sola.'],
@@ -61,8 +66,8 @@
     const d = document.createElement('div'), fuera = [...document.body.children].filter(e => !/SCRIPT|STYLE/.test(e.tagName)); d.id = 'intro'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Apertura');
     d.innerHTML = `<div class="focos" aria-hidden="true">${[0, 1, 2, 3].map(i => `<i style="--i:${i}"></i>`).join('')}</div><b class="siuuu" aria-hidden="true">${[...'SIUUUU'].map((c, i) => `<span style="--i:${i}">${c}</span>`).join('')}</b>
       <svg class="actor" viewBox="-60 -40 420 580" aria-hidden="true"><ellipse class="sombra" cx="150" cy="508" rx="120" ry="14"/><g id="actor"></g></svg><div class="suelo" aria-hidden="true"></div>
-      <div class="taq"><p class="tit">Bienvenidos, bicholovers</p><p>Sube el volumen. Esto empieza con un grito.</p><div><button class="btn" type="button" id="conS">Entrar con sonido</button><button class="btn claro" type="button" id="sinS">Entrar en silencio</button></div><p class="nota"><a class="cancion" href="https://open.spotify.com/track/4cJ5snn3DWNd9UTJRFLmme" target="_blank" rel="noopener">Abrir «Love Me» de JMSN en Spotify</a> y volver aquí para entrar con ella de fondo.</p></div><button type="button" id="saltar" hidden>Saltar</button>`;
-    document.body.append(d); document.documentElement.classList.add('abre'); for (const e of fuera) e.inert = true; const a = FIGURA.montar($('actor'), 'quieto'); $('conS').focus({ preventScroll: true });
+      <div class="taq"><p class="tit">Bienvenidos, bicholovers</p><p>Sube el volumen. Esto empieza con un grito.</p><div><button class="btn" type="button" id="conS">Entrar con sonido</button><button class="btn claro" type="button" id="sinS">Entrar en silencio</button></div><div class="nota"><label class="elige"><input type="file" accept="audio/*,.m4a,.mp3,.wav"><span>Elegir una canción de mi celular</span></label><a class="cancion" href="https://open.spotify.com/track/5XeFesFbtLpXzIVDNQP22n" target="_blank" rel="noopener">Abrir «I Wanna Be Yours» en Spotify</a></div></div><button type="button" id="saltar" hidden>Saltar</button>`;
+    document.body.append(d); rotula(); document.documentElement.classList.add('abre'); for (const e of fuera) e.inert = true; const a = FIGURA.montar($('actor'), 'quieto'); $('conS').focus({ preventScroll: true });
     let fin = false; const cerrar = () => { if (fin) return; fin = true; d.classList.add('sale'); document.documentElement.classList.remove('abre'); for (const e of fuera) e.inert = false; if (S.si && !propia) S.musica(true); $('repetir').click(); setTimeout(() => d.remove(), quieto.matches ? 60 : 900); };
     const correr = async son => {
       S.poner(son); if (son) S.preparar(); d.classList.add('va'); $('saltar').hidden = false; $('saltar').focus({ preventScroll: true });

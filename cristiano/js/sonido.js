@@ -54,12 +54,19 @@ window.SONIDO = (() => {
   const clips = {}, cargar = k => { const u = window.AUDIOS?.[k]; if (!u || clips[k]) return clips[k]; return clips[k] = fetch(u).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => ctx.decodeAudioData(b)).then(b => clips[k].buf = b).catch(() => null); };
   const tocar = (k, t, vol) => { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = clips[k].buf; g.gain.value = vol; s.connect(g); g.connect(k === 'siu' ? salida : ctx.destination); s.start(t); return s; };
   let msj = null, volvia = false;
+  // Canción elegida por quien visita: se lee de su aparato y se guarda solo en su navegador, nunca se sube
+  let cancion = null; const db = () => new Promise((ok, mal) => { const r = indexedDB.open('cr7-cancion', 1); r.onupgradeneeded = () => r.result.createObjectStore('c'); r.onsuccess = () => ok(r.result); r.onerror = mal; });
+  const monta = f => { if (cancion) { cancion.pause(); URL.revokeObjectURL(cancion.src); } cancion = new Audio(URL.createObjectURL(f)); cancion.loop = true; cancion.volume = .5; cancion.nombre = f.name || 'tu canción'; document.dispatchEvent(new Event('cancion')); };
+  (async () => { try { const d = await db(), r = d.transaction('c').objectStore('c').get('f'); r.onsuccess = () => { if (r.result) monta(r.result); }; } catch {} })();
+  const fondo = window.AUDIOS?.fondo; if (fondo) { cancion = new Audio(fondo); cancion.preload = 'auto'; cancion.loop = true; cancion.volume = .5; cancion.nombre = window.AUDIOS.titulo || 'tu canción'; }
   const abrir = () => { ctx ||= new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume(); salida ||= cadena(ctx); return ctx.currentTime + .03; };
   const con = fn => (...a) => { if (!si) return; try { fn(abrir(), ...a); } catch {} };
   return {
     get si() { return si; },
     poner(v) { si = v; if (!v) { this.musica(false); if (msj) { volvia = false; this.mensaje(false); document.dispatchEvent(new Event('callado')); } } try { localStorage.setItem('cr7-sonido', v ? 'si' : 'no'); } catch {} if (ctx) v ? ctx.resume() : ctx.suspend(); document.dispatchEvent(new Event('sonido')); },
-    preparar() { try { abrir(); cargar('siu'); cargar('motivacion'); } catch {} },
+    get cancion() { return cancion?.nombre || ''; },
+    async elegir(f) { const iba = this.suena; if (iba) this.musica(false); monta(f); if (iba) this.musica(true); try { (await db()).transaction('c', 'readwrite').objectStore('c').put(f, 'f'); } catch {} },
+    preparar() { if (cancion) { cancion.muted = true; cancion.play().then(() => { if (!cancion.sigue) cancion.pause(); cancion.muted = false; }).catch(() => { cancion.muted = false; }); } try { abrir(); cargar('siu'); cargar('motivacion'); } catch {} },
     siu: con((t, d = 0) => { cargar('siu'); if (!clips.siu?.buf) return grito(ctx, salida, t + d); tocar('siu', t + d, .75); soplo(ctx, salida, t + d + .25, 3.2, 'bandpass', 700, 1050, .3, .6, .5); }),
     get libre() { return !!ctx && ctx.state === 'running'; },
     // Mensaje de la carta: baja la música, suena una vez y avisa al terminar
@@ -72,14 +79,15 @@ window.SONIDO = (() => {
     ella: con(t => { voz(ctx, salida, t, 330, 1.35, 2.2, [1, 1.005]); soplo(ctx, salida, t + .3, 1.8, 'bandpass', 800, 1000, .14, .6, .4); }),
     tribuna: con((t, s = 4) => soplo(ctx, salida, t, s, 'bandpass', 420, 760, .2, .5, 1.2)),
     foco: con((t, d = 0) => { soplo(ctx, salida, t + d, .09, 'highpass', 1800, 900, .35); soplo(ctx, salida, t + d, .22, 'lowpass', 160, 60, 1.2); }),
-    get suena() { return !!reloj; },
+    get suena() { return !!reloj || !!cancion && cancion.sigue === true; },
     musica(v) {
+      if (cancion) { cancion.sigue = !!v && si; if (cancion.sigue) { cancion.muted = false; cancion.play().catch(() => { cancion.sigue = false; }); } else cancion.pause(); if (v) { clearInterval(reloj); reloj = 0; return; } }
       clearInterval(reloj); reloj = 0; if (!v) { if (mus) { mus.gain.cancelScheduledValues(ctx.currentTime); mus.gain.setTargetAtTime(0, ctx.currentTime, .25); mus = null; } return; }
       if (!si) return; try { prox = abrir() + .2; } catch { return; }
       mus = ctx.createGain(); mus.gain.value = 2; mus.connect(salida); cual = 0; const pon = () => { while (prox < ctx.currentTime + 1.6) { compas(ctx, mus, cual++, prox); prox += T * 3; } }; pon(); reloj = setInterval(pon, 400);
     },
     pruebaVals: async () => { const c = new OfflineAudioContext(1, 22050 * 36, 22050), g = c.createGain(); g.gain.value = 2; g.connect(cadena(c)); for (let i = 0; i < 16; i++) compas(c, g, i, .1 + i * T * 3); return (await c.startRendering()).getChannelData(0); },
-    oculta(h) { if (ctx && si) h ? ctx.suspend() : ctx.resume(); },
+    oculta(h) { if (cancion?.sigue) h ? cancion.pause() : cancion.play().catch(() => {}); if (ctx && si) h ? ctx.suspend() : ctx.resume(); },
     prueba: async () => { const c = new OfflineAudioContext(1, 44100 * 4, 44100); grito(c, cadena(c), .1); return (await c.startRendering()).getChannelData(0); }
   };
 })();
