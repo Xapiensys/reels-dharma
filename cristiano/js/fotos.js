@@ -61,6 +61,18 @@ window.FOTOS = [
   "url": "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_playing_for_Al_Nassr_FC_against_Persepolis%2C_September_2023.jpg"
  },
  {
+  "f": "madrid-2009.webp",
+  "era": "",
+  "w": 1000,
+  "h": 669,
+  "pie": "Celebrando en el Bernabéu, diciembre de 2009",
+  "alt": "Jugadores del Real Madrid celebran un gol en el Bernabéu",
+  "pos": "",
+  "autor": "Jan S0L0",
+  "lic": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Alegria_del_Gol...y_van_5_%284199157839%29.jpg"
+ },
+ {
   "f": "united-falta.webp",
   "era": "",
   "w": 426,
