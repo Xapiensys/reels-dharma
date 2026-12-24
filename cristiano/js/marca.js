@@ -9,8 +9,9 @@
   addEventListener('keydown', e => { if (e.key === 'Escape' && !caj.hidden) { abre(false); men.focus(); } }); document.addEventListener('pointerdown', e => { if (!caj.hidden && !nav.contains(e.target)) abre(false); });
   $('ahora').onclick = () => { $('playlists').scrollIntoView(); DISCOS.tocar(0, 0); };
 
-  /* --- Moodboard --- */
-  const tab = $('tablero'), cosas = [...tab.querySelectorAll('.cosa')], LL = 'xime-moodboard'; let z = 30, sitio = {};
+  /* --- Moodboard e inspo: dos tableros que se arrastran y recuerdan su orden --- */
+  for (const [idT, LL, idB] of [['tablero', 'xime-moodboard', 'mezclar'], ['tablero2', 'xime-inspo', 'mezclar2']]) {
+  const tab = $(idT), cosas = [...tab.querySelectorAll('.cosa')]; let z = 30, sitio = {};
   try { sitio = JSON.parse(localStorage.getItem(LL)) || {}; } catch {}
   const pon = c => { const s = sitio[c.dataset.k]; if (!s) return; c.style.setProperty('--dx', s[0] * tab.clientWidth + 'px'); c.style.setProperty('--dy', s[1] * tab.clientWidth + 'px'); }, guarda = () => { try { localStorage.setItem(LL, JSON.stringify(sitio)); } catch {} };
   cosas.forEach((c, i) => { c.style.setProperty('--z', c.classList.contains('peg') ? 20 : 1 + i % 9); pon(c); });
@@ -23,6 +24,7 @@
   });
   const suelta = e => { if (!q || e.pointerId !== q.id) return; const { c, m, s } = q; q = null; c.classList.remove('mueve'); if (m) { if (e.type === 'pointercancel') { sitio[c.dataset.k] = s; pon(c); } return guarda(); } if (e.type === 'pointerup' && c.classList.contains('pola')) { c.classList.remove('luz'); void c.offsetWidth; c.classList.add('luz'); try { SONIDO.foco(); } catch {} } };
   tab.addEventListener('pointerup', suelta); tab.addEventListener('pointercancel', suelta); tab.addEventListener('dragstart', e => e.preventDefault());
-  let rev = Object.keys(sitio).length > 0; const bot = $('mezclar'), rot = () => { bot.textContent = rev ? 'Ordenar' : 'Desordenar'; }; rot();
+  let rev = Object.keys(sitio).length > 0; const bot = $(idB), rot = () => { bot.textContent = rev ? 'Ordenar' : 'Desordenar'; }; rot();
   bot.onclick = () => { if (rev) { sitio = {}; cosas.forEach(c => { c.style.removeProperty('--dx'); c.style.removeProperty('--dy'); }); } else { const w = tab.clientWidth, h = tab.clientHeight; for (const c of cosas) { const a = Math.random() * Math.max(0, w - c.offsetWidth), b = Math.random() * Math.max(0, h - c.offsetHeight); sitio[c.dataset.k] = [(a - c.offsetLeft) / w, (b - c.offsetTop) / w]; pon(c); } } rev = !rev; rot(); guarda(); };
+  }
 }
