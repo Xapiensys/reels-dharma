@@ -63,19 +63,19 @@
     gl.uniform2f(U.cur, v * (sx * .012 + Math.sin(t * .33) * .003), v * (sy * .006 + Math.sin(t * .27 + 1) * .002)); gl.uniform1f(U.t, t % 1000); gl.uniform1f(U.f, f); gl.uniform1f(U.vivo, v); { const b = t - tb; gl.uniform1f(U.bl, b < 0 || b > 1.2 ? 0 : b < .06 ? b / .06 : Math.min(1, Math.exp(-(b - .16) * 5))); } gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   const disparar = (toque = true) => { if (!listo) return; tf = (performance.now() - ini) / 1000 + .02; if (toque) try { SONIDO.foco(); } catch {} caja.dispatchEvent(new CustomEvent('destello')); if (quieto.matches) pinta(); };
-  let id = 0, ve = false; const tic = () => { id = requestAnimationFrame(tic); pinta(); }, mirar = () => { const va = ve && !document.hidden && listo && !quieto.matches; if (va && !id) tic(); if (!va && id) { cancelAnimationFrame(id); id = 0; } };
+  let id = 0, ve = false; const tic = () => { id = requestAnimationFrame(tic); pinta(); }, mirar = () => { const va = ve && !document.hidden && listo && !quieto.matches && !document.documentElement.classList.contains('cerrada'); if (va && !id) tic(); if (!va && id) { cancelAnimationFrame(id); id = 0; } };
   elige.onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.e === escena) return; escena = b.dataset.e; try { localStorage.setItem('xime-escena', escena); } catch {} for (const c of elige.children) c.setAttribute('aria-pressed', c === b); if (listo) return texturas().catch(() => {}); fija(); };
   const fija = () => { foto.firstElementChild.srcset = `noche/${ESC[escena].foto}-v.webp`; foto.lastElementChild.src = `noche/${ESC[escena].foto}-h.webp`; rotula(); };
   if (escena !== 'catedral') fija(); else rotula();
   (async () => {
-    gl = cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' }); if (!gl) return;
+    gl = cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' }); if (!gl) return document.dispatchEvent(new Event('portada'));
     prog = gl.createProgram(); gl.attachShader(prog, comp(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, comp(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog); gl.useProgram(prog);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const p = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(p); gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
     for (const k of ['A', 'F', 'B', 'D', 'C', 'esc', 'des', 'cur', 'res', 't', 'f', 'vivo', 'alta', 'vela', 'bl']) U[k] = gl.getUniformLocation(prog, k); 'AFBDC'.split('').forEach((k, i) => gl.uniform1i(U[k], i));
-    await texturas(); listo = true; caja.classList.add('viva'); pinta(); setTimeout(() => disparar(false), 700);
+    await texturas(); listo = true; caja.classList.add('viva'); pinta(); document.dispatchEvent(new Event('portada')); if (!document.documentElement.classList.contains('cerrada')) setTimeout(() => disparar(false), 700); document.addEventListener('entra', () => { mirar(); setTimeout(() => disparar(false), 60); }); document.addEventListener('compas', () => disparar(false));
     new IntersectionObserver(e => { ve = e[0].isIntersecting; mirar(); }).observe(caja); document.addEventListener('visibilitychange', mirar); new ResizeObserver(() => { texturas().then(medir); }).observe(caja);
     caja.addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; });
     addEventListener('deviceorientation', e => { if (e.gamma == null) return; mx = Math.max(-1, Math.min(1, e.gamma / 28)); my = Math.max(-1, Math.min(1, (e.beta - 45) / 35)); });
     cv.addEventListener('click', () => disparar()); boton.onclick = () => disparar();
-  })().catch(e => { console.warn('Sin escena viva, queda la foto:', e?.message || e); boton.hidden = true; });
+  })().catch(e => { console.warn('Sin escena viva, queda la foto:', e?.message || e); boton.hidden = true; document.dispatchEvent(new Event('portada')); });
 }

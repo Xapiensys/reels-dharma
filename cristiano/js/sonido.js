@@ -91,6 +91,12 @@ window.SONIDO = (() => {
     ella: con(t => { voz(ctx, salida, t, 330, 1.35, 2.2, [1, 1.005]); soplo(ctx, salida, t + .3, 1.8, 'bandpass', 800, 1000, .14, .6, .4); }),
     tribuna: con((t, s = 4) => soplo(ctx, salida, t, s, 'bandpass', 420, 760, .2, .5, 1.2)),
     foco: con((t, d = 0) => { soplo(ctx, salida, t + d, .09, 'highpass', 1800, 900, .35); soplo(ctx, salida, t + d, .22, 'lowpass', 160, 60, 1.2); }),
+    // Entrada: sube el aire, cae el rayo con un golpe grave y pasa la bandada
+    trueno: con((t, d = 0) => {
+      const a = t + d, o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(110, a); o.frequency.exponentialRampToValueAtTime(30, a + .9); g.gain.setValueAtTime(0, a); g.gain.linearRampToValueAtTime(1.15, a + .012); g.gain.exponentialRampToValueAtTime(.001, a + 1.9); o.connect(g); g.connect(salida); o.start(a); o.stop(a + 2);
+      if (d) soplo(ctx, salida, t, d + .03, 'bandpass', 260, 2600, .35, .9, d * .9); soplo(ctx, salida, a, .5, 'highpass', 2600, 700, .7); soplo(ctx, salida, a, 2.2, 'lowpass', 420, 70, 1.1, .7, .03);
+      for (let i = 0; i < 15; i++) soplo(ctx, salida, a + .12 + i * .078 + Math.random() * .03, .075, 'bandpass', 700 + Math.random() * 500, 260, .5 * (1 - i / 17), 1.1, .015);
+    }),
     get suena() { return !!reloj || !!cancion && cancion.sigue === true; },
     musica(v) {
       if (cancion) { cancion.sigue = !!v && si; if (cancion.sigue) { cancion.muted = false; cancion.play().catch(() => { cancion.sigue = false; }); } else cancion.pause(); if (v) { clearInterval(reloj); reloj = 0; if (cancion.yt && cancion.sigue) { const c = cancion; setTimeout(() => { if (cancion === c && c.sigue && !c.sonando && si && !reloj) this.sintetico(); }, 6000); } return; } }

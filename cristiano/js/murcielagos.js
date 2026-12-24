@@ -58,7 +58,7 @@ window.BATS = (() => {
 
 { // Portada: rondan las torres y con cada flash sale una bandada del rosetón; las fugaces cruzan las dos escenas
   const caja = document.getElementById('noche'), cat = () => caja.dataset.escena === 'catedral', nido = (w, h) => w < h ? [.5, .27] : [.47, .17];
-  const b = BATS.crear(document.getElementById('aleteo'), caja, { n: 7, tam: [8, 17], radio: [.46, .15], centro: nido, activo: cat, fugaz: .2 });
+  const b = BATS.crear(document.getElementById('aleteo'), caja, { n: 7, tam: [8, 17], radio: [.46, .15], centro: nido, activo: () => cat() && !document.documentElement.classList.contains('cerrada'), fugaz: .2 });
   caja.addEventListener('destello', () => { const w = caja.clientWidth, h = caja.clientHeight, [x, y] = nido(w, h); b.nace(x * w, y * h + 30, 18, [4, 9], w < h ? .8 : 1.15); });
 
   // Peluches colgados: duermen en el borde de algunas secciones; si los tocas, se despiertan y se van volando

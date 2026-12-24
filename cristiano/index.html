@@ -15,9 +15,25 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Sofia+Sans:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Caveat+Brush&display=swap">
 <link rel="stylesheet" href="css/estilo.css">
 <link rel="stylesheet" href="css/noche.css">
+<link rel="stylesheet" href="css/puerta.css">
+<script>if(!location.hash)document.documentElement.classList.add('cerrada')</script>
 <link rel="preload" as="image" href="noche/catedral-v.webp" media="(max-aspect-ratio: 1/1)"><link rel="preload" as="image" href="noche/catedral-h.webp" media="(min-aspect-ratio: 1/1)">
 </head>
 <body>
+<div id="puerta" tabindex="-1" role="dialog" aria-modal="true" aria-label="CR7 y Xime, entrada">
+  <div class="pHoja">
+    <div class="pVent"><div class="pOjos"><canvas id="gemas" data-src="noche/ojos.webp" role="img" aria-label="Los ojos de Cristiano Ronaldo mirando de frente, hechos de strass rosado, por una ventana con forma de murciélago rodeada de rosas."></canvas></div><img class="pMarco" src="noche/marco.webp" alt="" width="1560" height="1000"></div>
+    <div class="pDuo"><figure class="pEl"><img src="noche/pin-dedo.webp" alt="Cristiano Ronaldo con la camiseta roja del Manchester United, señalando a la cámara." width="736" height="1104"></figure><figure class="pElla"><img src="noche/pin-gatita.webp" alt="Una chica con orejas de gato, echada con su laptop y su peluche, estira la mano hacia la cámara." width="736" height="601"></figure></div>
+    <div class="pCen">
+      <div class="pLustre"><img class="pLogo" src="noche/collab.webp" alt="CR7 por Xime" width="1400" height="386"></div>
+      <div class="pLinea" aria-hidden="true"><i></i></div><span id="cuenta" aria-hidden="true">0</span>
+      <button type="button" class="btn" id="entraS" disabled>Entrar con sonido<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9Z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.6 5.6a9 9 0 0 1 0 12.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <button type="button" id="entraN" disabled>Entrar sin sonido</button>
+    </div>
+  </div>
+  <canvas id="chispas" aria-hidden="true"></canvas>
+</div>
+<script src="js/puerta.js" onerror="document.documentElement.classList.remove('cerrada')"></script>
 <a class="salto" href="#playlists">Saltar al contenido</a>
 <nav aria-label="Secciones" id="nav">
   <button type="button" id="menu" aria-expanded="false" aria-controls="cajon">Menú</button>
@@ -341,7 +357,7 @@
     <i class="nubes n2" aria-hidden="true"></i><canvas id="aletea" aria-hidden="true"></canvas>
   </div>
   <div class="letra"><img class="sello" src="noche/x7.webp" alt="Logo de Xime: una X con el 7" width="640" height="559" loading="lazy"><div class="in chico">
-  <p>Santuario en broma, hecho con cariño y sin relación oficial con Cristiano Ronaldo, sus clubes ni religión alguna. Los vitrales y el Cristiano en 3D son ilustraciones; el lago, el cuarto, la playa, la calle y la chica de espaldas son escenas 3D hechas para esta página, no fotos de nadie. Las fotos de «La inspo» vienen de Pinterest y son de sus autores. Las canciones suenan desde los canales oficiales en YouTube. Datos al 24 de diciembre de 2026. Los trofeos en 3D son interpretaciones. <span id="notaSonido">Si la canción de fondo no carga, suena un vals sintético.</span></p>
+  <p>Santuario en broma, hecho con cariño y sin relación oficial con Cristiano Ronaldo, sus clubes ni religión alguna. Los vitrales y el Cristiano en 3D son ilustraciones; el lago, el cuarto, la playa, la calle y la chica de espaldas son escenas 3D hechas para esta página, no fotos de nadie. Las fotos de la entrada y de «La inspo» vienen de Pinterest y son de sus autores. El logo CR7 es marca de su titular y aparece aquí solo como homenaje de fans. Las canciones suenan desde los canales oficiales en YouTube. Datos al 24 de diciembre de 2026. Los trofeos en 3D son interpretaciones. <span id="notaSonido">Si la canción de fondo no carga, suena un vals sintético.</span></p>
   <div id="creditos"></div>
 </div></div>
 </footer>

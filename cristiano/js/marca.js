@@ -7,7 +7,9 @@
   const abre = v => { caj.hidden = !v; men.setAttribute('aria-expanded', v); men.textContent = v ? 'Cerrar' : 'Menú'; nav.classList.toggle('baja', v || scrollY > 40); };
   men.onclick = () => abre(caj.hidden); caj.onclick = e => { if (e.target.closest('a')) abre(false); };
   addEventListener('keydown', e => { if (e.key === 'Escape' && !caj.hidden) { abre(false); men.focus(); } }); document.addEventListener('pointerdown', e => { if (!caj.hidden && !nav.contains(e.target)) abre(false); });
-  $('ahora').onclick = () => { $('playlists').scrollIntoView(); DISCOS.tocar(0, 0); };
+  // La píldora ofrece Starboy; cuando algo suena, muestra esa canción
+  let cual = [0, 0]; $('ahora').onclick = () => { $('playlists').scrollIntoView(); if (!DISCOS.suena) DISCOS.tocar(...cual); };
+  document.addEventListener('suena', () => { const t = window.DISCOS?.tema, q = $('ahora'); if (!t) return; cual = [t.i, t.k]; q.querySelector('small').textContent = DISCOS.suena ? 'Suena ahora' : 'En pausa'; q.querySelector('b').textContent = t.t; q.querySelector('.dat span').textContent = t.artista; q.querySelector('.cd').className = 'cd ' + t.c; q.querySelector('.oculto').textContent = DISCOS.suena ? 'Ver en la laptop' : 'Tocar ' + t.t; });
 
   /* --- Moodboard e inspo: dos tableros que se arrastran y recuerdan su orden --- */
   for (const [idT, LL, idB] of [['tablero', 'xime-moodboard', 'mezclar'], ['tablero2', 'xime-inspo', 'mezclar2']]) {
