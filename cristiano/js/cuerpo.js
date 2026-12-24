@@ -88,7 +88,7 @@ export function escena(canvas) {
   const r = crearRenderer(canvas, true), e = new THREE.Scene(), cam = new THREE.PerspectiveCamera(24, 1, 1, 400); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = .86; e.environment = entorno(r);
   const sol = new THREE.DirectionalLight('#fff3df', 2.6), con = new THREE.DirectionalLight('#ffd2a8', 1.5), azul = new THREE.DirectionalLight('#9fc4ff', 1.1); sol.position.set(9, 20, 22); con.position.set(-16, 14, -14); azul.position.set(18, 6, -12);
   sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024); Object.assign(sol.shadow.camera, { left: -13, right: 13, top: 16, bottom: -14, near: 5, far: 60 }); sol.shadow.bias = -.0006; sol.shadow.normalBias = .04; e.add(sol, con, azul);
-  return { r, e, cam, sol };
+  return { r, e, cam, sol, con, azul };
 }
 
 /* --- Un solo lienzo en vivo que pasa de la apertura a la sección de poses --- */
@@ -97,20 +97,27 @@ export function encuadra(cam, ancho, alto) { const v = M.alto * M.h, cy = M.pie 
 const suave = k => k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2;
 export async function vivo(cajas) {
   const cv = document.createElement('canvas'); cv.className = 'vivo'; cv.setAttribute('aria-hidden', 'true');
-  const { r, e, cam } = escena(cv), c = await crear(); e.add(c.raiz);
+  const { r, e, cam, sol, con, azul } = escena(cv), c = await crear(); e.add(c.raiz);
   // Piso de la pose: recibe la sombra real y dos aros de luz pasan por detrás y por delante de los pies
   const piso = new THREE.Group(), plano = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: .42, color: '#2a0006' })); plano.receiveShadow = true; piso.add(plano); piso.rotation.x = -Math.PI / 2; piso.position.y = -8.17; e.add(piso);
   const aros = [[7.4, 7.62, '#ffd21f', 64, 1], [8.5, 9.3, '#fff4ea', 1, .3], [10, 10.12, '#ffb01f', 64, 1]].map(([a, b, color, seg, cubre]) => { const g = new THREE.Group(), n = seg === 1 ? 36 : 1; for (let i = 0; i < n; i++) g.add(new THREE.Mesh(new THREE.RingGeometry(a, b, seg === 1 ? 2 : 96, 1, i / n * 2 * Math.PI, 2 * Math.PI / n * (n > 1 ? .28 : 1)), new THREE.MeshBasicMaterial({ color, transparent: cubre < 1, opacity: cubre < 1 ? .75 : 1, toneMapped: false }))); g.position.z = .03; piso.add(g); return g; });
-  let sede = null, ve = true, raf = 0, w = 0, h = 0;
+  let sede = null, raf = 0, w = 0, h = 0; const vistas = new Map();
+  // Luz de día para las poses; de noche, luna rosada de frente y contraluz lila
+  const LUZ = { dia: [['#fff3df', 2.6], ['#ffd2a8', 1.5], ['#9fc4ff', 1.1], .86], noche: [['#ffd9e4', 1.75], ['#ff8fc0', 4.2], ['#b59bff', 3.6], .9] }, alumbra = m => { [sol, con, azul].forEach((l, i) => { l.color.set(LUZ[m][i][0]); l.intensity = LUZ[m][i][1]; }); r.toneMappingExposure = LUZ[m][3]; };
   const tam = () => { const b = cv.getBoundingClientRect(), a = Math.round(cv.offsetWidth), z = Math.round(cv.offsetHeight); if (!b || !a || (a === w && z === h)) return; w = a; h = z; r.setSize(w, h, false); encuadra(cam, w, h); };
-  const io = new IntersectionObserver(x => { ve = x.at(-1).isIntersecting; if (ve) pide(); }), pide = () => { raf ||= requestAnimationFrame(pinta); };
-  function sigue() { const s = [...cajas].reverse().find(q => q.el.isConnected); if (s === sede || !s) return; if (sede) { io.unobserve(sede.el); sede.el.classList.remove('listo'); } sede = s; s.el.append(cv); w = 0; io.observe(s.el); s.pide = pide; ve = true; pide(); }
+  const io = new IntersectionObserver(x => { for (const q of x) { const s = vistas.get(q.target); if (s) s.ve = q.isIntersecting; } sigue(); }), pide = () => { raf ||= requestAnimationFrame(pinta); };
+  // El lienzo se muda a la caja que está a la vista: apertura, poses o pie de página
+  function sigue() {
+    for (const q of cajas) if (q.el.isConnected && !vistas.has(q.el)) { vistas.set(q.el, q); q.ve = false; io.observe(q.el); }
+    const vivas = cajas.filter(q => q.el.isConnected), s = vivas.find(q => q.el.closest('#intro')) || (sede?.ve && sede.el.isConnected ? sede : vivas.find(q => q.ve)) || (sede?.el.isConnected ? sede : vivas.at(-1)); if (!s) return;
+    if (s !== sede) { if (sede) { sede.el.classList.remove('listo'); sede.t0 = null; sede.de = sede.a; sede.vueltas = 0; const f = sede.fin; sede.fin = null; f?.(); } sede = s; s.el.append(cv); w = 0; alumbra(s.luz); plano.visible = s.luz === 'dia'; s.pide = pide; } pide();
+  }
   function pinta(t) {
-    raf = 0; if (!sede.el.isConnected) sigue(); if (!ve || document.hidden) return; tam(); const s = sede; let k = 1;
+    raf = 0; if (!sede.el.isConnected) sigue(); if (!(sede.ve || sede.el.closest('#intro')) || document.hidden) return; tam(); const s = sede; let k = 1;
     if (s.t0 != null) { k = s.ms ? Math.min(1, Math.max(0, (t - s.t0) / s.ms)) : 1; }
     c.mezcla(s.de, s.a, suave(k), s.vueltas); if (k === 1 && s.t0 != null) { s.t0 = null; s.de = s.a; s.vueltas = 0; const f = s.fin; s.fin = null; f?.(); }
     if (!quieto.matches) { const o = Math.sin(t / 900) * .011; c.por.spine01.rotateX(-o); c.por.neck01?.rotateX(o * .8); if (s.giro && !s.toma) s.giro += s.vel = (s.vel || 0) * .93; }
-    aros.forEach((g, i) => { g.visible = s.gira; g.rotation.z = quieto.matches ? 0 : t / 5000 * (i % 2 ? -1 : 1); }); c.raiz.rotation.y += s.giro || 0; r.render(e, cam); s.el.classList.add('listo'); if (!quieto.matches || s.t0 != null) pide();
+    aros.forEach((g, i) => { g.visible = s.gira && s.luz === 'dia'; g.rotation.z = quieto.matches ? 0 : t / 5000 * (i % 2 ? -1 : 1); }); c.raiz.rotation.y += s.giro || 0; r.render(e, cam); s.el.classList.add('listo'); if (!quieto.matches || s.t0 != null) pide();
   }
   addEventListener('resize', pide); document.addEventListener('visibilitychange', pide);
   // Arrastrar de lado gira la figura; hacia arriba o abajo la página sigue su curso

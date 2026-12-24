@@ -1,11 +1,12 @@
-// Playlists: cuatro discos y un reproductor oficial de YouTube calzado en la pantalla de la laptop.
+// Playlists: cinco discos y un reproductor oficial de YouTube calzado en la pantalla de la laptop.
 {
   const $ = i => document.getElementById(i), esc = s => encodeURIComponent(s);
   // [título, artista, video oficial, pista en Spotify, explícita]
   const LISTAS = [
-    { t: 'Starboy', d: 'The Weeknd de noche, con luces rojas.', c: 'd1', l: [['Starboy', 'The Weeknd, Daft Punk', 'Rif-RTvmmss', '', 1], ['Blinding Lights', 'The Weeknd', 'fHI8X4OXluQ', '0VjIjW4GlUZAMYd2vXMi3b'], ['Save Your Tears', 'The Weeknd', 'u6lihZAcy4s', ''], ['Die For You', 'The Weeknd', 'QLCpqdqeoII', '']] },
+    { t: 'Starboy', d: 'The Weeknd de noche, con luces rojas.', c: 'd1', l: [['Starboy', 'The Weeknd, Daft Punk', 'Rif-RTvmmss', '', 1], ['Blinding Lights', 'The Weeknd', 'fHI8X4OXluQ', ''], ['Save Your Tears', 'The Weeknd', 'u6lihZAcy4s', ''], ['Die For You', 'The Weeknd', 'QLCpqdqeoII', '']] },
     { t: 'Swim', d: 'Para flotar mirando el techo.', c: 'd2', l: [['Swim', 'Chase Atlantic', 'ykP640XEjSQ', '3M0lSi5WW79CXQamgSBIjx', 1], ['Softcore', 'The Neighbourhood', 'ggG9ySCChYw', '2K7xn816oNHJZ0aVqdQsha'], ['Sweater Weather', 'The Neighbourhood', 'Ao81ziiXHhs', '2QjOHCTQ1Jl3zawyYOpxh6'], ['Midnight City', 'M83', 'dX3k_QDnzHE', '6GyFP1nfCDB8lbD2bG0Hq9']] },
     { t: 'Luna', d: 'Tres de la mañana, luces apagadas.', c: 'd3', l: [['Space Song', 'Beach House', 'RBtlPT23PTM', '1ujxjsoNvh4XgS2fUNwkZ2'], ['After Dark', 'Mr.Kitty', 'Cl5Vkd4N03Q', '2LKOHdMsL0K9KwcPRlJK2v'], ['Resonance', 'HOME', '8GW6sLrK40k', '2NHkwSwm6C6eAX3z6xm7Uy'], ['Memory Reboot', 'VØJ, Narvent', 'wL8DVHuWI7Y', '1A7qPfbcyRVEdcZiwTFhZI']] },
+    { t: 'Gótica', d: 'Velas, delineador negro y volumen alto.', c: 'd5', l: [['Bloody Mary', 'Lady Gaga', 'VFwmKL5OL-Q', ''], ['Bring Me To Life', 'Evanescence', '3YxaaGgTQYM', ''], ['Lovesong', 'The Cure', 'ks_qOI0lzho', ''], ['The Perfect Girl', 'Mareux', 'q7qdpyjHyNk', '']] },
     { t: 'Día de partido', d: 'Con la camiseta puesta desde temprano.', c: 'd4', l: [['Waka Waka', 'Shakira', 'pRpeEdMmmQ0', ''], ["Wavin' Flag", "K'naan", 'WTJSt4wP2ME', ''], ["Can't Hold Us", 'Macklemore, Ryan Lewis', '2zNSgSzhBfM', '3bidbhpOYeV4knp8AIu8Xn'], ['Believer', 'Imagine Dragons', '7wtfhZwyrcc', '']] }
   ];
   const pan = $('pantalla'); let lista = 0, sonando = null, marco = null, estado = -1, vol = 80;

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Xime, modo noche</title>
 <meta name="claude:search" content="Página de noche para Xime: su nombre en strass junto a un lago, una chica en 3D de espaldas con casaca de cuero y audífonos de gatito, playlists que suenan en una laptop, un moodboard de polaroids y stickers que se arrastran, un mezclador de sonidos y Cristiano Ronaldo como inspiración. Más abajo sigue el santuario completo.">
-<meta name="description" content="La página de noche de Xime: playlists, moodboard, un cuarto con neón, sonidos para estudiar o dormir y Cristiano Ronaldo como inspiración.">
+<meta name="description" content="La página de noche de Xime: una catedral con luna llena, playlists, moodboard, un cuarto con neón, sonidos para estudiar o dormir y Cristiano Ronaldo como inspiración.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0b080d">
 <link rel="icon" href="icono.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icono.png">
@@ -22,18 +22,19 @@
 <nav aria-label="Secciones" id="nav">
   <button type="button" id="menu" aria-expanded="false" aria-controls="cajon">Menú</button>
   <div class="izq"><a href="#playlists">Playlists</a><a href="#moodboard">Moodboard</a><a href="#ambiente">Ambiente</a></div>
-  <a class="marca" href="#noche">Xime</a>
+  <a class="marca" href="#noche" aria-label="Xime, inicio"><img src="noche/x7-menu.webp" alt="" width="190" height="166"><span>Xime</span></a>
   <div class="der"><a href="#porque">Por qué él</a><a href="#inicio">Santuario</a></div>
   <div id="cajon" hidden><a href="#playlists">Playlists</a><a href="#moodboard">Moodboard</a><a href="#ambiente">Ambiente</a><a href="#porque">Por qué él</a><a href="#inicio">Santuario</a><a href="#poses">Poses</a><a href="#historia">Historia</a><a href="#goles">Goles</a><a href="#copas">Copas</a><a href="#videos">Videos</a><a href="#carta">Carta</a></div>
 </nav>
 
 <main>
 <header id="noche">
-  <picture><source media="(max-aspect-ratio: 1/1)" srcset="noche/lago-v.webp"><img src="noche/lago-h.webp" alt="Un letrero gigante con el nombre Xime en strass, de rosado claro a vino, junto a un lago al anochecer. Delante, una chica de espaldas con pelo largo ondulado, casaca de cuero negra y audífonos blancos con orejitas de gato."></picture>
+  <picture><source media="(max-aspect-ratio: 1/1)" srcset="noche/catedral-v.webp"><img src="noche/catedral-h.webp" alt="El nombre Xime en letra gótica de strass, de plata a vino, frente a una catedral de noche con luna llena. Delante, una chica de espaldas con casaca de cuero y audífonos de gatito; el rosetón encendido queda detrás de su cabeza. Alrededor hay candelabros y rosas."></picture>
   <canvas id="lago" aria-hidden="true"></canvas>
+  <canvas id="aleteo" aria-hidden="true"></canvas>
   <div class="pieN">
     <button type="button" id="ahora"><span class="aro" aria-hidden="true"><svg viewBox="0 0 120 120"><path id="vuelta" d="M60 60m-49 0a49 49 0 1 1 98 0a49 49 0 1 1-98 0" fill="none"/><text><textPath href="#vuelta" textLength="300">modo noche ✦ modo noche ✦ modo noche ✦</textPath></text></svg><i class="cd d1"></i></span><span class="dat"><small>Para empezar</small><b>Starboy</b><span>The Weeknd</span></span><svg class="tri" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg><span class="oculto">Tocar Starboy</span></button>
-    <div class="lema"><h1><span class="oculto">Xime.</span> De noche <em>todo brilla más</em></h1><button class="btn gotea" id="flash" type="button">Disparar flash</button></div>
+    <div class="lema"><h1><span class="oculto">Xime.</span> De noche <em>todo brilla más</em></h1><div id="cambia" role="group" aria-label="Escena de la portada"><button type="button" data-e="catedral" aria-pressed="true">Catedral</button><button type="button" data-e="lago" aria-pressed="false">Lago</button></div><button class="btn gotea" id="flash" type="button">Disparar flash</button></div>
   </div>
 </header>
 
@@ -48,34 +49,44 @@
 </section>
 
 <section id="moodboard">
+  <button type="button" class="colgado c1" aria-label="Despertar al murciélago"><img src="noche/peluche.webp" alt="" width="300" height="539" loading="lazy"><img src="noche/peluche-abre.webp" alt="" width="300" height="539" loading="lazy"></button>
   <div class="cabM"><h2><em>el moodboard</em><br>Noches largas, <em>flash prendido</em></h2><div><p>Arrastra las fotos y los stickers. Si tocas una foto, le disparas flash.</p><button type="button" class="btn vidrio" id="mezclar">Desordenar</button></div></div>
   <div id="tablero">
-    <figure class="cosa pola tira" data-k="playa" style="--x:2;--y:3;--w:25;--g:-5deg;--mx:3;--my:1;--mw:50"><div><img src="noche/playa.webp" alt="La chica de los audífonos de gatito mirando el mar de noche, con el horizonte naranja" loading="lazy" decoding="async"></div><figcaption>la playa, 7:40 p. m.</figcaption></figure>
-    <figure class="cosa pola" data-k="cuarto" style="--x:27;--y:0;--w:19;--g:4deg;--mx:54;--my:3.5;--mw:41"><div><img src="noche/cuarto.webp" alt="Cama con luz violeta, laptop y corazón de neón" loading="lazy" decoding="async" style="object-position:58% 50%"></div><figcaption>mi cuarto</figcaption></figure>
-    <div class="cosa nota rosa" data-k="nota1" style="--x:44.5;--y:4;--w:21;--g:-3deg;--mx:4;--my:27;--mw:42"><p>hoy nadie<br>se duerme <em>temprano</em></p></div>
-    <figure class="cosa pola" data-k="pared" style="--x:9;--y:45;--w:27;--g:4deg;--mx:4;--my:40;--mw:50"><div><img src="noche/pared.webp" alt="La chica frente a una puerta de metal llena de stickers y grafiti" loading="lazy" decoding="async"></div><figcaption>pared favorita</figcaption></figure>
-    <figure class="cosa pola tira" data-k="paris" style="--x:70;--y:2;--w:26;--g:5deg;--mx:47;--my:25;--mw:50"><div><img src="noche/paris.webp" alt="La misma chica en una calle mojada, con una torre encendida al fondo" loading="lazy" decoding="async"></div><figcaption>París (pendiente)</figcaption></figure>
-    <div class="cosa nota tarj tira" data-k="nota2" style="--x:36.5;--y:33;--w:27;--g:-1.5deg;--mx:7;--my:65.5;--mw:54"><p>Casaca, audífonos<br><em>y a caminar</em></p><small>Plan para hoy</small></div>
-    <figure class="cosa pola frio" data-k="siete" style="--x:60;--y:49;--w:21;--g:-6deg;--mx:51;--my:75.5;--mw:45"><div><img src="fotos/portugal-2018.webp" alt="Cristiano Ronaldo con la camiseta de Portugal, mirando hacia arriba" loading="lazy" decoding="async"></div><figcaption>el 7, siempre</figcaption></figure>
-    <figure class="cosa pola" data-k="silla" style="--x:79;--y:55;--w:18;--g:6deg;--mx:5;--my:79;--mw:42"><div><img src="noche/silla.webp" alt="Silla gamer rosada con peluche y audífonos" loading="lazy" decoding="async" style="object-position:42% 50%"></div><figcaption>centro de operaciones</figcaption></figure>
-    <figure class="cosa pola" data-k="lago" style="--x:38;--y:64;--w:17;--g:3deg;--mx:56;--my:50;--mw:40"><div><img src="noche/lago-v.webp" alt="El letrero de Xime junto al lago" loading="lazy" decoding="async" style="object-position:50% 24%"></div><figcaption>el lago</figcaption></figure>
-    <img class="cosa peg" data-k="cereza" src="noche/st-cereza.webp" alt="" style="--x:.8;--y:41;--w:8;--g:-12deg;--mx:39.5;--my:17.5;--mw:14" loading="lazy" decoding="async">
-    <img class="cosa peg" data-k="lazo" src="noche/st-lazo.webp" alt="" style="--x:26;--y:29;--w:11;--g:8deg;--mx:33;--my:34.6;--mw:20" loading="lazy" decoding="async">
-    <img class="cosa peg" data-k="siuuu" src="noche/st-siuuu.webp" alt="" style="--x:61;--y:37;--w:12;--g:7deg;--mx:62;--my:71;--mw:31" loading="lazy" decoding="async">
-    <img class="cosa peg" data-k="st7" src="noche/st-siete.webp" alt="" style="--x:89.5;--y:44;--w:7.5;--g:-14deg;--mx:78;--my:45;--mw:18" loading="lazy" decoding="async">
-    <img class="cosa peg" data-k="gato" src="noche/st-gato.webp" alt="" style="--x:33.5;--y:55;--w:8;--g:-9deg;--mx:43;--my:59;--mw:19" loading="lazy" decoding="async">
-    <img class="cosa peg" data-k="xime" src="noche/st-xime.webp" alt="" style="--x:66;--y:-1;--w:13;--g:-7deg;--mx:50;--my:0;--mw:36" loading="lazy" decoding="async">
-    <img class="cosa peg" data-k="swim" src="noche/st-swim.webp" alt="" style="--x:2.5;--y:84;--w:8.5;--g:12deg;--mx:1;--my:76.5;--mw:18" loading="lazy" decoding="async">
-    <img class="cosa peg" data-k="hola" src="noche/st-hola.webp" alt="" style="--x:55;--y:86;--w:13;--g:-5deg;--mx:32;--my:84;--mw:31" loading="lazy" decoding="async">
-    <img class="cosa peg" data-k="estrella" src="noche/st-estrella.webp" alt="" style="--x:57.5;--y:24;--w:6;--g:10deg;--mx:88;--my:21.5;--mw:11" loading="lazy" decoding="async">
-    <img class="cosa peg" data-k="corazon" src="noche/st-corazon.webp" alt="" style="--x:84;--y:90;--w:7;--g:14deg;--mx:82;--my:88;--mw:15" loading="lazy" decoding="async">
-    <img class="cosa peg" data-k="tres" src="noche/st-tres.webp" alt="" style="--x:22;--y:92;--w:13;--g:-4deg;--mx:2;--my:37.4;--mw:32" loading="lazy" decoding="async">
-    <img class="cosa peg" data-k="mariposa" src="noche/st-mariposa.webp" alt="" style="--x:74;--y:41.5;--w:8;--g:-10deg;--mx:82;--my:57;--mw:17" loading="lazy" decoding="async">
-    <img class="cosa peg" data-k="noche" src="noche/st-noche.webp" alt="" style="--x:90;--y:24;--w:10;--g:8deg;--mx:68;--my:97.6;--mw:27" loading="lazy" decoding="async">
+    <figure class="cosa pola tira" data-k="playa" style="--x:2;--y:2.4;--w:25;--g:-5deg;--mx:3;--my:0.8;--mw:50"><div><img src="noche/playa.webp" alt="La chica de los audífonos de gatito mirando el mar de noche, con el horizonte naranja" loading="lazy" decoding="async"></div><figcaption>la playa, 7:40 p. m.</figcaption></figure>
+    <figure class="cosa pola" data-k="cuarto" style="--x:27;--y:0.0;--w:19;--g:4deg;--mx:54;--my:2.7;--mw:41"><div><img src="noche/cuarto.webp" alt="Cama con luz violeta, laptop y corazón de neón" loading="lazy" decoding="async" style="object-position:58% 50%"></div><figcaption>mi cuarto</figcaption></figure>
+    <div class="cosa nota rosa" data-k="nota1" style="--x:44.5;--y:3.2;--w:21;--g:-3deg;--mx:4;--my:20.8;--mw:42"><p>hoy nadie<br>se duerme <em>temprano</em></p></div>
+    <figure class="cosa pola" data-k="pared" style="--x:9;--y:35.5;--w:27;--g:4deg;--mx:4;--my:30.8;--mw:50"><div><img src="noche/pared.webp" alt="La chica frente a una puerta de metal llena de stickers y grafiti" loading="lazy" decoding="async"></div><figcaption>pared favorita</figcaption></figure>
+    <figure class="cosa pola tira" data-k="paris" style="--x:70;--y:1.6;--w:26;--g:5deg;--mx:47;--my:19.2;--mw:50"><div><img src="noche/paris.webp" alt="La misma chica en una calle mojada, con una torre encendida al fondo" loading="lazy" decoding="async"></div><figcaption>París (pendiente)</figcaption></figure>
+    <div class="cosa nota tarj tira" data-k="nota2" style="--x:36.5;--y:26.0;--w:27;--g:-1.5deg;--mx:7;--my:50.4;--mw:54"><p>Casaca, audífonos<br><em>y a caminar</em></p><small>Plan para hoy</small></div>
+    <figure class="cosa pola frio" data-k="siete" style="--x:60;--y:38.6;--w:21;--g:-6deg;--mx:51;--my:58.1;--mw:45"><div><img src="fotos/portugal-2018.webp" alt="Cristiano Ronaldo con la camiseta de Portugal, mirando hacia arriba" loading="lazy" decoding="async"></div><figcaption>el 7, siempre</figcaption></figure>
+    <figure class="cosa pola" data-k="silla" style="--x:79;--y:43.3;--w:18;--g:6deg;--mx:5;--my:60.8;--mw:42"><div><img src="noche/silla.webp" alt="Silla gamer rosada con peluche y audífonos" loading="lazy" decoding="async" style="object-position:42% 50%"></div><figcaption>centro de operaciones</figcaption></figure>
+    <figure class="cosa pola" data-k="lago" style="--x:38;--y:50.4;--w:17;--g:3deg;--mx:56;--my:38.5;--mw:40"><div><img src="noche/lago-v.webp" alt="El letrero de Xime junto al lago" loading="lazy" decoding="async" style="object-position:50% 24%"></div><figcaption>el lago</figcaption></figure>
+    <img class="cosa peg" data-k="cereza" src="noche/st-cereza.webp" alt="" style="--x:.8;--y:32.3;--w:8;--g:-12deg;--mx:39.5;--my:13.5;--mw:14" loading="lazy" decoding="async">
+    <img class="cosa peg" data-k="lazo" src="noche/st-lazo.webp" alt="" style="--x:26;--y:22.9;--w:11;--g:8deg;--mx:33;--my:26.6;--mw:20" loading="lazy" decoding="async">
+    <img class="cosa peg" data-k="siuuu" src="noche/st-siuuu.webp" alt="" style="--x:61;--y:29.2;--w:12;--g:7deg;--mx:62;--my:54.6;--mw:31" loading="lazy" decoding="async">
+    <img class="cosa peg" data-k="st7" src="noche/st-siete.webp" alt="" style="--x:89.5;--y:34.7;--w:7.5;--g:-14deg;--mx:78;--my:34.6;--mw:18" loading="lazy" decoding="async">
+    <img class="cosa peg" data-k="gato" src="noche/st-gato.webp" alt="" style="--x:33.5;--y:43.3;--w:8;--g:-9deg;--mx:43;--my:45.4;--mw:19" loading="lazy" decoding="async">
+    <img class="cosa peg" data-k="xime" src="noche/st-xime.webp" alt="" style="--x:66;--y:-0.8;--w:13;--g:-7deg;--mx:50;--my:0.0;--mw:36" loading="lazy" decoding="async">
+    <img class="cosa peg" data-k="swim" src="noche/st-swim.webp" alt="" style="--x:1.5;--y:65.5;--w:8.5;--g:12deg;--mx:1;--my:58.8;--mw:18" loading="lazy" decoding="async">
+    <img class="cosa peg" data-k="hola" src="noche/st-hola.webp" alt="" style="--x:33.5;--y:72;--w:13;--g:-5deg;--mx:32;--my:64.6;--mw:31" loading="lazy" decoding="async">
+    <img class="cosa peg" data-k="estrella" src="noche/st-estrella.webp" alt="" style="--x:57.5;--y:18.9;--w:6;--g:10deg;--mx:88;--my:16.5;--mw:11" loading="lazy" decoding="async">
+    <img class="cosa peg" data-k="corazon" src="noche/st-corazon.webp" alt="" style="--x:88;--y:68;--w:7;--g:14deg;--mx:82;--my:67.7;--mw:15" loading="lazy" decoding="async">
+    <img class="cosa peg" data-k="tres" src="noche/st-tres.webp" alt="" style="--x:29;--y:93.5;--w:13;--g:-4deg;--mx:2;--my:28.7;--mw:32" loading="lazy" decoding="async">
+    <img class="cosa peg" data-k="mariposa" src="noche/st-mariposa.webp" alt="" style="--x:74;--y:32.7;--w:8;--g:-10deg;--mx:82;--my:43.8;--mw:17" loading="lazy" decoding="async">
+    <img class="cosa peg" data-k="noche" src="noche/st-noche.webp" alt="" style="--x:90;--y:18.9;--w:10;--g:8deg;--mx:68;--my:75.1;--mw:27" loading="lazy" decoding="async">
+    <figure class="cosa pola" data-k="catedral" style="--x:5;--y:68.5;--w:25;--g:-4deg;--mx:4;--my:77.5;--mw:49"><div><img src="noche/catedral-v.webp" alt="La chica de los audífonos frente a una catedral con el rosetón encendido y luna llena" loading="lazy" decoding="async"></div><figcaption>luna llena, 12:00</figcaption></figure>
+    <figure class="cosa pola tira" data-k="altar" style="--x:51;--y:67;--w:27;--g:4deg;--mx:50;--my:78.5;--mw:47"><div><img src="noche/altar.webp" alt="Velas encendidas, rosas, un vinilo y los audífonos de gatito sobre una mesa oscura" loading="lazy" decoding="async"></div><figcaption>se fue la luz</figcaption></figure>
+    <img class="cosa peg" data-k="murcielago" src="noche/st-murcielago.webp" alt="" style="--x:23;--y:66.8;--w:15;--g:-9deg;--mx:32;--my:75.8;--mw:32" loading="lazy" decoding="async">
+    <img class="cosa peg" data-k="rosa" src="noche/st-rosa.webp" alt="" style="--x:41;--y:79;--w:9.5;--g:14deg;--mx:43;--my:83.7;--mw:17" loading="lazy" decoding="async">
+    <img class="cosa peg" data-k="corse" src="noche/st-corse.webp" alt="" style="--x:80.5;--y:74.5;--w:11;--g:-10deg;--mx:38;--my:70.8;--mw:19" loading="lazy" decoding="async">
+    <img class="cosa peg" data-k="gatonegro" src="noche/st-gatonegro.webp" alt="" style="--x:87.5;--y:81.5;--w:11.5;--g:8deg;--mx:80;--my:94.5;--mw:20" loading="lazy" decoding="async">
+    <img class="cosa peg" data-k="polilla" src="noche/st-polilla.webp" alt="" style="--x:80;--y:92;--w:10.5;--g:-8deg;--mx:41;--my:95;--mw:22" loading="lazy" decoding="async">
+    <img class="cosa peg" data-k="gotica" src="noche/st-gotica.webp" alt="" style="--x:71;--y:65.2;--w:14;--g:6deg;--mx:2;--my:95.6;--mw:36" loading="lazy" decoding="async">
   </div>
 </section>
 
 <section id="ambiente">
+  <button type="button" class="colgado c2" aria-label="Despertar al murciélago"><img src="noche/peluche.webp" alt="" width="300" height="539" loading="lazy"><img src="noche/peluche-abre.webp" alt="" width="300" height="539" loading="lazy"></button>
   <div class="in">
     <div class="cabA"><h2>Arma <em>tu ambiente</em></h2><p>Lluvia para dormir, grillos para estudiar, vinilo para no hacer nada. Mezcla y guarda la escena como fondo para tu celular.</p></div>
     <div class="ventana" id="ventana">
@@ -90,6 +101,7 @@
 </section>
 
 <section id="porque">
+  <button type="button" class="colgado c3" aria-label="Despertar al murciélago"><img src="noche/peluche.webp" alt="" width="300" height="539" loading="lazy"><img src="noche/peluche-abre.webp" alt="" width="300" height="539" loading="lazy"></button>
   <figure class="lejos"><img src="fotos/madrid-2009.webp" alt="Vista desde la tribuna del Bernabéu: la mano de una hincha en primer plano y Cristiano celebrando un gol a lo lejos" loading="lazy"></figure>
   <div class="in">
     <div class="cabP"><h2>Por qué <em>él</em></h2><p>Por los goles, claro. Pero más por lo que hizo cuando nadie lo estaba grabando.</p></div>
@@ -287,8 +299,12 @@
 </main>
 
 <footer>
-  <div class="in"><p class="chau">Hasta la próxima <em>noche</em></p><div class="ligas"><a href="#playlists">Playlists</a><a href="#moodboard">Moodboard</a><a href="#ambiente">Ambiente</a><a href="#porque">Por qué él</a><a href="#poses">Poses</a><a href="#historia">Historia</a><a href="#goles">Goles</a><a href="#copas">Copas</a><a href="#videos">Videos</a><a href="#carta">Carta</a></div></div>
-  <div class="gigante" aria-hidden="true"><span>X</span><span>i</span><span>m</span><span class="cae1">e</span><img src="noche/st-gato.webp" alt="" loading="lazy"></div>
+  <div id="pieNoche">
+    <canvas id="cielo" aria-hidden="true"></canvas><img class="luna" src="noche/luna.webp" alt="" width="820" height="820" loading="lazy"><i class="nubes n1" aria-hidden="true"></i>
+    <div class="in"><div><p class="chau">Hasta la próxima <em>noche</em></p><div class="botP"><button type="button" class="btn gotea" id="siuPie">Que grite</button><button type="button" class="btn vid" id="posaPie">Otra pose</button></div></div><div class="ligas"><a href="#playlists">Playlists</a><a href="#moodboard">Moodboard</a><a href="#ambiente">Ambiente</a><a href="#porque">Por qué él</a><a href="#poses">Poses</a><a href="#historia">Historia</a><a href="#goles">Goles</a><a href="#copas">Copas</a><a href="#videos">Videos</a><a href="#carta">Carta</a></div></div>
+    <div class="gigante"><span aria-hidden="true">X</span><span aria-hidden="true">i</span><span class="eme"><b aria-hidden="true">m</b><span class="parado" role="img" aria-label="Cristiano en 3D parado sobre el nombre Xime"><span class="cr" id="crPie"></span></span></span><span class="cae1" aria-hidden="true">e</span><img src="noche/st-gato.webp" alt="" loading="lazy"></div>
+    <i class="nubes n2" aria-hidden="true"></i><canvas id="aletea" aria-hidden="true"></canvas>
+  </div>
   <div class="letra"><div class="in chico">
   <p>Santuario en broma, hecho con cariño y sin relación oficial con Cristiano Ronaldo, sus clubes ni religión alguna. Los vitrales y el Cristiano en 3D son ilustraciones; el lago, el cuarto, la playa, la calle y la chica de espaldas son escenas 3D hechas para esta página, no fotos de nadie. Las canciones suenan desde los canales oficiales en YouTube. Datos al 24 de diciembre de 2026. Los trofeos en 3D son interpretaciones. <span id="notaSonido">Si la canción de fondo no carga, suena un vals sintético.</span></p>
   <div id="creditos"></div>
@@ -303,9 +319,11 @@
 <script src="js/mundo.js"></script>
 <script src="js/intro.js"></script>
 <script src="js/lago.js"></script>
+<script src="js/murcielagos.js"></script>
 <script src="js/discos.js"></script>
 <script src="js/marca.js"></script>
 <script src="js/ambiente.js"></script>
+<script src="js/pie.js"></script>
 <script type="module" src="js/hero.js"></script>
 <script type="module" src="js/vitrina.js"></script>
 </body>
