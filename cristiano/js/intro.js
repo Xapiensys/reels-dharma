@@ -23,7 +23,7 @@
   const modelo = FIGURA.montar($('modelo'), 'siuuu');
   $('listaPoses').innerHTML = POSES.map(([i, t]) => `<button type="button" data-p="${i}" aria-pressed="false">${t}</button>`).join('');
   const posar = async (id, toque) => {
-    const [, t, d] = POSES.find(p => p[0] === id); $('poseT').textContent = t; $('poseD').textContent = d; for (const o of $('listaPoses').children) o.setAttribute('aria-pressed', o.dataset.p === id); if (!toque) return;
+    const [, t, d] = POSES.find(p => p[0] === id); $('poseT').textContent = t; $('poseD').textContent = d; $('real').hidden = id !== 'siuuu'; for (const o of $('listaPoses').children) o.setAttribute('aria-pressed', o.dataset.p === id); if (!toque) return;
     const e = $('escenario'); e.classList.remove('golpe');
     if (id === 'siuuu' && !quieto.matches) { await modelo.ir('salta', 320); S.siu(); await modelo.ir('siuuu', 460, 1); e.classList.add('golpe'); } else { if (id === 'siuuu') S.siu(); modelo.ir(id, quieto.matches ? 0 : 460); }
   };
