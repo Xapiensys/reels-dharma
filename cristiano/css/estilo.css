@@ -19,7 +19,7 @@ nav div{display:flex;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 nav div{margin-right:-11px}nav a{color:inherit;text-decoration:none;font-weight:600;padding:12px 11px;min-height:44px;white-space:nowrap}nav a:hover{color:var(--amar)}
 nav .marca{font:900 26px/1 var(--tit);padding-left:0;display:flex;align-items:center}
 
-#inicio{position:relative;height:calc(100svh - 52px);min-height:560px;max-height:1100px;overflow:hidden;background:var(--rojo)}
+#inicio{position:relative;height:calc(100svh - 52px);min-height:560px;max-height:1100px;overflow:hidden;background:#1a0308}#inicio::after{content:'';position:absolute;inset:auto 0 0;height:26%;background:linear-gradient(transparent,#1a0308d9 80%);pointer-events:none}.pie{z-index:1}
 #escena{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s;touch-action:pan-y}
 .con3d #escena{opacity:1}.con3d .plano{display:none}
 .plano{position:absolute;inset:8% 5% auto;display:flex;flex-wrap:wrap;gap:3vw;justify-content:center;align-items:center;font:900 clamp(76px,13vw,190px)/.86 var(--tit);text-transform:uppercase}.plano b{font-weight:900}.plano .j{color:var(--amar);font-size:1.7em}

@@ -7,7 +7,7 @@ const sim = x => ({ L: x, R: x });
 export const POSES = {
   quieto: { br: sim([[.3, -1, -.06], [.2, -1, .22]]), pi: sim([[.13, -1, .02], [.07, -1, -.05]]), cu: .45, yaw: -14 },
   siuuu: { br: sim([[.72, -.72, -.3], [.52, -.86, .02]]), pi: sim([[.42, -1, .06], [.36, -1, -.08]]), cu: .12, torso: [-7, 0, 0], cab: [-9, 0, 0], cara: 'grito', yaw: 158 },
-  musculo: { br: sim([[.86, -.5, .16], [-.12, -.72, .68]]), pi: sim([[.4, -1, .1], [.32, -1, -.1]]), cu: 1, torso: [7, 0, 0], cab: [-10, 0, 0], cara: 'grito', sin: 1, yaw: -16 },
+  musculo: { br: sim([[.8, -.72, -.2], [-.66, -.72, .3]]), pi: sim([[.24, -1, .03], [.17, -1, -.05]]), cu: .3, torso: [-2, 0, 0], cab: [0, 0, 0], cara: 'serio', sin: 1, yaw: -8 },
   falta: { br: sim([[.42, -.95, -.08], [.3, -.95, .16]]), pi: sim([[.44, -1, .02], [.4, -1, -.05]]), cu: .5, torso: [2, 0, 0], cab: [4, 0, 0], cara: 'serio', yaw: 12 },
   calma: { br: sim([[.42, -.8, .36], [.12, -.2, 1]]), pi: sim([[.2, -1, .04], [.12, -1, -.06]]), cu: .08, gi: 60, mu: -14, cab: [3, 0, 0], cara: 'serio', yaw: -20 },
   siesta: { br: { L: [[.3, -.95, .16], [-.72, .42, .5]], R: [[.3, -.95, .1], [-.72, .28, .62]] }, pi: sim([[.15, -1, .02], [.08, -1, -.05]]), cu: .2, torso: [-3, 0, 0], cab: [10, 8, 12], cara: 'duerme', yaw: -10 },
@@ -25,10 +25,10 @@ let cuerpo; // una sola descarga para toda la página
 export const cargar = () => cuerpo ||= (async () => {
   const buf = await fetch('modelo/cr7.bin').then(r => { if (!r.ok) throw r.status; return r.arrayBuffer(); }), n = new DataView(buf).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), o = 4 + n;
   const L = (T, [i, c]) => new T(buf.slice(o + i, o + i + c * T.BYTES_PER_ELEMENT)), tl = new THREE.TextureLoader(), T = (u, color = true) => tl.loadAsync(`modelo/${u}.webp`).then(t => { t.flipY = true; t.anisotropy = 4; if (color) t.colorSpace = THREE.SRGBColorSpace; return t; });
-  const [camiseta, ropa, piel, pelo, ojos, cejas, pest, dientes, bot] = await Promise.all([T('camiseta'), T('ropa_n', false), T('piel'), T('pelo'), T('ojos'), T('cejas'), T('pestanas'), T('dientes'), T('botines')]);
-  camiseta.repeat.set(1, 2); camiseta.offset.set(0, -1);
-  const M = x => new THREE.MeshStandardMaterial({ envMapIntensity: .55, ...x }), carne = M({ map: piel, roughness: .56 }), mechon = x => M({ roughness: .6, alphaTest: .32, side: THREE.DoubleSide, ...x });
-  const mat = { camiseta: M({ map: camiseta, normalMap: ropa, roughness: .78, side: THREE.DoubleSide }), short: M({ color: '#f4ece0', normalMap: ropa, roughness: .82, side: THREE.DoubleSide }), piel: carne, torso: carne, medias: M({ color: '#a90f1e', roughness: .9 }), botines: M({ map: bot, roughness: .42 }), pelo: mechon({ map: pelo, color: '#6b4a36' }), cejas: mechon({ map: cejas, color: '#3a2a22', transparent: true, alphaTest: .08 }), pestanas: mechon({ map: pest, color: '#1c1411', transparent: true, alphaTest: .1 }), ojos: M({ map: ojos, roughness: .12, transparent: true, alphaTest: .02 }), dientes: M({ map: dientes, roughness: .3 }), lengua: M({ color: '#a8443f', roughness: .5 }) };
+  const [camiseta, ropa, piel, pielN, medias, pelo, ojos, pest, dientes, bot] = await Promise.all([T('camiseta'), T('ropa_n', false), T('piel'), T('piel_n', false), T('medias'), T('pelo'), T('ojos'), T('pestanas'), T('dientes'), T('botines')]);
+  const M = x => new THREE.MeshStandardMaterial({ envMapIntensity: .55, ...x }), carne = M({ map: piel, normalMap: pielN, normalScale: new THREE.Vector2(1.15, 1.15), roughness: .5 }), mechon = x => M({ roughness: .6, alphaTest: .32, side: THREE.DoubleSide, ...x });
+  const tela = x => M({ color: '#fff', normalMap: ropa, roughness: .74, side: THREE.DoubleSide, ...x });
+  const mat = { camiseta: tela({ map: camiseta }), short: tela({ map: camiseta }), mangas: M({ color: '#f1f3f6', roughness: .76 }), piel: carne, torso: carne, medias: M({ map: medias, roughness: .85 }), botines: M({ map: bot, roughness: .45 }), pelo: M({ map: pelo, roughness: .5, side: THREE.DoubleSide }), pestanas: mechon({ map: pest, color: '#1c1411', transparent: true, alphaTest: .1 }), ojos: M({ map: ojos, roughness: .1, transparent: true, alphaTest: .02 }), dientes: M({ map: dientes, roughness: .3 }), lengua: M({ color: '#a8443f', roughness: .5 }) };
   const partes = h.partes.map(p => {
     const g = new THREE.BufferGeometry(), q = L(Uint16Array, p.pos), pos = new Float32Array(q.length), esc = p.es / 65535; for (let i = 0; i < q.length; i++) pos[i] = q[i] * esc + p.lo[i % 3];
     const uv = L(Uint16Array, p.uv);
@@ -79,7 +79,7 @@ export async function crear() {
   function mezcla(a, b, k, vueltas = 0) {
     const A = resuelve(a), C = resuelve(b); for (const n in C.loc) (est.loc[n] ||= Q()).slerpQuaternions(A.loc[n], C.loc[n], k);
     est.y = A.y + (C.y - A.y) * k; est.vuelco = (A.p.vuelco || 0) * (1 - k) + (C.p.vuelco || 0) * k; est.yaw = A.p.yaw + (C.p.yaw - A.p.yaw + vueltas * 360) * k; est.cara = {}; if (A.p.cara) est.cara[A.p.cara] = 1 - k; if (C.p.cara) est.cara[C.p.cara] = (est.cara[C.p.cara] || 0) + k;
-    const sin = (k < .5 ? A : C).p.sin; mallas.camiseta.visible = !sin; mallas.torso.visible = !!sin; aplica();
+    const sin = (k < .5 ? A : C).p.sin; mallas.camiseta.visible = mallas.mangas.visible = !sin; mallas.torso.visible = !!sin; aplica();
   }
   return { raiz, por, mallas, est, aplica, mezcla, suelo: suelo - .75 };
 }
@@ -97,7 +97,11 @@ export function encuadra(cam, ancho, alto) { const v = M.alto * M.h, cy = M.pie 
 const suave = k => k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2;
 export async function vivo(cajas) {
   const cv = document.createElement('canvas'); cv.className = 'vivo'; cv.setAttribute('aria-hidden', 'true');
-  const { r, e, cam } = escena(cv), c = await crear(); e.add(c.raiz); let sede = null, ve = true, raf = 0, w = 0, h = 0;
+  const { r, e, cam } = escena(cv), c = await crear(); e.add(c.raiz);
+  // Piso de la pose: recibe la sombra real y dos aros de luz pasan por detrás y por delante de los pies
+  const piso = new THREE.Group(), plano = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: .42, color: '#2a0006' })); plano.receiveShadow = true; piso.add(plano); piso.rotation.x = -Math.PI / 2; piso.position.y = -8.17; e.add(piso);
+  const aros = [[7.4, 7.62, '#ffd21f', 64, 1], [8.5, 9.3, '#fff4ea', 1, .3], [10, 10.12, '#ffb01f', 64, 1]].map(([a, b, color, seg, cubre]) => { const g = new THREE.Group(), n = seg === 1 ? 36 : 1; for (let i = 0; i < n; i++) g.add(new THREE.Mesh(new THREE.RingGeometry(a, b, seg === 1 ? 2 : 96, 1, i / n * 2 * Math.PI, 2 * Math.PI / n * (n > 1 ? .28 : 1)), new THREE.MeshBasicMaterial({ color, transparent: cubre < 1, opacity: cubre < 1 ? .75 : 1, toneMapped: false }))); g.position.z = .03; piso.add(g); return g; });
+  let sede = null, ve = true, raf = 0, w = 0, h = 0;
   const tam = () => { const b = cv.getBoundingClientRect(), a = Math.round(cv.offsetWidth), z = Math.round(cv.offsetHeight); if (!b || !a || (a === w && z === h)) return; w = a; h = z; r.setSize(w, h, false); encuadra(cam, w, h); };
   const io = new IntersectionObserver(x => { ve = x.at(-1).isIntersecting; if (ve) pide(); }), pide = () => { raf ||= requestAnimationFrame(pinta); };
   function sigue() { const s = [...cajas].reverse().find(q => q.el.isConnected); if (s === sede || !s) return; if (sede) { io.unobserve(sede.el); sede.el.classList.remove('listo'); } sede = s; s.el.append(cv); w = 0; io.observe(s.el); s.pide = pide; ve = true; pide(); }
@@ -106,7 +110,7 @@ export async function vivo(cajas) {
     if (s.t0 != null) { k = s.ms ? Math.min(1, Math.max(0, (t - s.t0) / s.ms)) : 1; }
     c.mezcla(s.de, s.a, suave(k), s.vueltas); if (k === 1 && s.t0 != null) { s.t0 = null; s.de = s.a; s.vueltas = 0; const f = s.fin; s.fin = null; f?.(); }
     if (!quieto.matches) { const o = Math.sin(t / 900) * .011; c.por.spine01.rotateX(-o); c.por.neck01?.rotateX(o * .8); if (s.giro && !s.toma) s.giro += s.vel = (s.vel || 0) * .93; }
-    c.raiz.rotation.y += s.giro || 0; r.render(e, cam); s.el.classList.add('listo'); if (!quieto.matches || s.t0 != null) pide();
+    aros.forEach((g, i) => { g.visible = s.gira; g.rotation.z = quieto.matches ? 0 : t / 5000 * (i % 2 ? -1 : 1); }); c.raiz.rotation.y += s.giro || 0; r.render(e, cam); s.el.classList.add('listo'); if (!quieto.matches || s.t0 != null) pide();
   }
   addEventListener('resize', pide); document.addEventListener('visibilitychange', pide);
   // Arrastrar de lado gira la figura; hacia arriba o abajo la página sigue su curso
