@@ -17,13 +17,14 @@
     vec3 a=texture2D(A,q).rgb,g=texture2D(F,q).rgb,b=texture2D(B,q).rgb;a*=a;g*=g;b*=b;
     float s=clamp(cur.x*70.+.9*sin(t*.42)*vivo,-1.,1.);vec3 w=vec3(max(-s,0.),1.-abs(s),max(s,0.));
     float br=dot(b,w)+.35*b.g*vivo*(.5+.5*sin(t*3.+q.x*60.))+b.r*.25*vivo*(.5+.5*sin(t*2.3+q.x*43.+q.y*30.));
-    vec3 c=a*.95*(1.-.3*f)+g*(.12+f*1.45)*vec3(1.,.93,.95)+vec3(.95,.93,1.)*br*(.55+f*2.4);
+    vec3 c=a*.95*(1.-.3*f)+g*(.24+f*1.45)*vec3(1.,.93,.95)+vec3(.95,.93,1.)*br*(.55+f*2.4);
     // niebla baja que cruza el lago
     float ni=n(vec2(q.x*3.-t*.045,q.y*9.))*.6+n(vec2(q.x*7.+t*.03,q.y*18.))*.4,lejos=(1.-smoothstep(.05,.30,d))*smoothstep(alta>.5?.38:.30,alta>.5?.50:.46,q.y);
     c+=lejos*ni*vec3(.030,.026,.040)*(1.+f*2.);
     // estrellas
     float cielo=1.-smoothstep(.001,.012,d);vec2 e=floor(q*vec2(res.x/res.y,1.)*150.),z=fract(q*vec2(res.x/res.y,1.)*150.)-.5;float k=h(e);
     if(k>.978)c+=cielo*smoothstep(.34,.0,length(z-(vec2(h(e+3.),h(e+7.))-.5)*.5))*(.10+.24*h(e+9.))*(.65+.35*sin(t*(1.+k*3.)+k*90.)*vivo)*(1.-smoothstep(.02,.16,dot(a,vec3(.33))));
+    c*=1.-smoothstep(.93,1.,q.y);
     // revelado: sombras vino, luces frías, viñeta y grano
     c=c*1.28/(1.+c*.42);c=c*c/(c+.035);float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,.96);c+=vec3(.009,.002,.008)*(1.-smoothstep(0.,.35,l));c=mix(c,c*vec3(1.05,.96,1.05),.6);
     vec2 r=v-.5;c*=1.-dot(r,r)*.85;c=pow(max(c,0.),vec3(.4545));c+=(h(gl_FragCoord.xy+fract(t*7.)*97.)-.5)*.034;
@@ -40,8 +41,9 @@
   }
   function medir() {
     const w = caja.clientWidth, hh = caja.clientHeight, r = Math.min(devicePixelRatio, w < 700 ? 2 : 1.5); cv.width = w * r; cv.height = hh * r; gl.viewport(0, 0, cv.width, cv.height);
-    const [iw, ih] = DIM[lado], e = Math.max(w / iw, hh / ih) * 1.035, ex = w / (iw * e), ey = hh / (ih * e), abajo = lado === 'v' ? .42 : .5;
-    gl.uniform2f(U.esc, ex, ey); gl.uniform2f(U.des, (1 - ex) / 2, (1 - ey) * abajo - (lado === 'v' ? .065 : 0)); gl.uniform2f(U.res, cv.width, cv.height); gl.uniform1f(U.alta, lado === 'v' ? 1 : 0); if (quieto.matches) pinta(0);
+    // en vertical la foto ocupa el 88 % de arriba para que entre el nombre completo; lo que falta abajo es negro
+    const [iw, ih] = DIM[lado], e = Math.max(w / iw, hh / ih * (lado === 'v' ? .88 : 1)) * 1.035, ex = w / (iw * e), ey = hh / (ih * e);
+    gl.uniform2f(U.esc, ex, ey); gl.uniform2f(U.des, (1 - ex) / 2, lado === 'v' ? .985 - ey : (1 - ey) * .8); gl.uniform2f(U.res, cv.width, cv.height); gl.uniform1f(U.alta, lado === 'v' ? 1 : 0); if (quieto.matches) pinta(0);
   }
   function pinta() {
     const t = (performance.now() - ini) / 1000, e = t - tf; f = quieto.matches ? .45 : e < 0 ? 0 : e < .07 ? 1.15 : Math.max(.0, 1.05 * Math.exp(-(e - .07) * 1.15));
