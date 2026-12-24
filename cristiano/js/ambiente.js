@@ -1,7 +1,7 @@
 // Ambiente: tres sonidos sintetizados, tres escenas, filtros y un fondo de pantalla para guardar.
 {
   const $ = i => document.getElementById(i), quieto = matchMedia('(prefers-reduced-motion: reduce)');
-  const ESC = [['silla', 'Mi cuarto', 'noche/silla.webp', 'Silla gamer rosada con un peluche y audífonos con orejitas, lámpara prendida y corazón de neón'], ['lago', 'El lago', 'noche/lago-h.webp', 'El nombre XIMENA en strass junto al lago'], ['cama', 'La cama', 'noche/cuarto.webp', 'Laptop, peluche y audífonos sobre la cama, con luz violeta'], ['estadio', 'El estadio', 'noche/estadio.webp', 'Cristiano en 3D en un estadio de noche entre anillos de vitral']];
+  const ESC = [['silla', 'Mi cuarto', 'noche/silla.webp', 'Silla gamer rosada con un peluche y audífonos con orejitas, lámpara prendida y corazón de neón'], ['lago', 'El lago', 'noche/lago-h.webp', 'El nombre Xime en strass junto al lago, con una chica de espaldas'], ['cama', 'La cama', 'noche/cuarto.webp', 'Laptop, peluche y audífonos sobre la cama, con luz violeta'], ['estadio', 'El estadio', 'noche/estadio.webp', 'Cristiano en 3D en un estadio de noche entre anillos de vitral']];
   const FIL = [['nada', 'Original', 'none'], ['flash', 'Flash', 'brightness(1.28) contrast(1.22) saturate(.62)'], ['rosa', 'Rosa', 'sepia(.45) hue-rotate(285deg) saturate(1.7) brightness(1.02)'], ['luna', 'Luna', 'saturate(.35) contrast(1.15) hue-rotate(20deg) brightness(.95)'], ['vino', 'Vino', 'sepia(.55) hue-rotate(312deg) saturate(1.9) brightness(.82) contrast(1.12)']];
   const CAN = [['lluvia', 'Lluvia', 55], ['grillos', 'Grillos', 30], ['vinilo', 'Vinilo', 25]];
   let esc = 0, fil = 0, ctx, son = {}, on = false, t0 = 0, acum = 0; const niv = Object.fromEntries(CAN.map(([k, , v]) => [k, v / 100]));

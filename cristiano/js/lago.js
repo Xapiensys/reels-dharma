@@ -11,11 +11,11 @@
     vec2 q=u;for(int i=0;i<3;i++){float d=texture2D(D,q).r;q=u+cur*(d-.42)*vec2(1.,-1.);}
     float d=texture2D(D,q).r;
     // viento en la hierba de adelante, ondas en el agua
-    float cerca=smoothstep(.55,.85,d),agua=smoothstep(.035,.06,d)*(1.-smoothstep(.20,.27,d));
+    float cerca=smoothstep(.55,.85,d)*(1.-smoothstep(.93,.99,d)),agua=smoothstep(.035,.06,d)*(1.-smoothstep(.20,.27,d));
     q.x+=vivo*cerca*smoothstep(.72,1.,q.y)*(n(vec2(q.x*5.-t*.55,q.y*3.))-.5)*.010;
     q+=vivo*agua*vec2(sin(q.y*520.+t*1.6)*.0011,sin(q.y*300.-t*1.1+q.x*20.)*.0016);
     vec3 a=texture2D(A,q).rgb,g=texture2D(F,q).rgb,b=texture2D(B,q).rgb;a*=a;g*=g;b*=b;
-    float s=clamp(cur.x*42.+.9*sin(t*.42)*vivo,-1.,1.);vec3 w=vec3(max(-s,0.),1.-abs(s),max(s,0.));
+    float s=clamp(cur.x*70.+.9*sin(t*.42)*vivo,-1.,1.);vec3 w=vec3(max(-s,0.),1.-abs(s),max(s,0.));
     float br=dot(b,w)+.35*b.g*vivo*(.5+.5*sin(t*3.+q.x*60.))+b.r*.25*vivo*(.5+.5*sin(t*2.3+q.x*43.+q.y*30.));
     vec3 c=a*.95*(1.-.3*f)+g*(.12+f*1.45)*vec3(1.,.93,.95)+vec3(.95,.93,1.)*br*(.55+f*2.4);
     // niebla baja que cruza el lago
@@ -46,7 +46,7 @@
   function pinta() {
     const t = (performance.now() - ini) / 1000, e = t - tf; f = quieto.matches ? .45 : e < 0 ? 0 : e < .07 ? 1.15 : Math.max(.0, 1.05 * Math.exp(-(e - .07) * 1.15));
     sx += (mx - sx) * .05; sy += (my - sy) * .05; const v = quieto.matches ? 0 : 1;
-    gl.uniform2f(U.cur, v * (sx * .020 + Math.sin(t * .33) * .005), v * (sy * .010 + Math.sin(t * .27 + 1) * .003)); gl.uniform1f(U.t, t % 1000); gl.uniform1f(U.f, f); gl.uniform1f(U.vivo, v); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.uniform2f(U.cur, v * (sx * .012 + Math.sin(t * .33) * .003), v * (sy * .006 + Math.sin(t * .27 + 1) * .002)); gl.uniform1f(U.t, t % 1000); gl.uniform1f(U.f, f); gl.uniform1f(U.vivo, v); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   const disparar = (toque = true) => { if (!listo) return; tf = (performance.now() - ini) / 1000 + .02; if (toque) try { SONIDO.foco(); } catch {} if (quieto.matches) pinta(); };
   let id = 0, ve = false; const tic = () => { id = requestAnimationFrame(tic); pinta(); }, mirar = () => { const va = ve && !document.hidden && listo && !quieto.matches; if (va && !id) tic(); if (!va && id) { cancelAnimationFrame(id); id = 0; } };

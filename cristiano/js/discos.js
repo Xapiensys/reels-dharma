@@ -34,6 +34,6 @@
   });
   $('discos').onclick = e => { const b = e.target.closest('button'); if (b) ver(+b.dataset.i); };
   $('temas').onclick = e => { const b = e.target.closest('button'); if (b) tocar(lista, +b.dataset.k); };
-  window.DISCOS = { get suena() { return estado === 1; }, parar() { if (!marco) return; marco.remove(); marco = null; sonando = null; pon(-1); ver(lista); }, volumen(v) { vol = v; manda('setVolume', [v]); } };
+  window.DISCOS = { tocar, get suena() { return estado === 1; }, parar() { if (!marco) return; marco.remove(); marco = null; sonando = null; pon(-1); ver(lista); }, volumen(v) { vol = v; manda('setVolume', [v]); } };
   ver(0);
 }
