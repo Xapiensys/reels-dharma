@@ -47,6 +47,15 @@
     ${est(104, 268, 27, '#ffc928', 0)}${est(166, 176, 27, '#ffc928', 1)}${est(300, 66, 27, '#ffc928', 2)}${est(434, 176, 27, '#ffc928', 3)}${est(500, 268, 27, '#ffc928', 4)}${est(538, 392, 19, '#fff', 5)}</g>
     <path d="${arco}" fill="none" stroke="${P}" stroke-width="16"/><path d="${arco}" fill="none" stroke="#ffc928" stroke-width="5"/></svg>`;
 
+  /* --- Mensaje antes de terminar la carta --- */
+  if (AUDIOS.motivacion) {
+    const m = $('mensaje'), b = m.querySelector('button'); let toca = false, ya = false; m.hidden = false; $('notaSonido').textContent = 'La voz del mensaje de la carta está hecha con inteligencia artificial: Cristiano no dijo eso.';
+    const est = v => { toca = v; m.classList.toggle('va', v); b.setAttribute('aria-label', v ? 'Parar el mensaje' : 'Escuchar el mensaje'); };
+    const dar = async v => { ya = true; est(v); const dur = await S.mensaje(v, () => est(false)); if (v && !dur) est(false); else m.style.setProperty('--dur', dur + 's'); };
+    b.onclick = () => dar(!toca); document.addEventListener('callado', () => est(false));
+    new IntersectionObserver(e => { if (e[0].isIntersecting && !ya && S.si && S.libre) dar(true); }, { threshold: 1, rootMargin: '0px 0px -18% 0px' }).observe(m);
+  }
+
   /* --- Apertura --- */
   if (!location.hash) {
     const d = document.createElement('div'), fuera = [...document.body.children].filter(e => !/SCRIPT|STYLE/.test(e.tagName)); d.id = 'intro'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Apertura');
@@ -56,7 +65,7 @@
     document.body.append(d); document.documentElement.classList.add('abre'); for (const e of fuera) e.inert = true; const a = FIGURA.montar($('actor'), 'quieto'); $('conS').focus({ preventScroll: true });
     let fin = false; const cerrar = () => { if (fin) return; fin = true; d.classList.add('sale'); document.documentElement.classList.remove('abre'); for (const e of fuera) e.inert = false; if (S.si && !propia) S.musica(true); $('repetir').click(); setTimeout(() => d.remove(), quieto.matches ? 60 : 900); };
     const correr = async son => {
-      S.poner(son); d.classList.add('va'); $('saltar').hidden = false; $('saltar').focus({ preventScroll: true });
+      S.poner(son); if (son) S.preparar(); d.classList.add('va'); $('saltar').hidden = false; $('saltar').focus({ preventScroll: true });
       if (quieto.matches) { S.siu(); a.ir('siuuu', 0); d.classList.add('cae'); await pausa(1600); return cerrar(); }
       S.tribuna(5); [0, .22, .44, .66].forEach(x => S.foco(x)); await pausa(1000); if (fin) return;
       d.classList.add('corre'); for (let i = 0; i < 6 && !fin; i++) await a.ir(i % 2 ? 'corre2' : 'corre1', 190); if (fin) return;

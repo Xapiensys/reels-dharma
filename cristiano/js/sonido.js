@@ -1,4 +1,4 @@
-// Sonido sintetizado en el navegador: grito de siuuu, tribuna y golpes. No contiene grabaciones de nadie.
+// Sonido del santuario. Todo se sintetiza en el navegador, salvo los clips que se indiquen en AUDIOS (datos.js).
 window.SONIDO = (() => {
   let ctx, salida, si = true;
   try { si = localStorage.getItem('cr7-sonido') !== 'no'; } catch {}
@@ -51,12 +51,24 @@ window.SONIDO = (() => {
     n.forEach((m, k) => { if (m) { nota(c, sal, m, t + T * k / 2, 1.9, .13); nota(c, sal, m + 12, t + T * k / 2, .9, .035); } });
   }
   let mus, reloj = 0, prox = 0, cual = 0;
+  const clips = {}, cargar = k => { const u = window.AUDIOS?.[k]; if (!u || clips[k]) return clips[k]; return clips[k] = fetch(u).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => ctx.decodeAudioData(b)).then(b => clips[k].buf = b).catch(() => null); };
+  const tocar = (k, t, vol) => { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = clips[k].buf; g.gain.value = vol; s.connect(g); g.connect(k === 'siu' ? salida : ctx.destination); s.start(t); return s; };
+  let msj = null, volvia = false;
   const abrir = () => { ctx ||= new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume(); salida ||= cadena(ctx); return ctx.currentTime + .03; };
   const con = fn => (...a) => { if (!si) return; try { fn(abrir(), ...a); } catch {} };
   return {
     get si() { return si; },
-    poner(v) { si = v; if (!v) this.musica(false); try { localStorage.setItem('cr7-sonido', v ? 'si' : 'no'); } catch {} if (ctx) v ? ctx.resume() : ctx.suspend(); document.dispatchEvent(new Event('sonido')); },
-    siu: con((t, d = 0) => grito(ctx, salida, t + d)),
+    poner(v) { si = v; if (!v) { this.musica(false); if (msj) { volvia = false; this.mensaje(false); document.dispatchEvent(new Event('callado')); } } try { localStorage.setItem('cr7-sonido', v ? 'si' : 'no'); } catch {} if (ctx) v ? ctx.resume() : ctx.suspend(); document.dispatchEvent(new Event('sonido')); },
+    preparar() { try { abrir(); cargar('siu'); cargar('motivacion'); } catch {} },
+    siu: con((t, d = 0) => { cargar('siu'); if (!clips.siu?.buf) return grito(ctx, salida, t + d); tocar('siu', t + d, .75); soplo(ctx, salida, t + d + .25, 3.2, 'bandpass', 700, 1050, .3, .6, .5); }),
+    get libre() { return !!ctx && ctx.state === 'running'; },
+    // Mensaje de la carta: baja la música, suena una vez y avisa al terminar
+    async mensaje(v, fin) {
+      if (msj) { const s = msj; msj = null; s.onended = null; try { s.stop(); } catch {} if (volvia) this.musica(true); } if (!v) return 0;
+      if (!si) this.poner(true); abrir(); await cargar('motivacion'); if (!clips.motivacion?.buf) return 0;
+      volvia = this.suena || volvia && !v; if (this.suena) this.musica(false); msj = tocar('motivacion', ctx.currentTime + .15, .9);
+      msj.onended = () => { msj = null; if (volvia) { volvia = false; this.musica(true); } fin?.(); }; return clips.motivacion.buf.duration;
+    },
     ella: con(t => { voz(ctx, salida, t, 330, 1.35, 2.2, [1, 1.005]); soplo(ctx, salida, t + .3, 1.8, 'bandpass', 800, 1000, .14, .6, .4); }),
     tribuna: con((t, s = 4) => soplo(ctx, salida, t, s, 'bandpass', 420, 760, .2, .5, 1.2)),
     foco: con((t, d = 0) => { soplo(ctx, salida, t + d, .09, 'highpass', 1800, 900, .35); soplo(ctx, salida, t + d, .22, 'lowpass', 160, 60, 1.2); }),
