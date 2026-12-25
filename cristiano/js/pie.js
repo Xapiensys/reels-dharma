@@ -21,6 +21,6 @@
     if (ocupa) return; ocupa = true; if (quieto.matches) { if (voz) SONIDO.siu(); await cr.ir('siuuu', 0); ocupa = false; return; }
     caja.classList.remove('cae'); await cr.ir('salta', 340); if (voz) SONIDO.siu(); await cr.ir('siuuu', 470, 1); void caja.offsetWidth; caja.classList.add('cae'); const l = caja.clientWidth, [x, y] = centro(); b.nace(x * l, y * caja.clientHeight + 40, 14, [6, 11], l < 600 ? .8 : 1.1); await espera(1900); await cr.ir('santo', 620, 0); n = 1; ocupa = false;
   }
-  $('siuPie').onclick = () => siu(true); $('posaPie').onclick = async () => { if (ocupa) return; ocupa = true; await cr.ir(OTRAS[n++ % OTRAS.length], quieto.matches ? 0 : 520); ocupa = false; };
+  $('siuPie').onclick = () => { if (!SONIDO.si) SONIDO.poner(true); siu(true); }; $('posaPie').onclick = async () => { if (ocupa) return; ocupa = true; await cr.ir(OTRAS[n++ % OTRAS.length], quieto.matches ? 0 : 520); ocupa = false; };
   new IntersectionObserver((e, o) => { if (e.at(-1).isIntersecting) { o.disconnect(); setTimeout(() => siu(false), 700); } }, { threshold: .55 }).observe($('crPie'));
 }

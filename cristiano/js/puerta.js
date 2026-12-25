@@ -68,20 +68,27 @@
     /* --- Entrar --- */
     function entrar(sonido) {
       if (sale || !P.classList.contains('lista')) return; sale = 1; P.classList.add('sale'); tapar(false); setTimeout(fin, 4600);
-      if (sonido) { SONIDO.poner(true); try { SONIDO.trueno(quieto ? 0 : .2); } catch {} DISCOS.volumen(100); DISCOS.tocar(1, 0); espera(); } else SONIDO.poner(false);
+      if (sonido) { DISCOS.volumen(100); espera(); DISCOS.intro(); SONIDO.poner(true); try { SONIDO.trueno(quieto ? 0 : .2); } catch {} } else SONIDO.poner(false); // Swim va primero: el toque tiene que llegarle directo al reproductor
+      document.dispatchEvent(new Event('abierta'));
       R.classList.remove('cerrada'); R.classList.add('llega'); setTimeout(() => R.classList.remove('llega'), 3200); const m = document.getElementById('noche'); m.tabIndex = -1; m.focus({ preventScroll: true }); m.addEventListener('blur', () => m.removeAttribute('tabindex'), { once: true });
       if (quieto) { document.dispatchEvent(new Event('entra')); setTimeout(fin, 450); }
     }
-    // Hay celulares que no dejan arrancar YouTube con sonido: en ese caso queda un botón que lleva a la laptop
+    // Hay celulares que no dejan arrancar YouTube con sonido: ahí el próximo toque en la página lo enciende, y queda un botón a la vista
     function espera() {
-      const pega = () => { if (!DISCOS.suena) return; document.removeEventListener('suena', pega); clearTimeout(x); aviso?.remove(); document.dispatchEvent(new Event('compas')); }; let aviso; document.addEventListener('suena', pega);
-      const x = setTimeout(() => { if (DISCOS.suena) return; aviso = document.createElement('button'); aviso.type = 'button'; aviso.id = 'daleplay'; aviso.className = 'btn'; aviso.textContent = 'Dale play a Swim'; aviso.onclick = () => { document.getElementById('playlists').scrollIntoView({ behavior: 'smooth' }); aviso.remove(); }; document.body.append(aviso); setTimeout(() => aviso.remove(), 15000); }, 5000);
+      let aviso; const toque = e => { if (!e.target.closest?.('button,a,input,label,#pantalla')) DISCOS.sigue(); };
+      const quita = () => { document.removeEventListener('click', toque); document.removeEventListener('trabado', trabado); document.removeEventListener('suena', pega); aviso?.remove(); };
+      const pega = () => { if (!SONIDO.si) return quita(); if (!DISCOS.suena) return; quita(); document.dispatchEvent(new Event('compas')); };
+      const trabado = () => {
+        if (aviso || DISCOS.suena) return; document.addEventListener('click', toque); aviso = document.createElement('button'); aviso.type = 'button'; aviso.id = 'daleplay'; aviso.className = 'btn'; aviso.textContent = 'Dale play a Swim'; document.body.append(aviso); setTimeout(quita, 30000);
+        aviso.onclick = () => { DISCOS.sigue(); setTimeout(() => { if (DISCOS.suena) return; quita(); document.getElementById('playlists').scrollIntoView({ behavior: 'smooth' }); }, 1500); }; // si ni así, a la laptop: ahí el play es de YouTube
+      };
+      document.addEventListener('suena', pega); document.addEventListener('trabado', trabado);
     }
     con.onclick = () => entrar(true); sin.onclick = () => entrar(false); addEventListener('keydown', function tecla(e) { if (sale) return removeEventListener('keydown', tecla); if (e.key === 'Escape') entrar(false); if (e.key === 'Enter' && document.activeElement === P) entrar(true); });
     P.addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }); addEventListener('deviceorientation', e => { if (sale || e.gamma == null) return; mx = tope(e.gamma / 28, -1, 1); my = tope((e.beta - 45) / 35, -1, 1); }); $('.pOjos').addEventListener('pointerdown', () => { foco = .9; });
 
     /* --- Carga real: imágenes de la puerta, letras, guiones y texturas de la portada --- */
-    const avisa = (o, n) => new Promise(k => o.addEventListener(n, k, { once: true })), T = [ojos, ...[...P.querySelectorAll('img')].map(i => i.decode().catch(() => {})), document.fonts.ready, avisa(document, 'DOMContentLoaded'), avisa(document, 'portada'), avisa(document, 'portada')]; let hechos = 0, ve = 0; const t0 = performance.now(); let tp = t0; T.forEach(p => p.then(() => hechos++, () => hechos++));
+    const avisa = (o, n) => new Promise(k => o.addEventListener(n, k, { once: true })), T = [ojos, ...[...P.querySelectorAll('img')].map(i => i.decode().catch(() => {})), document.fonts.ready, avisa(document, 'DOMContentLoaded'), avisa(document, 'portada'), avisa(document, 'portada'), Promise.race([avisa(document, 'discolisto'), new Promise(k => setTimeout(k, 4500))])]; document.addEventListener('DOMContentLoaded', () => DISCOS.cargar()); let hechos = 0, ve = 0; const t0 = performance.now(); let tp = t0; T.forEach(p => p.then(() => hechos++, () => hechos++));
     (function sube() {
       const s = (performance.now() - t0) / 1000, m = s > 7 ? 1 : Math.min(hechos / T.length, quieto ? 1 : s / 1.7); n = performance.now(); ve += (m - ve) * (1 - Math.exp(-(n - tp) / 110)); tp = n; if (m === 1 && ve > .99) ve = 1; cuenta.textContent = Math.round(ve * 100); linea.style.transform = `scaleX(${ve})`;
       if (ve < 1) return requestAnimationFrame(sube); P.classList.add('lista'); foco = .8; con.disabled = sin.disabled = false; if (document.activeElement === document.body) P.focus({ preventScroll: true });

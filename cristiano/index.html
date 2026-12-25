@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="css/estilo.css">
 <link rel="stylesheet" href="css/noche.css">
 <link rel="stylesheet" href="css/puerta.css">
+<link rel="stylesheet" href="css/celular.css">
 <script>if(!location.hash)document.documentElement.classList.add('cerrada')</script>
 <link rel="preload" as="image" href="noche/catedral-v.webp" media="(max-aspect-ratio: 1/1)"><link rel="preload" as="image" href="noche/catedral-h.webp" media="(min-aspect-ratio: 1/1)">
 </head>
@@ -49,7 +50,7 @@
   <canvas id="lago" aria-hidden="true"></canvas>
   <canvas id="aleteo" aria-hidden="true"></canvas>
   <div class="pieN">
-    <button type="button" id="ahora"><span class="aro" aria-hidden="true"><svg viewBox="0 0 120 120"><path id="vuelta" d="M60 60m-49 0a49 49 0 1 1 98 0a49 49 0 1 1-98 0" fill="none"/><text><textPath href="#vuelta" textLength="300">modo noche ✦ modo noche ✦ modo noche ✦</textPath></text></svg><i class="cd d1"></i></span><span class="dat"><small>Para empezar</small><b>Starboy</b><span>The Weeknd</span></span><svg class="tri" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg><span class="oculto">Tocar Starboy</span></button>
+    <button type="button" id="ahora"><span class="aro" aria-hidden="true"><svg viewBox="0 0 120 120"><path id="vuelta" d="M60 60m-49 0a49 49 0 1 1 98 0a49 49 0 1 1-98 0" fill="none"/><text><textPath href="#vuelta" textLength="300">modo noche ✦ modo noche ✦ modo noche ✦</textPath></text></svg><i class="cd d2"></i></span><span class="dat"><small>Para empezar</small><b>Swim</b><span>Chase Atlantic</span></span><svg class="tri" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg><span class="oculto">Tocar Swim</span></button>
     <div class="lema"><h1><span class="oculto">Xime.</span> De noche <em>todo brilla más</em></h1><div id="cambia" role="group" aria-label="Escena de la portada"><button type="button" data-e="catedral" aria-pressed="true">Catedral</button><button type="button" data-e="lago" aria-pressed="false">Lago</button></div><button class="btn gotea" id="flash" type="button">Disparar flash</button></div>
   </div>
 </header>
@@ -217,6 +218,7 @@
   <div id="mapa"></div><div id="paradas" role="group" aria-label="Ciudades"></div><div class="parada" aria-live="polite"><h3 id="lugarT"></h3><p id="lugarD"></p></div></div>
 </section>
 
+<div id="anios" role="group" aria-label="Ir a una etapa"></div>
 <section id="historia">
   <article class="era mar"><div class="in">
     <figure data-foto="madeira"></figure>
@@ -376,7 +378,6 @@
 <script src="js/espejo.js"></script>
 <script src="js/ambiente.js"></script>
 <script src="js/pie.js"></script>
-<script type="module" src="js/hero.js"></script>
-<script type="module" src="js/vitrina.js"></script>
+<script>{ /* El 3D pesado de más abajo se pide después de la entrada, para que en celular la puerta corra liviana */ const v = () => { import("./js/hero.js").catch(() => {}); import("./js/vitrina.js").catch(() => {}); }; if (document.getElementById("puerta") && document.documentElement.classList.contains("cerrada")) document.addEventListener("abierta", () => setTimeout(v, 4800), { once: true }); else v(); }</script>
 </body>
 </html>

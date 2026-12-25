@@ -64,6 +64,13 @@
   $('equipos').onclick = e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; filtro = filtro === i ? null : i; for (const o of $('equipos').children) o.setAttribute('aria-pressed', +o.dataset.i === filtro); cancelAnimationFrame(raf); pintar(1e9); $('total').textContent = filtro === null ? total : equipos[filtro].g; };
   alVer(lienzo, () => { caer(); if (quieto.matches) return; const t = performance.now(), f = k => { const u = Math.min(1, (k - t) / 1800); if (filtro === null) $('total').textContent = Math.round(total * (1 - (1 - u) ** 3)); if (u < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }, .2);
 
+  /* --- Historia en celular: las etapas se pasan con el dedo o con estos botones --- */
+  {
+    const h = $('historia'), barra = $('anios'), E = [...h.querySelectorAll('.era')]; for (const e of E) if (!e.querySelector('figure')) { e.classList.add('sola'); e.dataset.a = e.querySelector('h2').textContent.split(', ')[1]; } barra.innerHTML = E.map((e, i) => { const [n, a] = e.querySelector('h2').textContent.split(', '); return `<button type="button" data-i="${i}" aria-pressed="${!i}">${n === 'Portugal' ? n : a}</button>`; }).join('');
+    barra.onclick = e => { const b = e.target.closest('button'); if (b) h.scrollTo({ left: E[b.dataset.i].offsetLeft - E[0].offsetLeft, behavior: quieto.matches ? 'instant' : 'smooth' }); };
+    let va = 0, id = 0; h.addEventListener('scroll', () => { id ||= requestAnimationFrame(() => { id = 0; const x = h.scrollLeft, fin = x + h.clientWidth > h.scrollWidth - 8, i = fin ? E.length - 1 : E.reduce((m, e, k) => Math.abs(e.offsetLeft - E[0].offsetLeft - x) < Math.abs(E[m].offsetLeft - E[0].offsetLeft - x) ? k : m, 0); if (i === va) return; va = i; [...barra.children].forEach((b, k) => b.setAttribute('aria-pressed', k === i)); const b = barra.children[i]; barra.scrollTo({ left: b.offsetLeft - barra.clientWidth / 2 + b.offsetWidth / 2, behavior: 'smooth' }); }); }, { passive: true });
+  }
+
   /* --- Copas --- */
   const cuantos = a => a.split(',').length;
   $('lista').innerHTML = copas.map(c => `<div><h3>${c.e} <b>${c.l.reduce((s, l) => s + cuantos(l[1]), 0)}</b></h3><ul>${c.l.map(l => `<li><span class="copitas" aria-hidden="true">${'<svg viewBox="0 0 20 22"><path d="M5 1h10v2h4c0 5-2 7-5 7-1 2-2 3-3 3v4h4v4H5v-4h4v-4c-1 0-2-1-3-3-3 0-5-2-5-7h4Z"/></svg>'.repeat(cuantos(l[1]))}</span><strong>${l[0]}</strong><small>${l[1]}</small></li>`).join('')}</ul></div>`).join('');

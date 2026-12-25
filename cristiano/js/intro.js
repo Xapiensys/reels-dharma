@@ -6,8 +6,9 @@
 
   /* --- Botón de sonido --- */
   const bs = document.createElement('button'); bs.id = 'sonido'; bs.type = 'button'; document.querySelector('nav').append(bs);
+  let ult = window.AUDIOS?.fondo ? 'fondo' : 'disco'; document.addEventListener('suena', () => { if (S.suena) ult = 'fondo'; else if (window.DISCOS?.suena) ult = 'disco'; }); // al volver a prender el sonido sigue lo último que sonó; si no sonó nada, Swim
   const ON = () => S.si && (S.suena || !!window.DISCOS?.suena || !!window.AMBIENTE?.suena); const pinta = () => { bs.setAttribute('aria-pressed', ON()); bs.setAttribute('aria-label', ON() ? 'Quitar sonido' : 'Poner sonido'); bs.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9Z" fill="currentColor"/>${ON() ? '<path d="M16 8.5a5 5 0 0 1 0 7M18.6 5.6a9 9 0 0 1 0 12.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' : '<path d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}</svg>`; };
-  bs.onclick = () => { if (ON()) { window.DISCOS?.parar(); window.AMBIENTE?.parar(); S.poner(false); } else { S.poner(true); propia = false; S.musica(true); } pinta(); };
+  bs.onclick = () => { if (ON()) { window.DISCOS?.parar(); window.AMBIENTE?.parar(); S.poner(false); } else { propia = false; if (ult === 'disco') { window.DISCOS.sigue(); S.poner(true); } else { S.poner(true); S.musica(true); } } pinta(); };
   // Si alguien abre la canción fuera, la música de fondo se calla para no chocar
   document.addEventListener('click', e => { if (e.target.closest('.cancion')) { propia = true; S.musica(false); } }); for (const e of ['sonido', 'suena']) document.addEventListener(e, () => setTimeout(pinta)); setTimeout(pinta);
 
@@ -35,7 +36,7 @@
     if (id === 'siuuu' && !quieto.matches) { await modelo.ir('salta', 320); S.siu(); await modelo.ir('siuuu', 460, 1); e.classList.add('golpe'); } else { if (id === 'siuuu') S.siu(); modelo.ir(id, quieto.matches ? 0 : 460); }
   };
   $('listaPoses').onclick = e => { const b = e.target.closest('button'); if (b) posar(b.dataset.p, true); }; posar('siuuu');
-  $('siu').addEventListener('click', () => S.ella());
+  $('siu').addEventListener('click', () => S.gritar());
 
   /* --- Vitral de la familia --- */
   const P = '#1c0407', V = ['#7d0f1c', '#a3142a', '#d9536a', '#ef8f9c', '#f4b92a', '#e98a1f', '#12557d', '#0c6b45'], arco = 'M12 748 V300 C12 160 150 70 300 12 C450 70 588 160 588 300 V748Z';
@@ -75,7 +76,7 @@
     const correr = async son => {
       S.poner(son); if (son) S.preparar(); d.classList.add('va'); $('saltar').hidden = false; $('saltar').focus({ preventScroll: true });
       if (quieto.matches) { S.siu(); a.ir('siuuu', 0); d.classList.add('cae'); await pausa(1600); return cerrar(); }
-      S.tribuna(5); [0, .22, .44, .66].forEach(x => S.foco(x)); await pausa(1000); if (fin) return;
+      S.tribuna(2.5); [0, .22, .44, .66].forEach(x => S.foco(x)); await pausa(1000); if (fin) return;
       d.classList.add('corre'); for (let i = 0; i < 6 && !fin; i++) await a.ir(i % 2 ? 'corre2' : 'corre1', 190); if (fin) return;
       d.classList.add('salta'); await a.ir('salta', 260); if (fin) return; S.siu(.12); await a.ir('siuuu', 560, 1); if (fin) return; d.classList.add('cae'); await pausa(2300); cerrar();
     };

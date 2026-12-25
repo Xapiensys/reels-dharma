@@ -64,7 +64,7 @@
       if ('filter' in k) k.filter = FIL[fil][2]; k.drawImage(im, -(w - 1080) * REC[ESC[esc][0]], -(h - 1920) / 2, w, h); k.filter = 'none';
       const v = k.createRadialGradient(540, 900, 500, 540, 960, 1250); v.addColorStop(0, 'rgba(8,5,10,0)'); v.addColorStop(1, 'rgba(8,5,10,.7)'); k.fillStyle = v; k.fillRect(0, 0, 1080, 1920);
       const g = document.createElement('canvas'); g.width = g.height = 256; const gx = g.getContext('2d'), d = gx.createImageData(256, 256); for (let i = 0; i < d.data.length; i += 4) { d.data[i] = d.data[i + 1] = d.data[i + 2] = Math.random() * 255; d.data[i + 3] = 20; } gx.putImageData(d, 0, 0); k.fillStyle = k.createPattern(g, 'repeat'); k.fillRect(0, 0, 1080, 1920);
-      const b = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .93)), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `fondo-${ESC[esc][0]}.jpg`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9000); av.textContent = 'Listo, está en tus descargas.';
+      const b = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .93)), ar = new File([b], `fondo-${ESC[esc][0]}.jpg`, { type: 'image/jpeg' }); if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [ar] })) { await navigator.share({ files: [ar] }).catch(() => {}); av.textContent = 'Listo.'; return; } const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `fondo-${ESC[esc][0]}.jpg`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9000); av.textContent = 'Listo, está en tus descargas.';
     } catch { av.textContent = 'No se pudo guardar. Prueba con otra escena.'; }
   };
   window.AMBIENTE = { get suena() { return on; }, parar() { if (on) encender(false); } };

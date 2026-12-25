@@ -1,0 +1,46 @@
+/* Celular. Va al final y solo toca pantallas angostas: menú que se guarda, historia que se desliza, listas compactas y una barrita con la canción. */
+#anios,#suenaCel{display:none}
+@media(max-width:860px){
+ /* El grano mezclado sobre toda la página frena el scroll en celulares */
+ body::after{mix-blend-mode:normal;opacity:.03}
+ a,button,label,input{-webkit-tap-highlight-color:transparent}button,a{touch-action:manipulation}
+ /* El menú se guarda al bajar y vuelve al subir */
+ nav{transition:color .3s,translate .38s var(--sal)}nav.sube:not(:focus-within){translate:0 calc(-100% - 40px)}
+ section{padding-block:54px}main>section{margin-block:6px}#espejo{padding-block:54px 0}#carta .in{gap:28px}
+
+ /* Santuario: el nombre 3D de Ximena queda libre y el texto va debajo */
+ #inicio::after{height:44%;background:linear-gradient(transparent,#1a0308e6 46%,#1a0308)}
+ .pie{padding:0 18px 20px;gap:14px}.pie h2{font-size:25px;letter-spacing:-.03em;white-space:nowrap}.pie p{font-size:16px;line-height:1.4;margin-top:5px}
+ .plano{font-size:min(17vw,76px)}.plano .j{font-size:1.25em}
+
+ /* Historia: siete tarjetas que se pasan con el dedo */
+ #anios{display:flex;gap:8px;overflow-x:auto;padding:26px 18px 14px;scrollbar-width:none;scroll-padding-inline:18px;overscroll-behavior-x:contain}#anios::-webkit-scrollbar,#historia::-webkit-scrollbar{display:none}
+ #anios button{flex:none;min-height:44px;padding:8px 17px;border-radius:99px;border:1px solid #ffffff2e;background:none;color:var(--luz);font-weight:600;font-size:16px;transition:background .25s,color .25s}#anios [aria-pressed=true]{background:var(--ros);color:var(--gui);border-color:var(--ros)}
+ #historia{display:flex;align-items:stretch;gap:10px;margin:0 0 6px;padding:0 14px;border-radius:0;box-shadow:none;overflow:auto hidden;scroll-snap-type:x mandatory;scroll-padding-inline:14px;overscroll-behavior-x:contain;scrollbar-width:none;scroll-margin-top:90px;outline:0}
+ #historia .era{flex:0 0 min(86vw,430px);scroll-snap-align:start;padding-block:0 30px;border-radius:var(--r);overflow:hidden;box-shadow:inset 0 0 0 1px #f29aa824}
+ #historia .in{padding:0 20px;gap:22px;align-content:start}#historia figure{margin:0 -20px;order:0}#historia figure img{aspect-ratio:6/5;border-radius:0;max-height:none}#historia figcaption{padding-inline:20px;font-size:14px;line-height:1.4}
+ #historia .era .in>div:only-child{padding-top:34px}#historia .sola{position:relative}#historia .sola::after{content:attr(data-a);position:absolute;right:-6px;bottom:-14px;font:400 min(38vw,170px)/1 var(--gor);letter-spacing:-.04em;color:#f29aa81f;pointer-events:none}#historia h2{font-size:37px}#historia .ent{font-size:19px;margin:12px 0;max-width:none}#historia p:not(.ent){font-size:16px;line-height:1.55}#historia .cif{margin-top:20px;gap:10px 24px}#historia .cif b{font-size:54px}
+
+ /* Camisetas, copas y medallas */
+ .dos{gap:26px}.par{max-width:400px;margin-inline:auto;width:100%}.dos p{margin-top:14px}
+ .meds{gap:26px 16px;margin:28px 0 52px}.cinta{height:58px;width:46px}.disco{width:min(82%,136px)}.cara b{font-size:44px}.med strong{margin-top:12px}
+ .grande{font-size:clamp(104px,34vw,150px)}.cab{margin-bottom:26px}
+ .edades li{gap:14px!important}.edades b{font-size:92px!important}.lejos{height:48vh}
+ .riel img{height:min(56vh,440px)}
+
+ /* Lo que suena, a la mano mientras se baja */
+ #suenaCel{display:flex;position:fixed;z-index:18;left:12px;right:12px;bottom:12px;height:62px;align-items:center;border-radius:99px;background:#1c0f1af2;box-shadow:0 14px 34px #000b,inset 0 0 0 1px #f29aa84d;color:var(--luz);transition:translate .45s var(--sal),opacity .25s,visibility 0s}
+ #suenaCel.no{translate:0 90px;opacity:0;visibility:hidden;transition:translate .35s,opacity .25s,visibility 0s .35s}
+ #suenaCel button{border:0;background:none;color:inherit;height:100%}#miniVa{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:0 0 0 8px;text-align:left}#miniVa .cd{width:46px;flex:none}#miniVa span{min-width:0;display:grid;line-height:1.25}#miniVa b,#miniVa small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#miniVa small{font-size:14px;color:var(--ros)}
+ #miniPausa{width:64px;flex:none;display:grid;place-items:center}#miniPausa svg{width:42px;height:42px;padding:11px;border-radius:50%;background:var(--ros);color:var(--gui);fill:currentColor}
+}
+@media(max-width:760px){.vit{margin:26px 0 44px}#vitrina3d{height:330px}.ficha .grande{font-size:104px}.ficha p:not(.grande){min-height:0}}
+@media(max-width:520px){
+ .lista{columns:2;column-gap:20px}.lista>div{margin-bottom:30px}.lista h3{font-size:23px;line-height:1.1}.lista li{margin-top:11px;font-size:16px}.lista small{font-size:14px}.copitas svg{width:16px}
+}
+@media(max-width:860px) and (prefers-reduced-motion:no-preference){
+ #suenaCel.disco-va .cd{animation:giro 4s linear infinite}
+ /* Dentro del carrusel no hay scroll vertical que mueva estas animaciones */
+ #historia .era img,#historia .era .in>div>*{animation:none}
+}
+@media(prefers-reduced-motion:reduce){#suenaCel,nav{transition:none!important}}

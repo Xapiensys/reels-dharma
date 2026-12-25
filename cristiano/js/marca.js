@@ -7,9 +7,16 @@
   const abre = v => { caj.hidden = !v; men.setAttribute('aria-expanded', v); men.textContent = v ? 'Cerrar' : 'Menú'; nav.classList.toggle('baja', v || scrollY > 40); };
   men.onclick = () => abre(caj.hidden); caj.onclick = e => { if (e.target.closest('a')) abre(false); };
   addEventListener('keydown', e => { if (e.key === 'Escape' && !caj.hidden) { abre(false); men.focus(); } }); document.addEventListener('pointerdown', e => { if (!caj.hidden && !nav.contains(e.target)) abre(false); });
-  // La píldora ofrece Starboy; cuando algo suena, muestra esa canción
-  let cual = [0, 0]; $('ahora').onclick = () => { $('playlists').scrollIntoView(); if (!DISCOS.suena) DISCOS.tocar(...cual); };
-  document.addEventListener('suena', () => { const t = window.DISCOS?.tema, q = $('ahora'); if (!t) return; cual = [t.i, t.k]; q.querySelector('small').textContent = DISCOS.suena ? 'Suena ahora' : 'En pausa'; q.querySelector('b').textContent = t.t; q.querySelector('.dat span').textContent = t.artista; q.querySelector('.cd').className = 'cd ' + t.c; q.querySelector('.oculto').textContent = DISCOS.suena ? 'Ver en la laptop' : 'Tocar ' + t.t; });
+  // En celular el menú se guarda al bajar y vuelve al subir
+  let yA = scrollY; addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - yA) < 9) return; nav.classList.toggle('sube', y > yA && y > 420 && caj.hidden); yA = y; }, { passive: true });
+  // Barrita de celular con la canción: aparece cuando ni la portada ni la laptop están a la vista
+  const mini = document.createElement('div'), PLAY = '<path d="M7 4v16l13-8Z"/>', PAUSA = '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>', tapa = new Set(); mini.id = 'suenaCel'; mini.className = 'no'; mini.innerHTML = '<button type="button" id="miniVa"><i class="cd" aria-hidden="true"></i><span><b></b><small></small></span></button><button type="button" id="miniPausa"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></button>'; document.body.append(mini);
+  const pintaMini = () => { const t = DISCOS.tema, s = DISCOS.suena; mini.classList.toggle('no', !t || tapa.size > 0 || SONIDO.suena); mini.classList.toggle('disco-va', s); if (!t) return; mini.querySelector('.cd').className = 'cd ' + t.c; mini.querySelector('b').textContent = t.t; mini.querySelector('small').textContent = t.artista; $('miniVa').setAttribute('aria-label', `${t.t}, de ${t.artista}. Ver en la laptop`); $('miniPausa').setAttribute('aria-label', s ? 'Pausar' : 'Seguir'); mini.querySelector('svg').innerHTML = s ? PAUSA : PLAY; };
+  $('miniVa').onclick = () => $('playlists').scrollIntoView(); $('miniPausa').onclick = () => { DISCOS.suena ? DISCOS.parar() : DISCOS.sigue(); }; document.addEventListener('suena', () => setTimeout(pintaMini));
+  const miraMini = new IntersectionObserver(L => { for (const e of L) e.isIntersecting ? tapa.add(e.target) : tapa.delete(e.target); pintaMini(); }, { threshold: .15 }); for (const i of ['noche', 'pantalla']) miraMini.observe($(i));
+  // La píldora ofrece Swim; cuando algo suena, muestra esa canción
+  $('ahora').onclick = () => { if (!DISCOS.suena) DISCOS.sigue(); $('playlists').scrollIntoView(); };
+  document.addEventListener('suena', () => { const t = window.DISCOS?.tema, q = $('ahora'); if (!t) return; q.querySelector('small').textContent = DISCOS.suena ? 'Suena ahora' : DISCOS.pausada ? 'En pausa' : 'Cargando'; q.querySelector('b').textContent = t.t; q.querySelector('.dat span').textContent = t.artista; q.querySelector('.cd').className = 'cd ' + t.c; q.querySelector('.oculto').textContent = DISCOS.suena ? 'Ver en la laptop' : 'Tocar ' + t.t; });
 
   /* --- Moodboard e inspo: dos tableros que se arrastran y recuerdan su orden --- */
   for (const [idT, LL, idB] of [['tablero', 'xime-moodboard', 'mezclar'], ['tablero2', 'xime-inspo', 'mezclar2']]) {
